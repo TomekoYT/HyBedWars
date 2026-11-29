@@ -7,27 +7,20 @@ import cc.polyfrost.oneconfig.hud.SingleTextHud
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import org.polyfrost.compose.composables.PolyBox
-import org.polyfrost.compose.composables.PolyMcText
-import org.polyfrost.compose.composables.PolyModifier
-import org.polyfrost.compose.composables.PolyRow
-import org.polyfrost.compose.composables.align
-import org.polyfrost.compose.composables.padding
-import org.polyfrost.compose.composables.size
-import org.polyfrost.compose.layout.PolyInsets
 import org.polyfrost.compose.render.PolyColor
-import org.polyfrost.oneconfig.api.hud.v1.Font
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
 import org.polyfrost.oneconfig.api.hud.v1.TextHud
+import org.polyfrost.oneconfig.api.hud.v1.TextRun
+import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 //?}
 import tomeko.hybedwars.utils.Constants
 
 /**
  * Single line "Label: value" HUD used by the height limit, map and mode HUDs.
  * Hidden outside BedWars and whenever [value] has nothing to show.
- * On Fabric and Ornithe this is OneConfig's own TextHud, so it looks and sizes like
- * OneConfig's other text HUDs and gets a live preview card in the HUD editor.
+ * On Fabric and Ornithe this is OneConfig's own TextHud, so it follows all of the HUD's text settings
+ * like OneConfig's other text HUDs and gets a live preview card in the HUD editor.
  */
 abstract class BedwarsTextHud(
     id: String,
@@ -90,11 +83,9 @@ abstract class BedwarsTextHud(
     // False hides the whole HUD, background included
     private var visibleState: MutableState<Boolean> = mutableStateOf(true)
 
-    /** The line split around the value, so the value can have its own color. */
-    private class ColoredLine(val before: String, val value: String, val after: String, val valueColor: Int)
-
-    // Null when the value uses the normal text color, then TextHud draws the line itself
-    private var coloredState: MutableState<ColoredLine?> = mutableStateOf(null)
+    // The value and its color from the last update, null color means the normal text color
+    private var currentValue: String? = null
+    private var currentColor: Int? = null
 
     override val description: String = hudDescription
 
@@ -102,26 +93,22 @@ abstract class BedwarsTextHud(
     private val example: Boolean
         get() = !isReal || HudManager.isEditing
 
-    override fun getText(): String? {
-        val example = example
-        if (!example && !BedwarsInfo.active) return null
-        return value(example)
+    override fun getText(): String? = currentValue
+
+    // A colored value is its own run, so TextHud still draws it with the HUD's font, weight and shadow settings
+    @OptIn(ExperimentalOneConfigUiApi::class)
+    override fun getTextRuns(): List<TextRun>? {
+        val value = currentValue ?: return null
+        val color = currentColor ?: return null
+        return listOf(TextRun(value, PolyColor(color)))
     }
 
     override fun update(): Boolean {
         val example = example
         val value = if (example || BedwarsInfo.active) value(example) else null
+        currentValue = value
+        currentColor = if (value != null) valueColor(example) else null
         visibleState.value = value != null
-
-        // OneConfig's text renderer ignores § color codes, so a colored value is drawn as its own piece
-        val color = if (value != null) valueColor(example) else null
-        coloredState.value = if (value == null || color == null) null else ColoredLine(
-            before = (if (brackets) "[" else "") + prefix,
-            value = value,
-            after = suffix + (if (brackets) "]" else ""),
-            valueColor = color
-        )
-
         return super.update()
     }
 
@@ -132,48 +119,7 @@ abstract class BedwarsTextHud(
 
     @Composable
     override fun Content() {
-        if (!visibleState.value) return
-
-        val line = coloredState.value
-        // Poppins is drawn by TextHud as one piece of text, so it keeps the normal color
-        if (line == null || font != Font.Minecraft) {
-            super.Content()
-            return
-        }
-
-        // Same box as TextHud draws, with the line split into three pieces
-        val padInsets = PolyInsets(padLeft, padTop, padRight, padBottom)
-        val isStatic = staticWidth && staticW > 0f && staticH > 0f
-        val boxModifier =
-            if (isStatic) hudBackground().size(staticW, staticH).padding(padInsets)
-            else hudBackground().padding(padInsets)
-
-        val baseColor = PolyColor(textColor, textChroma, textChromaSpeed)
-        val valueColor = PolyColor(line.valueColor)
-
-        PolyBox(modifier = boxModifier) {
-            PolyRow(modifier = if (isStatic) PolyModifier.align(alignment) else PolyModifier) {
-                if (line.before.isNotEmpty()) LinePiece(line.before, baseColor)
-                LinePiece(line.value, valueColor)
-                if (line.after.isNotEmpty()) LinePiece(line.after, baseColor)
-            }
-        }
-    }
-
-    @Composable
-    private fun LinePiece(text: String, color: PolyColor) {
-        val cased = when (caseType) {
-            1 -> text.uppercase()
-            2 -> text.lowercase()
-            else -> text
-        }
-        val formatted = buildString {
-            if (textBold) append("§l")
-            if (textItalic) append("§o")
-            if (textUnderline) append("§n")
-            append(cased)
-        }
-        PolyMcText(text = formatted, color = color, shadow = showShadow, scale = textScale)
+        if (visibleState.value) super.Content()
     }
 
     override fun multipleInstancesAllowed(): Boolean = true
@@ -181,7 +127,6 @@ abstract class BedwarsTextHud(
 
     override fun clone(): Hud = (super.clone() as BedwarsTextHud).also {
         it.visibleState = mutableStateOf(visibleState.value)
-        it.coloredState = mutableStateOf(coloredState.value)
     }
     //?}
 }

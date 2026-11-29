@@ -15,21 +15,25 @@ import androidx.compose.runtime.mutableStateOf
 import org.polyfrost.compose.composables.PolyBox
 import org.polyfrost.compose.composables.PolyCanvas
 import org.polyfrost.compose.composables.PolyColumn
-import org.polyfrost.compose.composables.PolyMcText
 import org.polyfrost.compose.composables.PolyModifier
 import org.polyfrost.compose.composables.PolyRow
+import org.polyfrost.compose.composables.absoluteAt
 import org.polyfrost.compose.composables.align
 import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
 import org.polyfrost.compose.layout.PolyAlign
 import org.polyfrost.compose.layout.PolyInsets
-import org.polyfrost.compose.mc.McFontQueue
 import org.polyfrost.compose.render.FilterQuality
 import org.polyfrost.compose.render.PolyBitmap
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
+import org.polyfrost.oneconfig.api.hud.v1.TextRun
+import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import tomeko.hybedwars.utils.HudTextStyle
+import tomeko.hybedwars.utils.StyledText
+import tomeko.hybedwars.utils.textAlignFraction
 //?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.HypixelPackets
@@ -355,37 +359,53 @@ class TeammateHud
     // No background box when there is nobody to list
     override fun hasBackground(): Boolean = rowsState.value.isNotEmpty()
 
+    @OptIn(ExperimentalOneConfigUiApi::class)
     @Composable
     override fun Content() {
         val rows = rowsState.value
         if (rows.isEmpty()) return
 
-        val scale = textScale
-        val color = PolyColor(textColor, textChroma, textChromaSpeed)
-        val shadow = showShadow
+        val style = HudTextStyle(this)
+        val scale = style.scale
+        val color = style.color
+        val align = textAlignFraction
+
+        fun nameRuns(row: Row) = listOf(TextRun(row.name, row.nameColor?.let(::PolyColor) ?: color))
+        fun healthRuns(row: Row) = listOf(TextRun(row.health, row.healthColor?.let(::PolyColor) ?: color))
+
+        // A column of text where each line lines up like the HUD's other text (left, centered or right)
+        @Composable
+        fun TextColumn(texts: List<List<TextRun>>, struck: List<Boolean>) {
+            val widths = texts.map { style.layout(it).width }
+            val maxWidth = widths.maxOrNull() ?: 0f
+            PolyColumn(gap = ROW_GAP * scale) {
+                for ((i, runs) in texts.withIndex()) {
+                    PolyBox(modifier = PolyModifier.size(maxWidth, style.lineHeight)) {
+                        StyledText(
+                            runs, style,
+                            modifier = PolyModifier.absoluteAt((maxWidth - widths[i]) * align, 0f),
+                            strikethrough = struck[i]
+                        )
+                    }
+                }
+            }
+        }
 
         @Composable
         fun renderHead(row: Row) =
-            Head(PlayerFaces.get(row.skin), row.alive, scale)
+            Head(PlayerFaces.get(row.skin), row.alive, scale, style.lineHeight)
 
         @Composable
-        fun renderName(row: Row) {
-            val nameColor = row.nameColor?.let(::PolyColor) ?: color
-            if (row.alive)
-                PolyMcText(row.name, color = nameColor, shadow = shadow, scale = scale)
-            else
-                StruckText(row.name, nameColor, shadow, scale)
-        }
+        fun renderName(row: Row) =
+            StyledText(nameRuns(row), style, strikethrough = !row.alive)
 
         @Composable
         fun renderHeart(row: Row) =
             Heart(row.alive, HEART_SIZE * scale)
 
         @Composable
-        fun renderHealthText(row: Row) {
-            val healthColor = row.healthColor?.let(::PolyColor) ?: color
-            PolyMcText(row.health, color = healthColor, shadow = shadow, scale = scale)
-        }
+        fun renderHealthText(row: Row) =
+            StyledText(healthRuns(row), style)
 
         // One column each for heads, names, hearts and health so every row lines up
         if (vertical) {
@@ -396,21 +416,13 @@ class TeammateHud
                             for (row in rows) renderHead(row)
                         }
                     }
-                    PolyColumn(gap = ROW_GAP * scale) {
-                        for (row in rows) {
-                            renderName(row)
-                        }
-                    }
+                    TextColumn(rows.map(::nameRuns), rows.map { !it.alive })
                     if (showHeart) {
                         PolyColumn(gap = ROW_GAP * scale) {
                             for (row in rows) renderHeart(row)
                         }
                     }
-                    PolyColumn(gap = ROW_GAP * scale) {
-                        for (row in rows) {
-                            renderHealthText(row)
-                        }
-                    }
+                    TextColumn(rows.map(::healthRuns), rows.map { false })
                 }
             }
         } else {
@@ -439,32 +451,12 @@ class TeammateHud
         }
     }
 
-    /** Minecraft text with a strikethrough, which OneConfig's text renderer doesn't support. */
-    @Composable
-    private fun StruckText(text: String, color: PolyColor, shadow: Boolean, scale: Float) {
-        val width = McFontQueue.measureTextWidth(text, scale)
-        val height = McFontQueue.measureTextHeight(scale)
-
-        PolyCanvas(modifier = PolyModifier.size(width, height)) { x, y, _, _ ->
-            val argb = color.argb
-            mcText(text, x, y, argb, shadow, scale)
-
-            // Same place as vanilla: a one pixel line through the middle, with its own shadow
-            if (shadow) rect(x + scale, y + 4 * scale, width, scale, PolyColor(shadowOf(argb)))
-            rect(x, y + 3 * scale, width, scale, PolyColor(argb))
-        }
-    }
-
-    // Vanilla text shadows are the text color at a quarter brightness
-    private fun shadowOf(argb: Int): Int =
-        (argb and 0xFF000000.toInt()) or ((argb and 0xFCFCFC) shr 2)
-
     /** A player's face, faded out when they're dead. Keeps its space while the skin is still loading. */
     @Composable
-    private fun Head(face: PolyBitmap?, alive: Boolean, scale: Float) {
+    private fun Head(face: PolyBitmap?, alive: Boolean, scale: Float, lineHeight: Float) {
         // As tall as a line of text so the head column lines up with the names
         val size = HEAD_SIZE * scale
-        PolyCanvas(modifier = PolyModifier.size(size, McFontQueue.measureTextHeight(scale))) { x, y, _, _ ->
+        PolyCanvas(modifier = PolyModifier.size(size, lineHeight)) { x, y, _, _ ->
             if (face == null) return@PolyCanvas
             image(face, x, y, size, size, 0f, 0f, 1f, 1f, if (alive) PolyColor.WHITE else DEAD_HEAD, FilterQuality.None)
         }

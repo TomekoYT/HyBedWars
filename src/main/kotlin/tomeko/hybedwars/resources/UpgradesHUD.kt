@@ -7,19 +7,13 @@ import cc.polyfrost.oneconfig.hud.TextHud
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import org.polyfrost.compose.composables.PolyBox
-import org.polyfrost.compose.composables.PolyColumn
-import org.polyfrost.compose.composables.PolyMcText
-import org.polyfrost.compose.composables.PolyModifier
-import org.polyfrost.compose.composables.PolyRow
-import org.polyfrost.compose.composables.padding
-import org.polyfrost.compose.composables.size
-import org.polyfrost.compose.layout.PolyInsets
-import org.polyfrost.compose.mc.McFontQueue
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
+import org.polyfrost.oneconfig.api.hud.v1.TextRun
+import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import tomeko.hybedwars.utils.StyledLines
 //?}
 //? if forge {
 /*import net.minecraftforge.client.event.ClientChatReceivedEvent
@@ -526,6 +520,21 @@ class UpgradesHUD
     )
     var textColorIndex = 15
 
+    @Dropdown(
+        name = "Level Color",
+        description = "Color for upgrade levels and counts",
+        options = [
+            "Black", "Dark Blue", "Dark Green", "Dark Aqua",
+            "Dark Red", "Dark Purple", "Gold", "Gray",
+            "Dark Gray", "Blue", "Green", "Aqua",
+            "Red", "Light Purple", "Yellow", "White"
+        ]
+    )
+    var levelColorIndex = 7
+
+    private val levelIndex: Int
+        get() = levelColorIndex.coerceIn(0, COLOR_CODES.length - 1)
+
     private val headingIndex: Int
         get() = headingColorIndex.coerceIn(0, COLOR_CODES.length - 1)
 
@@ -545,6 +554,13 @@ class UpgradesHUD
         subcategory = SUBCATEGORY_FORMATTING
     )
     var entryColor: PolyColor = PolyColor(0xFFFFFFFF.toInt())
+
+    @Color(
+        title = "Level Color",
+        description = "Color for upgrade levels (II, III...) and heading counts",
+        subcategory = SUBCATEGORY_FORMATTING
+    )
+    var levelColor: PolyColor = PolyColor(GRAY_ARGB)
     //?}
 
     init {
@@ -574,14 +590,15 @@ class UpgradesHUD
     override fun getLines(lines: MutableList<String>, example: Boolean) {
         val heading = "§" + COLOR_CODES[headingIndex]
         val body = "§" + COLOR_CODES[bodyIndex]
+        val level = "§" + COLOR_CODES[levelIndex]
 
         for (line in buildLines(example)) {
             lines.add(
                 when (line.kind) {
                     UpgradesLine.Kind.HEADING ->
-                        if (line.level != null) "${heading}§l${line.text} §7${line.level}" else "${heading}§l${line.text}"
+                        if (line.level != null) "${heading}§l${line.text} ${level}${line.level}" else "${heading}§l${line.text}"
                     UpgradesLine.Kind.ENTRY ->
-                        if (line.level != null) "${body}${line.text} §7${line.level}" else "${body}${line.text}"
+                        if (line.level != null) "${body}${line.text} ${level}${line.level}" else "${body}${line.text}"
                     UpgradesLine.Kind.BLANK -> ""
                 }
             )
@@ -616,44 +633,31 @@ class UpgradesHUD
 
     override fun hasBackground(): Boolean = linesState.value.isNotEmpty()
 
+    @OptIn(ExperimentalOneConfigUiApi::class)
     @Composable
     override fun Content() {
         val lines = linesState.value
         if (lines.isEmpty()) return
 
-        val scale = textScale
-        val shadow = showShadow
-        val bodyColor = entryColor
-        val levelColor = PolyColor(GRAY_ARGB)
-        val lineHeight = McFontQueue.measureTextHeight(scale)
-        val spaceWidth = McFontQueue.measureTextWidth(" ", scale)
+        val heading = headingColor
+        val body = entryColor
+        val level = levelColor
 
-        PolyBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
-            PolyColumn(gap = 0f) {
-                for (line in lines) {
-                    when (line.kind) {
-                        UpgradesLine.Kind.HEADING ->
-                            PolyRow(gap = spaceWidth) {
-                                PolyMcText("§l" + line.text, color = headingColor, shadow = shadow, scale = scale)
-                                if (line.level != null) {
-                                    PolyMcText(line.level, color = levelColor, shadow = shadow, scale = scale)
-                                }
-                            }
+        fun runs(text: String, color: PolyColor, bold: Boolean, levelText: String?): List<TextRun> =
+            if (levelText == null) listOf(TextRun(text, color, bold = bold))
+            else listOf(TextRun(text, color, bold = bold), TextRun(" "), TextRun(levelText, level))
 
-                        UpgradesLine.Kind.ENTRY ->
-                            PolyRow(gap = spaceWidth) {
-                                PolyMcText(line.text, color = bodyColor, shadow = shadow, scale = scale)
-                                if (line.level != null) {
-                                    PolyMcText(line.level, color = levelColor, shadow = shadow, scale = scale)
-                                }
-                            }
-
-                        UpgradesLine.Kind.BLANK ->
-                            PolyBox(modifier = PolyModifier.size(1f, lineHeight)) {}
-                    }
+        // Lines were drawn without a gap before, keep the HUD as compact as it was
+        StyledLines(
+            lines.map { line ->
+                when (line.kind) {
+                    UpgradesLine.Kind.HEADING -> runs(line.text, heading, true, line.level)
+                    UpgradesLine.Kind.ENTRY -> runs(line.text, body, false, line.level)
+                    UpgradesLine.Kind.BLANK -> emptyList()
                 }
-            }
-        }
+            },
+            lineGap = 0f
+        )
     }
 
     override fun minimumSize(): Pair<Float, Float> =
