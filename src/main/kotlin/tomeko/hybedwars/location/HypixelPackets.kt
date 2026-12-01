@@ -14,11 +14,14 @@ import net.minecraftforge.fml.common.network.FMLNetworkEvent
 /*import net.ornithemc.osl.networking.api.client.ClientConnectionEvents
 *///?} else {
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
+import tomeko.hybedwars.config.HyBedWarsConfig
 //?}
 import tomeko.hybedwars.utils.Debug
 
 object HypixelPackets {
     var onHypixel = false
+        //? if !forge
+        get() = HyBedWarsConfig.enabled && field
         private set
 
     var currentServerName: String? = null
@@ -34,6 +37,8 @@ object HypixelPackets {
         private set
 
     var inBedwars = false
+        //? if !forge
+        get() = HyBedWarsConfig.enabled && field
         private set
 
     var currentMode: String? = null

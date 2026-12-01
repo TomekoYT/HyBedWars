@@ -66,6 +66,11 @@ object HyBedWarsConfig : Config(
         //~}
     }
 
+    //? if !forge {
+    @MasterToggle
+    var enabled: Boolean = true
+    //?}
+
     //? if forge {
     /*@Exclude
     *///?}
@@ -455,6 +460,8 @@ object HyBedWarsConfig : Config(
         category = CATEGORY_DEBUG,
     )
     var debugModeEnabled = false
+        //? if !forge
+        get() = enabled && field
 
     @Slider(
         //? if forge {
