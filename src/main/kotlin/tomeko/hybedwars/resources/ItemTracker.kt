@@ -1,7 +1,7 @@
 package tomeko.hybedwars.resources
 
 //? if 1.8.9 {
-/*import net.minecraft.block.Block
+import net.minecraft.block.Block
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.inventory.GuiChest
 import net.minecraft.init.Blocks
@@ -17,10 +17,10 @@ import net.minecraftforge.common.MinecraftForge
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import net.minecraftforge.fml.common.gameevent.TickEvent
 *///?} elif ornithe {
-/*import net.ornithemc.osl.lifecycle.api.client.MinecraftClientEvents
-*///?}
-*///?} else {
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
+import net.ornithemc.osl.lifecycle.api.client.MinecraftClientEvents
+//?}
+//?} else {
+/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.inventory.ContainerScreen
@@ -33,13 +33,13 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.BlockHitResult
-//?}
+*///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.HypixelPackets
 import tomeko.hybedwars.utils.removeFormatting
 //? if ornithe {
-/*import tomeko.hybedwars.event.ClientReceiveMessageEvents
-*///?}
+import tomeko.hybedwars.event.ClientReceiveMessageEvents
+//?}
 import java.util.regex.Pattern
 
 object ItemTracker {
@@ -61,10 +61,10 @@ object ItemTracker {
         /*MinecraftForge.EVENT_BUS.register(this)
         *///?} else {
         //? if ornithe {
-        /*MinecraftClientEvents.TICK_END.register {
-            *///?} else {
-            ClientTickEvents.END_CLIENT_TICK.register {
-            //?}
+        MinecraftClientEvents.TICK_END.register {
+            //?} else {
+            /*ClientTickEvents.END_CLIENT_TICK.register {
+            *///?}
             scanInventory()
             scanEnderChest()
             stopTracking()
@@ -85,47 +85,47 @@ object ItemTracker {
     ) {
         val mc =
             //? if 1.8.9 {
-            /*Minecraft.getMinecraft()
-            *///?} else {
-            Minecraft.getInstance()
-        //?}
+            Minecraft.getMinecraft()
+            //?} else {
+            /*Minecraft.getInstance()
+        *///?}
 
         //? if 1.8.9 {
-        /*//? if forge {
+        //? if forge {
         /*if (event.phase != TickEvent.Phase.END) return
         *///?}
         if (mc.thePlayer == null || mc.thePlayer.inventory == null) return
-        *///?} else {
-        if (mc.player == null) return
-        //?}
+        //?} else {
+        /*if (mc.player == null) return
+        *///?}
 
         val IRON: Item =
             //? if 1.8.9 {
-            /*Items.iron_ingot
-        *///?} else {
-        Items.IRON_INGOT
-        //?}
+            Items.iron_ingot
+        //?} else {
+        /*Items.IRON_INGOT
+        *///?}
 
         val GOLD: Item =
             //? if 1.8.9 {
-            /*Items.gold_ingot
-        *///?} else {
-        Items.GOLD_INGOT
-        //?}
+            Items.gold_ingot
+        //?} else {
+        /*Items.GOLD_INGOT
+        *///?}
 
         val DIAMOND: Item =
             //? if 1.8.9 {
-            /*Items.diamond
-        *///?} else {
-        Items.DIAMOND
-        //?}
+            Items.diamond
+        //?} else {
+        /*Items.DIAMOND
+        *///?}
 
         val EMERALD: Item =
             //? if 1.8.9 {
-            /*Items.emerald
-        *///?} else {
-        Items.EMERALD
-        //?}
+            Items.emerald
+        //?} else {
+        /*Items.EMERALD
+        *///?}
 
         val items = mutableListOf(
             IRON,
@@ -140,26 +140,26 @@ object ItemTracker {
         }
 
         //? if 1.8.9 {
-        /*val mainInventory: Array<ItemStack?> = mc.thePlayer.inventory.mainInventory
-        *///?} else {
-        val mainInventory: Inventory = mc.player!!.inventory
-        //?}
+        val mainInventory: Array<ItemStack?> = mc.thePlayer.inventory.mainInventory
+        //?} else {
+        /*val mainInventory: Inventory = mc.player!!.inventory
+        *///?}
 
         for (stack in mainInventory) {
             //? if 1.8.9 {
-            /*if (stack == null) continue
-            *///?} else {
-            if (stack.isEmpty) continue
-            //?}
+            if (stack == null) continue
+            //?} else {
+            /*if (stack.isEmpty) continue
+            *///?}
 
             for (item in items) {
                 if (item == stack.item) {
                     val count =
                         //? if 1.8.9 {
-                        /*stack.stackSize
-                    *///?} else {
-                    stack.count
-                    //?}
+                        stack.stackSize
+                    //?} else {
+                    /*stack.count
+                    *///?}
 
                     newInventory[item] = newInventory[item]!! + count
                 }
@@ -179,71 +179,71 @@ object ItemTracker {
     ) {
         val mc =
             //? if 1.8.9 {
-            /*Minecraft.getMinecraft()
-        *///?} else {
-        Minecraft.getInstance()
-        //?}
+            Minecraft.getMinecraft()
+        //?} else {
+        /*Minecraft.getInstance()
+        *///?}
 
         val screen =
             //? if 1.8.9 {
-            /*mc.currentScreen
-        *///?} else if >= 26.2 {
-        mc.gui.screen()
-        //?} else {
+            mc.currentScreen
+        //?} else if >= 26.2 {
+        /*mc.gui.screen()
+        *///?} else {
         /*mc.screen
         *///?}
 
         //? if 1.8.9 {
-        /*//? if forge {
+        //? if forge {
         /*if (event.phase != TickEvent.Phase.END) return
         *///?}
         if (screen !is GuiChest || mc.thePlayer.openContainer !is ContainerChest) return
-        *///?} else {
-        if (screen !is ContainerScreen) return
-        //?}
+        //?} else {
+        /*if (screen !is ContainerScreen) return
+        *///?}
 
         if (lastBlock !=
             //? if 1.8.9 {
-            /*Blocks.ender_chest
-        *///?} else {
-        Blocks.ENDER_CHEST
-        //?}
+            Blocks.ender_chest
+        //?} else {
+        /*Blocks.ENDER_CHEST
+        *///?}
         ) return
 
         val containerInventory =
             //? if 1.8.9 {
-            /*(mc.thePlayer.openContainer as ContainerChest).lowerChestInventory
-        *///?} else {
-        screen.menu.container
-        //?}
+            (mc.thePlayer.openContainer as ContainerChest).lowerChestInventory
+        //?} else {
+        /*screen.menu.container
+        *///?}
 
         val IRON: Item =
             //? if 1.8.9 {
-            /*Items.iron_ingot
-        *///?} else {
-        Items.IRON_INGOT
-        //?}
+            Items.iron_ingot
+        //?} else {
+        /*Items.IRON_INGOT
+        *///?}
 
         val GOLD: Item =
             //? if 1.8.9 {
-            /*Items.gold_ingot
-        *///?} else {
-        Items.GOLD_INGOT
-        //?}
+            Items.gold_ingot
+        //?} else {
+        /*Items.GOLD_INGOT
+        *///?}
 
         val DIAMOND: Item =
             //? if 1.8.9 {
-            /*Items.diamond
-        *///?} else {
-        Items.DIAMOND
-        //?}
+            Items.diamond
+        //?} else {
+        /*Items.DIAMOND
+        *///?}
 
         val EMERALD: Item =
             //? if 1.8.9 {
-            /*Items.emerald
-        *///?} else {
-        Items.EMERALD
-        //?}
+            Items.emerald
+        //?} else {
+        /*Items.EMERALD
+        *///?}
 
         val items = mutableListOf(
             IRON,
@@ -260,30 +260,30 @@ object ItemTracker {
         for (
         i in 0 until
                 //? if 1.8.9 {
-                /*containerInventory.sizeInventory
-        *///?} else {
-        containerInventory.containerSize
-//?}
+                containerInventory.sizeInventory
+        //?} else {
+        /*containerInventory.containerSize
+*///?}
         ) {
             val stack =
                 //? if 1.8.9 {
-                /*containerInventory.getStackInSlot(i) ?: continue
-            *///?} else {
-            containerInventory.getItem(i)
-            //?}
+                containerInventory.getStackInSlot(i) ?: continue
+            //?} else {
+            /*containerInventory.getItem(i)
+            *///?}
 
             //? if fabric {
-            if (stack.isEmpty) continue
-            //?}
+            /*if (stack.isEmpty) continue
+            *///?}
 
             for (item in items) {
                 if (item == stack.item) {
                     val count =
                         //? if 1.8.9 {
-                        /*stack.stackSize
-                    *///?} else {
-                    stack.count
-                    //?}
+                        stack.stackSize
+                    //?} else {
+                    /*stack.count
+                    *///?}
 
                     newEnderChest[item] = newEnderChest[item]!! + count
                 }
@@ -314,10 +314,10 @@ object ItemTracker {
             //? if forge {
             /*event.message.unformattedText.removeFormatting()
             *///? elif ornithe {
-            /*component.unformattedText.removeFormatting()
-                *///?} else {
-                component.string.removeFormatting()
-                //?}
+            component.unformattedText.removeFormatting()
+                //?} else {
+                /*component.string.removeFormatting()
+                *///?}
 
         val pattern =
             Pattern.compile("^Deposited x\\d+ (.+) into Ender Chest! \\((\\d+) Total\\)$")
@@ -334,12 +334,12 @@ object ItemTracker {
 
         enderChest[
             //? if 1.8.9 {
-            /*Item.getByNameOrId("minecraft:$id")
-            *///?} else {
-            BuiltInRegistries.ITEM.getValue(
+            Item.getByNameOrId("minecraft:$id")
+            //?} else {
+            /*BuiltInRegistries.ITEM.getValue(
                 Identifier.fromNamespaceAndPath("minecraft", id)
             )
-            //?}
+            *///?}
         ] = amount
     }
 
@@ -369,31 +369,31 @@ object ItemTracker {
     private fun resetTracker() {
         val IRON: Item =
             //? if 1.8.9 {
-            /*Items.iron_ingot
-        *///?} else {
-        Items.IRON_INGOT
-        //?}
+            Items.iron_ingot
+        //?} else {
+        /*Items.IRON_INGOT
+        *///?}
 
         val GOLD: Item =
             //? if 1.8.9 {
-            /*Items.gold_ingot
-        *///?} else {
-        Items.GOLD_INGOT
-        //?}
+            Items.gold_ingot
+        //?} else {
+        /*Items.GOLD_INGOT
+        *///?}
 
         val DIAMOND: Item =
             //? if 1.8.9 {
-            /*Items.diamond
-        *///?} else {
-        Items.DIAMOND
-        //?}
+            Items.diamond
+        //?} else {
+        /*Items.DIAMOND
+        *///?}
 
         val EMERALD: Item =
             //? if 1.8.9 {
-            /*Items.emerald
-        *///?} else {
-        Items.EMERALD
-        //?}
+            Items.emerald
+        //?} else {
+        /*Items.EMERALD
+        *///?}
 
         val items = mutableListOf(
             IRON,
@@ -422,36 +422,36 @@ object ItemTracker {
 
         val mc =
             //? if 1.8.9 {
-            /*Minecraft.getMinecraft()
-        *///?} else {
-        Minecraft.getInstance()
-        //?}
+            Minecraft.getMinecraft()
+        //?} else {
+        /*Minecraft.getInstance()
+        *///?}
 
         val lookingAt =
             //? if 1.8.9 {
-            /*mc.objectMouseOver ?: return
-        *///?} else {
-        mc.hitResult ?: return
-        //?}
+            mc.objectMouseOver ?: return
+        //?} else {
+        /*mc.hitResult ?: return
+        *///?}
 
         //? if 1.8.9 {
-        /*if (lookingAt.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) return
-        *///?} else {
-        if (lookingAt !is BlockHitResult) return
-        //?}
+        if (lookingAt.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) return
+        //?} else {
+        /*if (lookingAt !is BlockHitResult) return
+        *///?}
 
         val block =
             //? if 1.8.9 {
-            /*mc.theWorld?.getBlockState(lookingAt.blockPos)?.block ?: return
-        *///?} else {
-        mc.level?.getBlockState(lookingAt.blockPos)?.block ?: return
-        //?}
+            mc.theWorld?.getBlockState(lookingAt.blockPos)?.block ?: return
+        //?} else {
+        /*mc.level?.getBlockState(lookingAt.blockPos)?.block ?: return
+        *///?}
 
         //? if 1.8.9 {
-        /*if (block != Blocks.chest && block != Blocks.trapped_chest && block != Blocks.ender_chest) return
-        *///?} else {
-        if (block != Blocks.CHEST && block != Blocks.TRAPPED_CHEST && block != Blocks.ENDER_CHEST) return
-        //?}
+        if (block != Blocks.chest && block != Blocks.trapped_chest && block != Blocks.ender_chest) return
+        //?} else {
+        /*if (block != Blocks.CHEST && block != Blocks.TRAPPED_CHEST && block != Blocks.ENDER_CHEST) return
+        *///?}
 
         lastBlock = block
     }

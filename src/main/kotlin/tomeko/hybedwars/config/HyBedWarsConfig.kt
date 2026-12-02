@@ -19,7 +19,7 @@ import tomeko.hybedwars.location.MapNameHud
 import tomeko.hybedwars.teammates.TeammateHud
 *///?}
 //? if 1.8.9
-//import tomeko.hybedwars.restylers.ColoredBeds
+import tomeko.hybedwars.restylers.ColoredBeds
 import tomeko.hybedwars.utils.Constants
 import tomeko.hybedwars.utils.NotifySounds
 
@@ -60,7 +60,7 @@ object HyBedWarsConfig : Config(
 
         //~ if forge addCallback -> addListener {
         //? if 1.8.9
-        //addCallback("coloredBeds") { ColoredBeds.reloadRenderers() }
+        addCallback("coloredBeds") { ColoredBeds.reloadRenderers() }
         addCallback("blockNotifySound") { NotifySounds.play(blockNotifySound, survivalOnly = false) }
         addCallback("teammateDeathSoundType") { NotifySounds.play(teammateDeathSoundType, survivalOnly = false) }
         //~}
@@ -372,7 +372,7 @@ object HyBedWarsConfig : Config(
     /*@Exclude
     *///?}
     //? if 1.8.9
-    //private const val SUBCATEGORY_COLORED_BEDS = "Colored Beds"
+    private const val SUBCATEGORY_COLORED_BEDS = "Colored Beds"
 
     //? if forge {
     /*@Switch(
@@ -383,14 +383,14 @@ object HyBedWarsConfig : Config(
     )
     var coloredBeds = true
     *///?} elif ornithe {
-    /*@Switch(
+    @Switch(
         title = "Colored Beds",
         description = "Make beds a different color depending on the team they are on.",
         category = CATEGORY_RESTYLERS,
         subcategory = SUBCATEGORY_COLORED_BEDS
     )
     var coloredBeds = true
-    *///?}
+    //?}
 
 
     //? if forge {

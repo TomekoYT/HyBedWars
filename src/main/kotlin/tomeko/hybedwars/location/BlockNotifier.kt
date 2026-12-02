@@ -1,16 +1,16 @@
 package tomeko.hybedwars.location
 
 //? if 1.8.9 {
-/*import net.minecraft.block.BlockTNT as TntBlock
+import net.minecraft.block.BlockTNT as TntBlock
 import net.minecraft.client.Minecraft
 import net.minecraft.item.ItemBlock as BlockItem
 import tomeko.hybedwars.event.ClientTickEvents
-*///?} else {
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
+//?} else {
+/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.minecraft.client.Minecraft
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.level.block.TntBlock
-//?}
+*///?}
 import net.hypixel.data.type.GameType
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.utils.NotifySounds
@@ -24,18 +24,18 @@ object BlockNotifier {
 
     private fun onTick() {
         //? if 1.8.9 {
-        /*val mc = Minecraft.getMinecraft()
+        val mc = Minecraft.getMinecraft()
         if (mc.thePlayer == null || mc.theWorld == null) return
         val stack = mc.thePlayer.currentEquippedItem ?: return
         val count = stack.stackSize
-        *///?} else {
-        val mc = Minecraft.getInstance()
+        //?} else {
+        /*val mc = Minecraft.getInstance()
         val player = mc.player ?: return
         if (mc.level == null) return
         val stack = player.mainHandItem
         if (stack.isEmpty) return
         val count = stack.count
-        //?}
+        *///?}
 
         if (!HypixelPackets.onHypixel || !HyBedWarsConfig.blockNotify || HypixelPackets.currentServerType == null || !HypixelPackets.inGame) return
 

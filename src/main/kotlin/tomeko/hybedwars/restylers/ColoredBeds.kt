@@ -1,7 +1,7 @@
 package tomeko.hybedwars.restylers
 
 //? if 1.8.9 {
-/*import net.minecraft.block.BlockBed
+import net.minecraft.block.BlockBed
 import net.minecraft.block.BlockDirectional
 import net.minecraft.block.state.IBlockState
 import net.minecraft.client.Minecraft
@@ -202,4 +202,4 @@ object ColoredBeds {
         for (models in states.values) models.fill(null)
     }
 }
-*///?}
+//?}

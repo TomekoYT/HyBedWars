@@ -1,7 +1,7 @@
 package tomeko.hybedwars.mixins;
 
 //? if 1.8.9 {
-/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.GuiNewChat;
 import net.minecraft.client.network.NetHandlerPlayClient;
@@ -45,4 +45,4 @@ abstract class NetHandlerPlayClientMixin {
         return message;
     }
 }
-*///?}
+//?}

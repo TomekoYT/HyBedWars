@@ -1,7 +1,7 @@
 package tomeko.hybedwars.event;
 
 //? if 1.8.9 {
-/*public final class LevelRenderEvents {
+public final class LevelRenderEvents {
     private LevelRenderEvents() {}
 
     public static final Event<Start> START = Event.create(Start.class, listeners -> ctx -> {
@@ -67,4 +67,4 @@ package tomeko.hybedwars.event;
         void onEnd(RenderWorldLastEvent context);
     }
 }
-*///?}
+//?}

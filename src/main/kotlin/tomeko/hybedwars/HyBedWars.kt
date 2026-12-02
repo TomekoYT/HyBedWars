@@ -5,10 +5,10 @@ package tomeko.hybedwars
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.event.FMLInitializationEvent
 *///?} elif ornithe {
-/*import net.ornithemc.osl.entrypoints.api.ModInitializer
-*///?} else {
-import net.fabricmc.api.ClientModInitializer
-//?}
+import net.ornithemc.osl.entrypoints.api.ModInitializer
+//?} else {
+/*import net.fabricmc.api.ClientModInitializer
+*///?}
 import tomeko.hybedwars.commands.*
 import tomeko.hybedwars.config.*
 import tomeko.hybedwars.location.*
@@ -28,10 +28,10 @@ import tomeko.hybedwars.utils.*
 *///?}
 class HyBedWars
 //? if ornithe {
-/*: ModInitializer
-*///?} elif fabric {
-    : ClientModInitializer
-//?}
+: ModInitializer
+//?} elif fabric {
+    /*: ClientModInitializer
+*///?}
 {
     //? if forge {
     /*@Mod.EventHandler
@@ -40,10 +40,10 @@ class HyBedWars
     //?}
     fun
     //? if ornithe {
-    /*init(
-    *///?} else {
-            onInitializeClient(
-        //?}
+    init(
+    //?} else {
+            /*onInitializeClient(
+        *///?}
         //? if forge {
         /*event: FMLInitializationEvent
         *///?}
@@ -71,7 +71,7 @@ class HyBedWars
         HypixelPackets.register()
 
         //? if 1.8.9
-        //ColoredBeds.register()
+        ColoredBeds.register()
 
         ItemTracker.register()
 

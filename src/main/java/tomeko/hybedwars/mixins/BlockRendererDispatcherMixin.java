@@ -1,7 +1,7 @@
 package tomeko.hybedwars.mixins;
 
 //? if 1.8.9 {
-/*import net.minecraft.block.state.IBlockState;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.BlockRendererDispatcher;
 import net.minecraft.client.resources.model.IBakedModel;
 import net.minecraft.util.BlockPos;
@@ -22,4 +22,4 @@ abstract class BlockRendererDispatcherMixin {
         }
     }
 }
-*///?}
+//?}

@@ -2,15 +2,15 @@ package tomeko.hybedwars.utils
 
 import net.minecraft.client.Minecraft
 //? if !1.8.9 {
-import net.minecraft.sounds.SoundEvents
+/*import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.animal.feline.CatSoundVariants
 import net.minecraft.world.entity.animal.wolf.WolfSoundVariants
-//?}
+*///?}
 
 object NotifySounds {
     fun play(index: Int, survivalOnly: Boolean) {
         //? if 1.8.9 {
-        /*val mc = Minecraft.getMinecraft()
+        val mc = Minecraft.getMinecraft()
         val player = mc.thePlayer ?: return
         if (survivalOnly && !mc.playerController.gameIsSurvivalOrAdventure()) return
         val sound = when (index) {
@@ -26,8 +26,8 @@ object NotifySounds {
             else -> return
         }
         player.playSound(sound, 1f, 1f)
-        *///?} else {
-        val mc = Minecraft.getInstance()
+        //?} else {
+        /*val mc = Minecraft.getInstance()
         if (survivalOnly && mc.gameMode?.canHurtPlayer() != true) return
         val sound = when (index) {
             0 -> SoundEvents.EXPERIENCE_ORB_PICKUP
@@ -42,6 +42,6 @@ object NotifySounds {
             else -> null
         } ?: return
         mc.player?.playSound(sound, 1f, 1f)
-        //?}
+        *///?}
     }
 }

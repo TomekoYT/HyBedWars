@@ -2,12 +2,12 @@ package tomeko.hybedwars.teammates
 
 import net.minecraft.client.Minecraft
 //? if 1.8.9 {
-/*import net.minecraft.client.network.NetworkPlayerInfo
+import net.minecraft.client.network.NetworkPlayerInfo
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.util.ResourceLocation
 import net.minecraft.world.WorldSettings
-*///?} else {
-import net.minecraft.client.multiplayer.PlayerInfo
+//?} else {
+/*import net.minecraft.client.multiplayer.PlayerInfo
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.FormattedText
 import net.minecraft.network.chat.Style
@@ -18,21 +18,21 @@ import net.minecraft.world.scores.DisplaySlot
 import net.minecraft.world.scores.PlayerTeam
 import net.minecraft.world.scores.ScoreHolder
 import java.util.Optional
-//?}
+*///?}
 import tomeko.hybedwars.location.HypixelPackets
 import tomeko.hybedwars.utils.removeFormatting
 
 //? if 1.8.9 {
-/*private typealias TabEntry = NetworkPlayerInfo
+private typealias TabEntry = NetworkPlayerInfo
 private typealias PlayerEntity = EntityPlayer
 /** Texture id of a player's skin. */
 typealias SkinId = ResourceLocation
-*///?} else {
-private typealias TabEntry = PlayerInfo
+//?} else {
+/*private typealias TabEntry = PlayerInfo
 private typealias PlayerEntity = Player
 /** Texture id of a player's skin. */
 typealias SkinId = Identifier
-//?}
+*///?}
 
 /**
  * Finds your teammates and their health.
@@ -52,14 +52,14 @@ object Teammates {
     )
 
     //? if !1.8.9 {
-    // Vanilla RGB values of the legacy color codes
+    /*// Vanilla RGB values of the legacy color codes
     private val LEGACY_COLORS = mapOf(
         0x000000 to '0', 0x0000AA to '1', 0x00AA00 to '2', 0x00AAAA to '3',
         0xAA0000 to '4', 0xAA00AA to '5', 0xFFAA00 to '6', 0xAAAAAA to '7',
         0x555555 to '8', 0x5555FF to '9', 0x55FF55 to 'a', 0x55FFFF to 'b',
         0xFF5555 to 'c', 0xFF55FF to 'd', 0xFFFF55 to 'e', 0xFFFFFF to 'f'
     )
-    //?}
+    *///?}
 
     /**
      * Everyone seen alive on our team this game, with their skin. When a player dies Hypixel either
@@ -77,26 +77,26 @@ object Teammates {
     fun collect(includeSelf: Boolean, includeDead: Boolean, range: Float, max: Int): List<Teammate> {
         val mc =
             //? if 1.8.9 {
-            /*Minecraft.getMinecraft()
-            *///?} else {
-            Minecraft.getInstance()
-            //?}
+            Minecraft.getMinecraft()
+            //?} else {
+            /*Minecraft.getInstance()
+            *///?}
 
         //? if 1.8.9 {
-        /*val me = mc.thePlayer ?: return emptyList()
+        val me = mc.thePlayer ?: return emptyList()
         val world = mc.theWorld ?: return emptyList()
         val net = mc.netHandler ?: return emptyList()
         val myInfo = net.getPlayerInfo(me.uniqueID)
         val entries: Collection<TabEntry> = net.playerInfoMap
         val myName = me.name
-        *///?} else {
-        val me = mc.player ?: return emptyList()
+        //?} else {
+        /*val me = mc.player ?: return emptyList()
         val world = mc.level ?: return emptyList()
         val net = mc.connection ?: return emptyList()
         val myInfo = net.getPlayerInfo(me.uuid)
         val entries: Collection<TabEntry> = net.onlinePlayers
         val myName = me.gameProfile.name()
-        //?}
+        *///?}
 
         // Forget the old team when we move to another server (a new game)
         val server = HypixelPackets.currentServerName
@@ -141,20 +141,20 @@ object Teammates {
             val displayName = "§$myColor$name"
 
             //? if 1.8.9 {
-            /*val player: PlayerEntity? = world.getPlayerEntityByName(name)
-            *///?} else {
-            val player: PlayerEntity? = world.players().firstOrNull { it.gameProfile.name() == name }
-            //?}
+            val player: PlayerEntity? = world.getPlayerEntityByName(name)
+            //?} else {
+            /*val player: PlayerEntity? = world.players().firstOrNull { it.gameProfile.name() == name }
+            *///?}
 
             if (nearbyOnly) {
                 // Unloaded players and spectators have no usable position, so they can't be "nearby".
                 if (!alive || player == null) continue
 
                 //? if 1.8.9 {
-                /*val distSq = player.getDistanceSqToEntity(me)
-                *///?} else {
-                val distSq = player.distanceToSqr(me)
-                //?}
+                val distSq = player.getDistanceSqToEntity(me)
+                //?} else {
+                /*val distSq = player.distanceToSqr(me)
+                *///?}
                 if (distSq > rangeSq) continue
 
                 val teammate =
@@ -204,51 +204,51 @@ object Teammates {
 
     private fun nameOf(info: TabEntry): String =
         //? if 1.8.9 {
-        /*info.gameProfile.name
-        *///?} else {
-        info.profile.name()
-        //?}
+        info.gameProfile.name
+        //?} else {
+        /*info.profile.name()
+        *///?}
 
     private fun skinOf(info: TabEntry): SkinId =
         //? if 1.8.9 {
-        /*info.locationSkin
-        *///?} else {
-        info.skin.body().texturePath()
-        //?}
+        info.locationSkin
+        //?} else {
+        /*info.skin.body().texturePath()
+        *///?}
 
     private fun isSpectator(info: TabEntry): Boolean =
         //? if 1.8.9 {
-        /*info.gameType == WorldSettings.GameType.SPECTATOR
-        *///?} else {
-        info.gameMode == GameType.SPECTATOR
-        //?}
+        info.gameType == WorldSettings.GameType.SPECTATOR
+        //?} else {
+        /*info.gameMode == GameType.SPECTATOR
+        *///?}
 
     private fun isDead(player: PlayerEntity): Boolean =
         //? if 1.8.9 {
-        /*player.isDead || player.health <= 0
-        *///?} else {
-        player.isDeadOrDying
-        //?}
+        player.isDead || player.health <= 0
+        //?} else {
+        /*player.isDeadOrDying
+        *///?}
 
     private fun tabListHealth(name: String): Float? {
         //? if 1.8.9 {
-        /*val scoreboard = Minecraft.getMinecraft().theWorld?.scoreboard ?: return null
+        val scoreboard = Minecraft.getMinecraft().theWorld?.scoreboard ?: return null
         val objective = scoreboard.getObjectiveInDisplaySlot(0) ?: return null
         // getObjectivesForEntity doesn't create an empty score like getValueFromObjective would.
         return scoreboard.getObjectivesForEntity(name)[objective]?.scorePoints?.toFloat()
-        *///?} else {
-        val scoreboard = Minecraft.getInstance().level?.scoreboard ?: return null
+        //?} else {
+        /*val scoreboard = Minecraft.getInstance().level?.scoreboard ?: return null
         val objective = scoreboard.getDisplayObjective(DisplaySlot.LIST) ?: return null
         return scoreboard.getPlayerScoreInfo(ScoreHolder.forNameOnly(name), objective)?.value()?.toFloat()
-        //?}
+        *///?}
     }
 
     /** The player's tab list name with legacy color codes. */
     private fun tabListName(info: TabEntry): String {
         //? if 1.8.9 {
-        /*return Minecraft.getMinecraft().ingameGUI.tabList.getPlayerName(info)
-        *///?} else {
-        val component = info.tabListDisplayName
+        return Minecraft.getMinecraft().ingameGUI.tabList.getPlayerName(info)
+        //?} else {
+        /*val component = info.tabListDisplayName
             ?: PlayerTeam.formatNameForTeam(info.team, Component.literal(nameOf(info)))
 
         val text = StringBuilder()
@@ -258,7 +258,7 @@ object Teammates {
             Optional.empty()
         }, Style.EMPTY)
         return text.toString()
-        //?}
+        *///?}
     }
 
     /**

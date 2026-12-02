@@ -96,3 +96,4 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 - [ArtixBTW](https://github.com/ArtixBTW) - HUD improvements, Config improvements, Hide Armor
 - [raconmeow](https://github.com/raconmeow) - Middle Click in Shop improvements
 - [Sammi Deftu](https://github.com/Deftu) - OneConfig 1.9.0 migration
+- [Luna](https://github.com/lunaynx) - OneConfig mod toggle support

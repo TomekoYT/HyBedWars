@@ -1,7 +1,7 @@
 package tomeko.hybedwars.mixins;
 
 //? if 1.8.9 {
-/*import net.minecraft.block.state.IBlockState;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockModelShapes;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -29,4 +29,4 @@ abstract class BlockModelShapesMixin {
         ColoredBeds.reloadModels();
     }
 }
-*///?}
+//?}

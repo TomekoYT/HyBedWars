@@ -17,12 +17,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 //? if ornithe {
-/*import net.minecraft.init.Items
+import net.minecraft.init.Items
 import net.minecraft.item.Item
-*///?} else {
-import net.minecraft.world.item.Item
+//?} else {
+/*import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
-//?}
+*///?}
 import org.polyfrost.compose.composables.PolyBox
 import org.polyfrost.compose.composables.PolyColumn
 import org.polyfrost.compose.composables.PolyMcText
@@ -61,31 +61,31 @@ class BedwarsResourceDisplay
 
         private fun iron(): Item =
         //? if 1.8.9 {
-        /*Items.iron_ingot
-            *///?} else {
-            Items.IRON_INGOT
-        //?}
+        Items.iron_ingot
+            //?} else {
+            /*Items.IRON_INGOT
+        *///?}
 
         private fun gold(): Item =
         //? if 1.8.9 {
-        /*Items.gold_ingot
-            *///?} else {
-            Items.GOLD_INGOT
-        //?}
+        Items.gold_ingot
+            //?} else {
+            /*Items.GOLD_INGOT
+        *///?}
 
         private fun diamond(): Item =
         //? if 1.8.9 {
-        /*Items.diamond
-            *///?} else {
-            Items.DIAMOND
-        //?}
+        Items.diamond
+            //?} else {
+            /*Items.DIAMOND
+        *///?}
 
         private fun emerald(): Item =
         //? if 1.8.9 {
-        /*Items.emerald
-            *///?} else {
-            Items.EMERALD
-        //?}
+        Items.emerald
+            //?} else {
+            /*Items.EMERALD
+        *///?}
 
         private fun items(): List<Item> = listOf(iron(), gold(), diamond(), emerald())
 

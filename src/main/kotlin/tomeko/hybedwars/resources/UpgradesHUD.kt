@@ -27,14 +27,14 @@ import net.minecraftforge.common.MinecraftForge
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import net.minecraftforge.fml.common.gameevent.TickEvent
 *///?} elif ornithe {
-//import net.minecraft.util.IChatComponent as Component
-//import tomeko.hybedwars.event.ClientReceiveMessageEvents
-//import tomeko.hybedwars.event.ClientTickEvents
+import net.minecraft.util.IChatComponent as Component
+import tomeko.hybedwars.event.ClientReceiveMessageEvents
+import tomeko.hybedwars.event.ClientTickEvents
 //?} else {
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
+/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.network.chat.Component
-//?}
+*///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.HypixelPackets
 import tomeko.hybedwars.utils.Constants
@@ -346,8 +346,8 @@ object BedwarsUpgradesTracker {
         registered = true
 
         //? if forge {
-        //MinecraftForge.EVENT_BUS.register(this)
-        //?} else {
+        /*MinecraftForge.EVENT_BUS.register(this)
+        *///?} else {
         ClientReceiveMessageEvents.GAME.register(::onGameMessage)
         ClientTickEvents.START_CLIENT_TICK.register { tick() }
         //?}
@@ -375,10 +375,10 @@ object BedwarsUpgradesTracker {
 
         handleMessage(
             //? if ornithe {
-            //component.unformattedText
+            component.unformattedText
             //?} else {
-            component.string
-            //?}
+            /*component.string
+            *///?}
         )
     }
     //?}
@@ -417,8 +417,8 @@ object BedwarsUpgradesTracker {
 
 class UpgradesHUD
 //? if forge {
-//: TextHud(false)
-//?} else {
+/*: TextHud(false)
+*///?} else {
     : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedWars Upgrades & Traps", Category.COMBAT)
 //?}
 {
@@ -438,8 +438,8 @@ class UpgradesHUD
 
     @Switch(
         //? if forge {
-        //name =
-        //?} else {
+        /*name =
+        *///?} else {
         title =
             //?}
             "Short Names",
@@ -452,8 +452,8 @@ class UpgradesHUD
 
     @Switch(
         //? if forge {
-        //name =
-        //?} else {
+        /*name =
+        *///?} else {
         title =
             //?}
             "Roman Numerals",
@@ -466,8 +466,8 @@ class UpgradesHUD
 
     @Switch(
         //? if forge {
-        //name =
-        //?} else {
+        /*name =
+        *///?} else {
         title =
             //?}
             "Show Counts",
@@ -489,8 +489,8 @@ class UpgradesHUD
 
     @Switch(
         //? if forge {
-        //name =
-        //?} else {
+        /*name =
+        *///?} else {
         title =
             //?}
             "Hide When None",
@@ -559,8 +559,8 @@ class UpgradesHUD
 
         val service = if (example) BedwarsUpgradesService.example() else BedwarsUpgradesTracker.service
         //? if forge {
-        //return service.getDisplayLines(shortNames, romanNumerals, showCounts = showCounts, hideWhenNone = hideWhenNone)
-        //?} else {
+        /*return service.getDisplayLines(shortNames, romanNumerals, showCounts = showCounts, hideWhenNone = hideWhenNone)
+        *///?} else {
         return service.getDisplayLines(shortNames, romanNumerals, upgradeOrder.asList(), showCounts, hideWhenNone)
         //?}
     }

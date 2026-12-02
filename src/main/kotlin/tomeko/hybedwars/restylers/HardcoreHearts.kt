@@ -5,12 +5,12 @@ package tomeko.hybedwars.restylers
 import net.minecraftforge.common.MinecraftForge
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 *///?} elif ornithe {
-/*import net.minecraft.util.IChatComponent as Component
+import net.minecraft.util.IChatComponent as Component
 import tomeko.hybedwars.event.ClientReceiveMessageEvents
-*///?} else {
-import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
+//?} else {
+/*import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.network.chat.Component
-//?}
+*///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.HypixelPackets
 import tomeko.hybedwars.utils.removeFormatting
@@ -69,10 +69,10 @@ object HardcoreHearts {
             //? if forge {
             /*event.message.unformattedText.removeFormatting()
             *///? elif ornithe {
-            /*component.unformattedText.removeFormatting()
-            *///?} else {
-            component.string.removeFormatting()
-            //?}
+            component.unformattedText.removeFormatting()
+            //?} else {
+            /*component.string.removeFormatting()
+            *///?}
 
         if (BED_DESTROYED.containsMatchIn(message)) {
             bedDestroyed = true

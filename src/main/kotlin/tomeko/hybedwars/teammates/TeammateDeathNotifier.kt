@@ -1,10 +1,10 @@
 package tomeko.hybedwars.teammates
 
 //? if 1.8.9 {
-/*import tomeko.hybedwars.event.ClientTickEvents
-*///?} else {
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
-//?}
+import tomeko.hybedwars.event.ClientTickEvents
+//?} else {
+/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
+*///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.HypixelPackets
 import tomeko.hybedwars.utils.NotifySounds

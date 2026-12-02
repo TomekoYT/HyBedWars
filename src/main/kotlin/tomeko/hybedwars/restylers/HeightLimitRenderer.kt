@@ -1,7 +1,7 @@
 package tomeko.hybedwars.restylers
 
 //? if 1.8.9 {
-/*import net.minecraft.client.Minecraft
+import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.WorldClient
 import net.minecraft.client.renderer.GlStateManager
 import net.minecraft.client.renderer.Tessellator
@@ -10,8 +10,8 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats
 import net.minecraft.init.Blocks
 import net.minecraft.util.BlockPos
 import org.lwjgl.opengl.GL11
-*///?} else {
-import com.mojang.blaze3d.vertex.VertexConsumer
+//?} else {
+/*import com.mojang.blaze3d.vertex.VertexConsumer
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
@@ -21,13 +21,13 @@ import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.core.BlockPos
 import net.minecraft.tags.BlockTags
 import org.joml.Matrix4f
-//?}
+*///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 //? if 1.8.9 {
-/*import tomeko.hybedwars.event.ClientTickEvents
+import tomeko.hybedwars.event.ClientTickEvents
 import tomeko.hybedwars.event.LevelRenderEvents
 import tomeko.hybedwars.event.RenderWorldLastEvent
-*///?}
+//?}
 import tomeko.hybedwars.location.HypixelPackets
 import kotlin.math.floor
 
@@ -68,10 +68,10 @@ object HeightLimitRenderer {
 
     private var cachedLevel:
     //? if 1.8.9 {
-    /*WorldClient? = null
-    *///?} else {
-            ClientLevel? = null
-    //?}
+    WorldClient? = null
+    //?} else {
+            /*ClientLevel? = null
+    *///?}
 
     private var lastPlayerChunkX = Int.MIN_VALUE
     private var lastPlayerChunkZ = Int.MIN_VALUE
@@ -108,10 +108,10 @@ object HeightLimitRenderer {
 
     fun register() {
         //? if >= 26.2 {
-        LevelRenderEvents.COLLECT_SUBMITS.register(::onWorldRender)
-        //?} else {
-        /*LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(::onWorldRender)
-        *///?}
+        /*LevelRenderEvents.COLLECT_SUBMITS.register(::onWorldRender)
+        *///?} else {
+        LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(::onWorldRender)
+        //?}
 
         ClientTickEvents.END_CLIENT_TICK.register { onClientTick() }
     }
@@ -179,10 +179,10 @@ object HeightLimitRenderer {
 
     private fun revalidateOneChunk(
         //? if 1.8.9 {
-        /*level: WorldClient,
-        *///?} else {
-        level: ClientLevel,
-        //?}
+        level: WorldClient,
+        //?} else {
+        /*level: ClientLevel,
+        *///?}
         targetY: Int
     ) {
         if (chunkMap.isEmpty()) {
@@ -255,9 +255,9 @@ object HeightLimitRenderer {
     private fun flushDirty(
         level:
         //? if 1.8.9
-        //WorldClient,
+        WorldClient,
         //? else
-        ClientLevel,
+        //ClientLevel,
         targetY: Int
     ) {
         if (dirtyKeys.isEmpty()) return
@@ -272,10 +272,10 @@ object HeightLimitRenderer {
     private fun buildChunk(
         cache: ChunkCache,
         //? if 1.8.9 {
-        /*level: WorldClient,
-        *///?} else {
-        level: ClientLevel,
-        //?}
+        level: WorldClient,
+        //?} else {
+        /*level: ClientLevel,
+        *///?}
         targetY: Int
     ) {
         val baseX = cache.cx shl CHUNK_SHIFT
@@ -286,8 +286,8 @@ object HeightLimitRenderer {
         val correctBlock = BooleanArray(16 * 16)
 
         //? if fabric {
-        val mutablePos = BlockPos.MutableBlockPos()
-        //?}
+        /*val mutablePos = BlockPos.MutableBlockPos()
+        *///?}
 
         for (dx in -1..16) {
             for (dz in -1..16) {
@@ -297,7 +297,7 @@ object HeightLimitRenderer {
                 val haloIndex = (dx + 1) * 18 + (dz + 1)
 
                 //? if 1.8.9 {
-                /*val pos = BlockPos(wx, targetY, wz)
+                val pos = BlockPos(wx, targetY, wz)
                 val state = level.getBlockState(pos)
 
                 haloAir[haloIndex] = level.isAirBlock(pos)
@@ -305,8 +305,8 @@ object HeightLimitRenderer {
                 if (dx in 0..15 && dz in 0..15) {
                     correctBlock[dx * 16 + dz] = state.block == Blocks.wool
                 }
-                *///?} else {
-                mutablePos.set(wx, targetY, wz)
+                //?} else {
+                /*mutablePos.set(wx, targetY, wz)
 
                 val state = level.getBlockState(mutablePos)
 
@@ -315,7 +315,7 @@ object HeightLimitRenderer {
                 if (dx in 0..15 && dz in 0..15) {
                     correctBlock[dx * 16 + dz] = !state.isAir && state.`is`(BlockTags.WOOL)
                 }
-                //?}
+                *///?}
             }
         }
 
@@ -377,7 +377,7 @@ object HeightLimitRenderer {
                 }
 
                 //? if 1.8.9 {
-                /*val abovePos = BlockPos(baseX + lx, targetY + 1, baseZ + lz)
+                val abovePos = BlockPos(baseX + lx, targetY + 1, baseZ + lz)
                 val belowPos = BlockPos(baseX + lx, targetY - 1, baseZ + lz)
 
                 if (level.isAirBlock(abovePos)) {
@@ -387,8 +387,8 @@ object HeightLimitRenderer {
                 if (level.isAirBlock(belowPos)) {
                     bottomMask[index] = true
                 }
-                *///?} else {
-                mutablePos.set(baseX + lx, targetY + 1, baseZ + lz)
+                //?} else {
+                /*mutablePos.set(baseX + lx, targetY + 1, baseZ + lz)
 
                 if (level.getBlockState(mutablePos).isAir) {
                     topMask[index] = true
@@ -399,7 +399,7 @@ object HeightLimitRenderer {
                 if (level.getBlockState(mutablePos).isAir) {
                     bottomMask[index] = true
                 }
-                //?}
+                *///?}
             }
         }
 
@@ -580,10 +580,10 @@ object HeightLimitRenderer {
 
     private fun onWorldRender(
         //? if 1.8.9 {
-        /*event: RenderWorldLastEvent
-        *///?} else {
-        context: LevelRenderContext
-        //?}
+        event: RenderWorldLastEvent
+        //?} else {
+        /*context: LevelRenderContext
+        *///?}
     ) {
         if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.heightOverlay || !HypixelPackets.inBedwars)) {
             return
@@ -591,25 +591,25 @@ object HeightLimitRenderer {
 
         val mc =
         //? if 1.8.9 {
-        /*Minecraft.getMinecraft()
-            *///?} else {
-            Minecraft.getInstance()
-        //?}
+        Minecraft.getMinecraft()
+            //?} else {
+            /*Minecraft.getInstance()
+        *///?}
 
         val player =
         //? if 1.8.9 {
-        /*mc.thePlayer
-            *///?} else {
-            mc.player
-            //?}
+        mc.thePlayer
+            //?} else {
+            /*mc.player
+            *///?}
                 ?: return
 
         val level =
         //? if 1.8.9 {
-        /*mc.theWorld
-            *///?} else {
-            mc.level
-            //?}
+        mc.theWorld
+            //?} else {
+            /*mc.level
+            *///?}
                 ?: return
 
         val map = HypixelPackets.currentMapName ?: return
@@ -618,50 +618,50 @@ object HeightLimitRenderer {
         val targetY = if (HyBedWarsConfig.debugModeEnabled) HyBedWarsConfig.debugModeHeight else limits!!.maxBuild - 1
 
         //? if 1.8.9 {
-        /*val partialTicks = event.partialTicks
-        *///?} elif >= 26.2 {
-        val camera = mc.gameRenderer.mainCamera()
-        //?} else {
+        val partialTicks = event.partialTicks
+        //?} elif >= 26.2 {
+        /*val camera = mc.gameRenderer.mainCamera()
+        *///?} else {
         /*val camera = mc.gameRenderer.mainCamera
         *///?}
 
         val viewerX =
         //? if 1.8.9 {
-                /*player.lastTickPosX +
+                player.lastTickPosX +
                     (player.posX - player.lastTickPosX) * partialTicks
-                    *///?} else {
-            camera.position().x
-        //?}
+                    //?} else {
+            /*camera.position().x
+        *///?}
 
         val viewerY =
         //? if 1.8.9 {
-                /*player.lastTickPosY +
+                player.lastTickPosY +
                     (player.posY - player.lastTickPosY) * partialTicks
-                    *///?} else {
-            camera.position().y
-        //?}
+                    //?} else {
+            /*camera.position().y
+        *///?}
 
         val viewerZ =
         //? if 1.8.9 {
-                /*player.lastTickPosZ +
+                player.lastTickPosZ +
                     (player.posZ - player.lastTickPosZ) * partialTicks
-                    *///?} else {
-            camera.position().z
-        //?}
+                    //?} else {
+            /*camera.position().z
+        *///?}
 
         val playerX =
         //? if 1.8.9 {
-        /*floor(player.posX).toInt()
-            *///?} else {
-            floor(player.x).toInt()
-        //?}
+        floor(player.posX).toInt()
+            //?} else {
+            /*floor(player.x).toInt()
+        *///?}
 
         val playerZ =
         //? if 1.8.9 {
-        /*floor(player.posZ).toInt()
-            *///?} else {
-            floor(player.z).toInt()
-        //?}
+        floor(player.posZ).toInt()
+            //?} else {
+            /*floor(player.z).toInt()
+        *///?}
 
         syncCacheRegion(
             map,
@@ -674,7 +674,7 @@ object HeightLimitRenderer {
         flushDirty(level, targetY)
 
         //? if 1.8.9 {
-        /*val tessellator = Tessellator.getInstance()
+        val tessellator = Tessellator.getInstance()
         val buffer = tessellator.worldRenderer
 
         GlStateManager.pushMatrix()
@@ -721,13 +721,13 @@ object HeightLimitRenderer {
         GlStateManager.disableBlend()
 
         GlStateManager.popMatrix()
-        *///?} else {
-        val matrices = context.poseStack()
+        //?} else {
+        /*val matrices = context.poseStack()
 
         matrices.pushPose()
 
         //? if >= 26.2 {
-        val collector =
+        /*val collector =
             context.submitNodeCollector().order(1)
 
         collector.submitCustomGeometry(
@@ -744,8 +744,8 @@ object HeightLimitRenderer {
                 viewerZ
             )
         }
-        //?} else {
-        /*val consumers = context.bufferSource()
+        *///?} else {
+        val consumers = context.bufferSource()
 
         val buffer =
             consumers.getBuffer(RenderTypes.debugFilledBox())
@@ -761,20 +761,20 @@ object HeightLimitRenderer {
             viewerY,
             viewerZ
         )
-        *///?}
+        //?}
 
         matrices.popPose()
-        //?}
+        *///?}
     }
 
     private fun syncCacheRegion(
         map: String,
         targetY: Int,
         //? if 1.8.9 {
-        /*level: WorldClient,
-        *///?} else {
-        level: ClientLevel,
-        //?}
+        level: WorldClient,
+        //?} else {
+        /*level: ClientLevel,
+        *///?}
         playerX: Int,
         playerZ: Int
     ) {
@@ -856,14 +856,14 @@ object HeightLimitRenderer {
 
     private fun renderCachedOverlay(
         //? if fabric {
-        p: Matrix4f,
-        //?}
+        /*p: Matrix4f,
+        *///?}
         buffer:
         //? if 1.8.9 {
-        /*WorldRenderer,
-        *///?} else {
-        VertexConsumer,
-        //?}
+        WorldRenderer,
+        //?} else {
+        /*VertexConsumer,
+        *///?}
         playerX: Int,
         playerZ: Int,
         viewerX: Double,
@@ -930,8 +930,8 @@ object HeightLimitRenderer {
                     if (face == FACE_TOP) {
                         drawTop(
                             //? if fabric {
-                            p,
-                            //?}
+                            /*p,
+                            *///?}
                             buffer,
                             x0,
                             y,
@@ -943,8 +943,8 @@ object HeightLimitRenderer {
                     } else {
                         drawBottom(
                             //? if fabric {
-                            p,
-                            //?}
+                            /*p,
+                            *///?}
                             buffer,
                             x0,
                             y,
@@ -979,8 +979,8 @@ object HeightLimitRenderer {
                     if (face == FACE_NORTH) {
                         drawNorth(
                             //? if fabric {
-                            p,
-                            //?}
+                            /*p,
+                            *///?}
                             buffer,
                             x0,
                             x1,
@@ -992,8 +992,8 @@ object HeightLimitRenderer {
                     } else {
                         drawSouth(
                             //? if fabric {
-                            p,
-                            //?}
+                            /*p,
+                            *///?}
                             buffer,
                             x0,
                             x1,
@@ -1028,8 +1028,8 @@ object HeightLimitRenderer {
                     if (face == FACE_WEST) {
                         drawWest(
                             //? if fabric {
-                            p,
-                            //?}
+                            /*p,
+                            *///?}
                             buffer,
                             x,
                             y0,
@@ -1041,8 +1041,8 @@ object HeightLimitRenderer {
                     } else {
                         drawEast(
                             //? if fabric {
-                            p,
-                            //?}
+                            /*p,
+                            *///?}
                             buffer,
                             x,
                             y0,
@@ -1059,11 +1059,11 @@ object HeightLimitRenderer {
 
     private fun drawTop(
         //? if 1.8.9 {
-        /*buffer: WorldRenderer,
-        *///?} else {
-        p: Matrix4f,
+        buffer: WorldRenderer,
+        //?} else {
+        /*p: Matrix4f,
         buffer: VertexConsumer,
-        //?}
+        *///?}
         x0: Float,
         y: Float,
         z0: Float,
@@ -1073,8 +1073,8 @@ object HeightLimitRenderer {
     ) {
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x0,
             y,
@@ -1084,8 +1084,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x0,
             y,
@@ -1095,8 +1095,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x1,
             y,
@@ -1106,8 +1106,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x1,
             y,
@@ -1118,11 +1118,11 @@ object HeightLimitRenderer {
 
     private fun drawBottom(
         //? if 1.8.9 {
-        /*buffer: WorldRenderer,
-        *///?} else {
-        p: Matrix4f,
+        buffer: WorldRenderer,
+        //?} else {
+        /*p: Matrix4f,
         buffer: VertexConsumer,
-        //?}
+        *///?}
         x0: Float,
         y: Float,
         z0: Float,
@@ -1132,8 +1132,8 @@ object HeightLimitRenderer {
     ) {
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x0,
             y,
@@ -1143,8 +1143,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x1,
             y,
@@ -1154,8 +1154,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x1,
             y,
@@ -1165,8 +1165,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x0,
             y,
@@ -1177,11 +1177,11 @@ object HeightLimitRenderer {
 
     private fun drawNorth(
         //? if 1.8.9 {
-        /*buffer: WorldRenderer,
-        *///?} else {
-        p: Matrix4f,
+        buffer: WorldRenderer,
+        //?} else {
+        /*p: Matrix4f,
         buffer: VertexConsumer,
-        //?}
+        *///?}
         x0: Float,
         x1: Float,
         y0: Float,
@@ -1191,8 +1191,8 @@ object HeightLimitRenderer {
     ) {
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x0,
             y0,
@@ -1202,8 +1202,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x0,
             y1,
@@ -1213,8 +1213,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x1,
             y1,
@@ -1224,8 +1224,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x1,
             y0,
@@ -1236,11 +1236,11 @@ object HeightLimitRenderer {
 
     private fun drawSouth(
         //? if 1.8.9 {
-        /*buffer: WorldRenderer,
-        *///?} else {
-        p: Matrix4f,
+        buffer: WorldRenderer,
+        //?} else {
+        /*p: Matrix4f,
         buffer: VertexConsumer,
-        //?}
+        *///?}
         x0: Float,
         x1: Float,
         y0: Float,
@@ -1250,8 +1250,8 @@ object HeightLimitRenderer {
     ) {
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x1,
             y0,
@@ -1261,8 +1261,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x1,
             y1,
@@ -1272,8 +1272,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x0,
             y1,
@@ -1283,8 +1283,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x0,
             y0,
@@ -1295,11 +1295,11 @@ object HeightLimitRenderer {
 
     private fun drawWest(
         //? if 1.8.9 {
-        /*buffer: WorldRenderer,
-        *///?} else {
-        p: Matrix4f,
+        buffer: WorldRenderer,
+        //?} else {
+        /*p: Matrix4f,
         buffer: VertexConsumer,
-        //?}
+        *///?}
         x: Float,
         y0: Float,
         y1: Float,
@@ -1309,8 +1309,8 @@ object HeightLimitRenderer {
     ) {
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x,
             y0,
@@ -1320,8 +1320,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x,
             y1,
@@ -1331,8 +1331,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x,
             y1,
@@ -1342,8 +1342,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x,
             y0,
@@ -1354,11 +1354,11 @@ object HeightLimitRenderer {
 
     private fun drawEast(
         //? if 1.8.9 {
-        /*buffer: WorldRenderer,
-        *///?} else {
-        p: Matrix4f,
+        buffer: WorldRenderer,
+        //?} else {
+        /*p: Matrix4f,
         buffer: VertexConsumer,
-        //?}
+        *///?}
         x: Float,
         y0: Float,
         y1: Float,
@@ -1368,8 +1368,8 @@ object HeightLimitRenderer {
     ) {
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x,
             y0,
@@ -1379,8 +1379,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x,
             y1,
@@ -1390,8 +1390,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x,
             y1,
@@ -1401,8 +1401,8 @@ object HeightLimitRenderer {
 
         vertex(
             //? if fabric {
-            p,
-            //?}
+            /*p,
+            *///?}
             buffer,
             x,
             y0,
@@ -1413,18 +1413,18 @@ object HeightLimitRenderer {
 
     private fun vertex(
         //? if 1.8.9 {
-        /*buffer: WorldRenderer,
-        *///?} else {
-        p: Matrix4f,
+        buffer: WorldRenderer,
+        //?} else {
+        /*p: Matrix4f,
         buffer: VertexConsumer,
-        //?}
+        *///?}
         x: Float,
         y: Float,
         z: Float,
         alpha: Float
     ) {
         //? if 1.8.9 {
-        /*buffer
+        buffer
             .pos(
                 x.toDouble(),
                 y.toDouble(),
@@ -1437,8 +1437,8 @@ object HeightLimitRenderer {
                 alpha
             )
             .endVertex()
-        *///?} else {
-        buffer
+        //?} else {
+        /*buffer
             .addVertex(p, x, y, z)
             .setColor(
                 0f,
@@ -1446,6 +1446,6 @@ object HeightLimitRenderer {
                 0f,
                 alpha
             )
-        //?}
+        *///?}
     }
 }

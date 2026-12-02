@@ -1,7 +1,7 @@
 package tomeko.hybedwars.mixins;
 
 //? if 1.8.9 {
-/*import net.minecraft.client.renderer.texture.IIconCreator;
+import net.minecraft.client.renderer.texture.IIconCreator;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.resources.IResourceManager;
@@ -25,4 +25,4 @@ abstract class TextureMapMixin {
         }
     }
 }
-*///?}
+//?}
