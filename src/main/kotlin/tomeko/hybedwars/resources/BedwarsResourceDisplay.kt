@@ -431,6 +431,7 @@ class BedwarsResourceDisplay
         scale: Float,
         example: Boolean
     ) {
+        if (!HyBedWarsConfig.enabled) return
         if (
             !example
             && !HyBedWarsConfig.debugModeEnabled
