@@ -63,6 +63,16 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 - Map Name
 - Game Mode (Solo, Doubles, 3v3v3v3, 4v4v4v4, 4v4, Dreams modes and more)
 
+### Session
+
+#### Session Tracker HUD
+
+- Track your current game stats
+- Track your overall session stats
+- Show winstreak and win ratio
+- Show total games played in session
+- Show game time, session time and average time
+
 ### Potion Effects
 
 #### Mining Fatigue
@@ -91,7 +101,7 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 
 ## Special Thanks
 
-- [Wyvest](https://github.com/Wyvest) - Block Notifier, Colored Beds, Mining Fatigue Notifier, Config descriptions improvements
+- [Wyvest](https://github.com/Wyvest) - Block Notifier, Colored Beds, Mining Fatigue Notifier
 - [ooTruffle](https://github.com/ooTruffle) - Height Limit, Map Name, Game Mode, Teammates and Upgrades HUDs
 - [ArtixBTW](https://github.com/ArtixBTW) - HUD improvements, Config improvements, Hide Armor
 - [raconmeow](https://github.com/raconmeow) - Middle Click in Shop improvements
