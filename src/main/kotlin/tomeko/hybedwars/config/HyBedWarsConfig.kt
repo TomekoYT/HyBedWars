@@ -88,7 +88,7 @@ object HyBedWarsConfig : Config(
         title =
             //?}
             "Use Middle Click in Shop",
-        description = "Replace middle click with left click in BedWars item shop",
+        description = "Replace left click with middle click in the BedWars item shop",
         category = CATEGORY_RESOURCES,
         subcategory = SUBCATEGORY_SHOP
     )
@@ -214,7 +214,7 @@ object HyBedWarsConfig : Config(
         title =
             //?}
             "Notify When Blocks Run Out",
-        description = "Pings you via a sound when your blocks are running out.",
+        description = "Play a sound when your blocks are running out.",
         category = CATEGORY_LOCATION,
         subcategory = SUBCATEGORY_BLOCK_NOTIFIER
     )
@@ -226,8 +226,8 @@ object HyBedWarsConfig : Config(
         *///?} else {
         title =
             //?}
-            "Block Number",
-        description = "Modify the number of blocks you (don't?) have for the Notify When Blocks Run Out feature to work.",
+            "Warn At (Blocks Left)",
+        description = "Play the sound when the blocks in your hand drop to this number or less.",
         min = 4f, max = 20f,
         //? if forge
         //step = 1,
@@ -318,8 +318,8 @@ object HyBedWarsConfig : Config(
         *///?} else {
         title =
             //?}
-            "Disable Mining Fatigue Notification in SkyBlock",
-        description = "Disable the mining fatigue notification in SkyBlock.",
+            "No Mining Fatigue Notification in SkyBlock",
+        description = "Don't send the mining fatigue notification while in SkyBlock.",
         category = CATEGORY_POTION_EFFECTS,
         subcategory = SUBCATEGORY_MINING_FATIGUE
     )
@@ -355,8 +355,8 @@ object HyBedWarsConfig : Config(
         *///?} else {
         title =
             //?}
-            "Opacity",
-        description = "Set opacity of height overlay blocks darkening in Hypixel BedWars",
+            "Opacity (%)",
+        description = "How dark the blocks at the height limit are in Hypixel BedWars",
         min = 0f, max = 100f,
         //? if forge
         //step = 1,
@@ -424,7 +424,7 @@ object HyBedWarsConfig : Config(
         title =
             //?}
             "Hide Armor",
-        description = "Hides Leather Armor",
+        description = "Hide leather armor in Hypixel BedWars games.",
         category = CATEGORY_RESTYLERS,
         subcategory = SUBCATEGORY_HIDE_ARMOR
     )
