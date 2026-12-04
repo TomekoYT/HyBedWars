@@ -64,9 +64,6 @@ object HyBedWarsConfig : Config(
         addCallback("blockNotifySound") { NotifySounds.play(blockNotifySound, survivalOnly = false) }
         addCallback("teammateDeathSoundType") { NotifySounds.play(teammateDeathSoundType, survivalOnly = false) }
         //~}
-        hideIf("debugModeInfo") { true }
-        hideIf("debugModeEnabled") { true }
-        hideIf("debugModeHeight") { true }
     }
 
     //? if !forge {
