@@ -108,7 +108,7 @@ object HyBedWarsConfig : Config(
     var bedwarsResourceDisplay = BedwarsResourceDisplay()
     *///?} else {
     @Info(
-        title = "Resource Display can be edited by clicking Edit HUD in the top left corner",
+        title = "Resource Display can be edited by clicking Edit HUD in the bottom left corner",
         category = CATEGORY_RESOURCES,
         subcategory = SUBCATEGORY_BEDWARS_RESOURCE_DISPLAY
     )
@@ -129,7 +129,7 @@ object HyBedWarsConfig : Config(
     var upgradesHUD = UpgradesHUD()
     *///?} else {
     @Info(
-        title = "Upgrades HUD can be edited by clicking Edit HUD in the top left corner",
+        title = "Upgrades HUD can be edited by clicking Edit HUD in the bottom left corner",
         category = CATEGORY_RESOURCES,
         subcategory = SUBCATEGORY_UPGRADES_HUD
     )
@@ -189,7 +189,7 @@ object HyBedWarsConfig : Config(
     var teammateHud = TeammateHud()
     *///?} else {
     @Info(
-        title = "Teammates HUD can be added by clicking Edit HUD in the top left corner",
+        title = "Teammates HUD can be added by clicking Edit HUD in the bottom left corner",
         category = CATEGORY_TEAMMATES,
         subcategory = SUBCATEGORY_TEAMMATES_HUD
     )
@@ -281,7 +281,7 @@ object HyBedWarsConfig : Config(
     var gameModeHud = GameModeHud()
     *///?} else {
     @Info(
-        title = "Height Limit, Map Name and Game Mode HUDs can be added by clicking Edit HUD in the top left corner",
+        title = "Height Limit, Map Name and Game Mode HUDs can be added by clicking Edit HUD in the bottom left corner",
         category = CATEGORY_LOCATION,
         subcategory = SUBCATEGORY_LOCATION_HUDS
     )
