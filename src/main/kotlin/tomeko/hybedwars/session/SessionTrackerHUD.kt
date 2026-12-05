@@ -185,11 +185,8 @@ class SessionTrackerHUD
 
         private fun handleMessage(raw: String) {
             if (!inGameSession) return
-
-            for (line in raw.removeFormatting().lines()) {
-                val message = line.trim()
-                if (message.isNotEmpty() && !PLAYER_CHAT.matches(message)) handleLine(message)
-            }
+            val message = raw.removeFormatting().trim()
+            if (message.isNotEmpty() && !PLAYER_CHAT.matches(message)) handleLine(message)
         }
 
         private fun handleLine(message: String) {
