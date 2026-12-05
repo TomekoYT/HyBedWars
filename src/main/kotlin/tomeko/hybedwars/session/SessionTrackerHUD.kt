@@ -457,7 +457,7 @@ class SessionTrackerHUD
     override val description: String = "Kills, finals, beds, wins and timers for this BedWars session."
 
     override fun update(): Boolean {
-        linesState.value = buildLines(!isReal || HudManager.isEditing)
+        linesState.value = buildLines(!isReal || (HudManager.isEditing && !visible))
         return true
     }
 
