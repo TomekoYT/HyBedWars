@@ -25,19 +25,21 @@ import net.minecraft.world.item.Items
 *///?}
 import org.polyfrost.compose.composables.PolyBox
 import org.polyfrost.compose.composables.PolyColumn
-import org.polyfrost.compose.composables.PolyMcText
 import org.polyfrost.compose.composables.PolyModifier
 import org.polyfrost.compose.composables.PolyRow
 import org.polyfrost.compose.composables.absoluteAt
 import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
 import org.polyfrost.compose.layout.PolyInsets
-import org.polyfrost.compose.mc.McFontQueue
 import org.polyfrost.compose.minecraft.mc.NodeMcItemIcon
-import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
+import org.polyfrost.oneconfig.api.hud.v1.TextRun
+import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import tomeko.hybedwars.utils.HudTextStyle
+import tomeko.hybedwars.utils.StyledText
+import tomeko.hybedwars.utils.textAlignFraction
 //?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.HypixelPackets
@@ -283,12 +285,13 @@ class BedwarsResourceDisplay
             //?}
             "Padding Side",
         description = "Change padding side of the display in vertical mode",
-        options = ["Left", "Middle", "Right"],
+        options = ["Left", "Middle", "Right", "Auto"],
         //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
         //?}
     )
-    var paddingSide = 0
+    // Auto lines up like OneConfig's other HUDs: with the side of the screen it's on, or its content alignment with a static size
+    var paddingSide = 3
 
     @Switch(
         //? if forge {
@@ -583,30 +586,30 @@ class BedwarsResourceDisplay
         val entries = entriesState.value
         if (entries.isEmpty()) return
 
-        val scale = textScale
-        val color = PolyColor(textColor, textChroma, textChromaSpeed)
-        val shadow = showShadow
+        val style = HudTextStyle(this)
+        val scale = style.scale
         val gap = countersPadding * scale
 
         PolyBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
             if (mode == 1) {
                 PolyRow(gap = gap) {
-                    for (entry in entries) ResourceEntry(entry, color, shadow, scale)
+                    for (entry in entries) ResourceEntry(entry, style)
                 }
             } else {
-                val widths = entries.map { entryWidth(it, scale) }
+                val widths = entries.map { entryWidth(it, style) }
                 val maxWidth = widths.maxOrNull() ?: 0f
+                val fraction = when (paddingSide) {
+                    0 -> 0f
+                    1 -> 0.5f
+                    2 -> 1f
+                    else -> textAlignFraction
+                }
 
                 PolyColumn(gap = gap) {
                     for ((i, entry) in entries.withIndex()) {
-                        val offsetX = when (paddingSide) {
-                            1 -> (maxWidth - widths[i]) / 2f
-                            2 -> maxWidth - widths[i]
-                            else -> 0f
-                        }
                         PolyBox(modifier = PolyModifier.size(maxWidth, ICON_SIZE * scale)) {
-                            PolyBox(modifier = PolyModifier.absoluteAt(offsetX, 0f)) {
-                                ResourceEntry(entry, color, shadow, scale)
+                            PolyBox(modifier = PolyModifier.absoluteAt((maxWidth - widths[i]) * fraction, 0f)) {
+                                ResourceEntry(entry, style)
                             }
                         }
                     }
@@ -615,35 +618,36 @@ class BedwarsResourceDisplay
         }
     }
 
-    private fun entryWidth(entry: Entry, scale: Float): Float =
-        McFontQueue.measureTextWidth(entry.text, scale) + (iconPadding + ICON_SIZE) * scale
+    @OptIn(ExperimentalOneConfigUiApi::class)
+    private fun runs(entry: Entry): List<TextRun> = listOf(TextRun(entry.text))
 
+    @OptIn(ExperimentalOneConfigUiApi::class)
+    private fun entryWidth(entry: Entry, style: HudTextStyle): Float =
+        style.layout(runs(entry)).width + (iconPadding + ICON_SIZE) * style.scale
+
+    @OptIn(ExperimentalOneConfigUiApi::class)
     @Composable
-    private fun ResourceEntry(entry: Entry, color: PolyColor, shadow: Boolean, scale: Float) {
-        PolyRow(gap = iconPadding * scale) {
+    private fun ResourceEntry(entry: Entry, style: HudTextStyle) {
+        PolyRow(gap = iconPadding * style.scale) {
             if (iconSide == 1) {
-                ResourceText(entry.text, color, shadow, scale)
-                NodeMcItemIcon(entry.item, ICON_SIZE * scale)
+                ResourceText(entry, style)
+                NodeMcItemIcon(entry.item, ICON_SIZE * style.scale)
             } else {
-                NodeMcItemIcon(entry.item, ICON_SIZE * scale)
-                ResourceText(entry.text, color, shadow, scale)
+                NodeMcItemIcon(entry.item, ICON_SIZE * style.scale)
+                ResourceText(entry, style)
             }
         }
     }
 
+    @OptIn(ExperimentalOneConfigUiApi::class)
     @Composable
-    private fun ResourceText(text: String, color: PolyColor, shadow: Boolean, scale: Float) {
-        val width = McFontQueue.measureTextWidth(text, scale)
-        val height = McFontQueue.measureTextHeight(scale)
+    private fun ResourceText(entry: Entry, style: HudTextStyle) {
+        val runs = runs(entry)
+        val iconSize = ICON_SIZE * style.scale
 
-        PolyBox(modifier = PolyModifier.size(width, ICON_SIZE * scale)) {
-            PolyMcText(
-                text,
-                color = color,
-                shadow = shadow,
-                scale = scale,
-                modifier = PolyModifier.absoluteAt(0f, (ICON_SIZE * scale - height) / 2f)
-            )
+        // Centered on the icon
+        PolyBox(modifier = PolyModifier.size(style.layout(runs).width, iconSize)) {
+            StyledText(runs, style, modifier = PolyModifier.absoluteAt(0f, (iconSize - style.lineHeight) / 2f))
         }
     }
 
