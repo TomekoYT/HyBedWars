@@ -209,9 +209,14 @@ object TeammateArrows {
         // Above the nametag
         val tipY = arrow.y + 0.8 + 0.05 * scale
 
-        val r = (teamRgb shr 16 and 0xFF) / 255f
-        val g = (teamRgb shr 8 and 0xFF) / 255f
-        val b = (teamRgb and 0xFF) / 255f
+        // Custom color (with its alpha, chroma included) or the team's color
+        val argb =
+            if (HyBedWarsConfig.teammateArrowCustomColor) HyBedWarsConfig.teammateArrowColor.argb
+            else 0xFF000000.toInt() or teamRgb
+        val r = (argb shr 16 and 0xFF) / 255f
+        val g = (argb shr 8 and 0xFF) / 255f
+        val b = (argb and 0xFF) / 255f
+        val a = (argb ushr 24) / 255f
 
         // Each arm: from the tip (u = 0) out to the side (u = side * halfWidth), cut vertically at both ends.
         for (side in intArrayOf(-1, 1)) {
@@ -226,7 +231,7 @@ object TeammateArrows {
                 endU, tipY + rise,
                 endU, tipY + rise + thickness,
                 0.0, tipY + thickness,
-                r, g, b, 1f
+                r, g, b, a
             )
         }
     }

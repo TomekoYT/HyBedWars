@@ -10,6 +10,7 @@ import cc.polyfrost.oneconfig.config.data.ModType
 *///?} else {
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
+import org.polyfrost.compose.render.PolyColor
 //?}
 //? if forge {
 /*import tomeko.hybedwars.resources.*
@@ -45,7 +46,8 @@ object HyBedWarsConfig : Config(
         "notifyMiningFatigue" to listOf("disableNotifyMiningFatigueSkyblock"),
         "blockNotify" to listOf("blockNumber", "blockNotifySound"),
         "teammateDeathSound" to listOf("teammateDeathSoundType"),
-        "teammateArrows" to listOf("teammateArrowsThroughWalls", "teammateArrowSize"),
+        "teammateArrows" to listOf("teammateArrowsThroughWalls", "teammateArrowSize", "teammateArrowCustomColor"),
+        "teammateArrowCustomColor" to listOf("teammateArrowColor"),
     )
 
     fun register() {
@@ -246,6 +248,29 @@ object HyBedWarsConfig : Config(
         subcategory = SUBCATEGORY_TEAMMATE_ARROWS
     )
     var teammateArrowSize = 100
+
+    @Checkbox(
+        //? if forge {
+        /*name =
+        *///?} else {
+        title =
+            //?}
+            "Custom Arrow Color",
+        description = "Use your own color for the arrows instead of your team's color.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrowCustomColor = false
+
+    //? if !forge {
+    @Color(
+        title = "Arrow Color",
+        description = "The color of the arrows when Custom Arrow Color is enabled.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrowColor = PolyColor(0xFF55FF55.toInt(), false, 0f)
+    //?}
 
 
     //? if forge {
