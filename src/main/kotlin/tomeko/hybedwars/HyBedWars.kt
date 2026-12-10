@@ -79,6 +79,8 @@ class HyBedWars
 
         TeammateDeathNotifier.register()
 
+        TeammateArrows.register()
+
         HardcoreHearts.register()
 
         Debug.forceLog("${Constants.MOD_VERSION} Initialized!")

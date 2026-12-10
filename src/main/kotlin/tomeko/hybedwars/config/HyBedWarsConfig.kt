@@ -45,6 +45,7 @@ object HyBedWarsConfig : Config(
         "notifyMiningFatigue" to listOf("disableNotifyMiningFatigueSkyblock"),
         "blockNotify" to listOf("blockNumber", "blockNotifySound"),
         "teammateDeathSound" to listOf("teammateDeathSoundType"),
+        "teammateArrows" to listOf("teammateArrowsThroughWalls", "teammateArrowSize"),
     )
 
     fun register() {
@@ -195,6 +196,56 @@ object HyBedWarsConfig : Config(
     )
     var teammateHudInfo: Nothing? = null
     //?}
+
+
+    //? if forge {
+    /*@Exclude
+    *///?}
+    private const val SUBCATEGORY_TEAMMATE_ARROWS = "Teammate Arrows"
+
+    @Switch(
+        //? if forge {
+        /*name =
+        *///?} else {
+        title =
+            //?}
+            "Teammate Arrows",
+        description = "Show an arrow in your team's color above your teammates' heads in Hypixel BedWars.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrows = true
+
+    @Checkbox(
+        //? if forge {
+        /*name =
+        *///?} else {
+        title =
+            //?}
+            "Show Through Walls",
+        description = "Keep the arrows visible when your teammates are behind blocks.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrowsThroughWalls = true
+
+    @Slider(
+        //? if forge {
+        /*name =
+        *///?} else {
+        title =
+            //?}
+            "Arrow Size (%)",
+        description = "How big the arrows above your teammates are.",
+        min = 50f, max = 200f,
+        //? if forge
+        //step = 1,
+        //? else
+        step = 1f,
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrowSize = 100
 
 
     //? if forge {
