@@ -43,12 +43,6 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 - Teammate Death Sound
 - Teammate Death Sound Type (Hypixel Ding, Golem Hit, Blaze Hit, Anvil Land, Horse Death, Ghast Scream, Guardian Floop, Cat Meow, Dog Bark)
 
-#### Teammates HUD
-
-- Lists your teammates with their health (also from the tab list when they are out of render distance)
-- Keeps showing teammates while they respawn or after a final kill
-- In Castle, can show only nearby teammates within a set range
-
 ### Location
 
 #### Block Notifier
@@ -92,7 +86,7 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 ## Special Thanks
 
 - [Wyvest](https://github.com/Wyvest) - Block Notifier, Colored Beds, Mining Fatigue Notifier, Config descriptions improvements
-- [ooTruffle](https://github.com/ooTruffle) - Height Limit, Map Name, Game Mode, Teammates and Upgrades HUDs
+- [ooTruffle](https://github.com/ooTruffle) - Height Limit, Map Name, Game Mode and Upgrades HUDs
 - [ArtixBTW](https://github.com/ArtixBTW) - HUD improvements, Config improvements, Hide Armor
 - [raconmeow](https://github.com/raconmeow) - Middle Click in Shop improvements
 - [Sammi Deftu](https://github.com/Deftu) - OneConfig 1.9.0 migration
