@@ -3,21 +3,18 @@ package tomeko.hybedwars.config
 //? if forge {
 /*import cc.polyfrost.oneconfig.config.Config
 import cc.polyfrost.oneconfig.config.annotations.*
-import cc.polyfrost.oneconfig.config.core.OneColor as PolyColor
 import cc.polyfrost.oneconfig.config.data.InfoType
 import cc.polyfrost.oneconfig.config.data.Mod
 import cc.polyfrost.oneconfig.config.data.ModType
 *///?} else {
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
-import org.polyfrost.compose.render.PolyColor
 //?}
 //? if forge {
 /*import tomeko.hybedwars.resources.*
 import tomeko.hybedwars.location.GameModeHud
 import tomeko.hybedwars.location.HeightLimitHud
 import tomeko.hybedwars.location.MapNameHud
-import tomeko.hybedwars.teammates.TeammateHud
 *///?}
 //? if 1.8.9
 import tomeko.hybedwars.restylers.ColoredBeds
@@ -46,8 +43,6 @@ object HyBedWarsConfig : Config(
         "notifyMiningFatigue" to listOf("disableNotifyMiningFatigueSkyblock"),
         "blockNotify" to listOf("blockNumber", "blockNotifySound"),
         "teammateDeathSound" to listOf("teammateDeathSoundType"),
-        "teammateArrows" to listOf("teammateArrowsThroughWalls", "teammateArrowSize", "teammateArrowCustomColor"),
-        "teammateArrowCustomColor" to listOf("teammateArrowColor"),
     )
 
     fun register() {
@@ -176,101 +171,6 @@ object HyBedWarsConfig : Config(
         subcategory = SUBCATEGORY_DEATH_SOUND
     )
     var teammateDeathSoundType = 1
-
-
-    //? if forge {
-    /*@Exclude
-    *///?}
-    private const val SUBCATEGORY_TEAMMATES_HUD = "Teammates HUD"
-
-    //? if forge {
-    /*@HUD(
-        name = "Teammates",
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_TEAMMATES_HUD
-    )
-    var teammateHud = TeammateHud()
-    *///?} else {
-    @Info(
-        title = "Teammates HUD can be added by clicking Edit HUD in the top left corner",
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_TEAMMATES_HUD
-    )
-    var teammateHudInfo: Nothing? = null
-    //?}
-
-
-    //? if forge {
-    /*@Exclude
-    *///?}
-    private const val SUBCATEGORY_TEAMMATE_ARROWS = "Teammate Arrows"
-
-    @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
-        title =
-            //?}
-            "Teammate Arrows",
-        description = "Show an arrow in your team's color above your teammates' heads in Hypixel BedWars.",
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
-    )
-    var teammateArrows = true
-
-    @Checkbox(
-        //? if forge {
-        /*name =
-        *///?} else {
-        title =
-            //?}
-            "Show Through Walls",
-        description = "Keep the arrows visible when your teammates are behind blocks.",
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
-    )
-    var teammateArrowsThroughWalls = true
-
-    @Slider(
-        //? if forge {
-        /*name =
-        *///?} else {
-        title =
-            //?}
-            "Arrow Size (%)",
-        description = "How big the arrows above your teammates are.",
-        min = 50f, max = 200f,
-        //? if forge
-        //step = 1,
-        //? else
-        step = 1f,
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
-    )
-    var teammateArrowSize = 100
-
-    @Checkbox(
-        //? if forge {
-        /*name =
-        *///?} else {
-        title =
-            //?}
-            "Custom Arrow Color",
-        description = "Use your own color for the arrows instead of your team's color.",
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
-    )
-    var teammateArrowCustomColor = false
-
-    //? if !forge {
-    @Color(
-        title = "Arrow Color",
-        description = "The color of the arrows when Custom Arrow Color is enabled.",
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
-    )
-    var teammateArrowColor = PolyColor(0xFF55FF55.toInt(), false, 0f)
-    //?}
 
 
     //? if forge {

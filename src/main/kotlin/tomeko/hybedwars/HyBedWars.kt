@@ -65,7 +65,6 @@ class HyBedWars
         HeightLimitHud.register()
         MapNameHud.register()
         GameModeHud.register()
-        TeammateHud.register()
         //?}
 
         HypixelPackets.register()
@@ -78,8 +77,6 @@ class HyBedWars
         BlockNotifier.register()
 
         TeammateDeathNotifier.register()
-
-        TeammateArrows.register()
 
         HardcoreHearts.register()
 
