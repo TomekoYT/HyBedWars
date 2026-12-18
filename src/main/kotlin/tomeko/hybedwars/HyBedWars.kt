@@ -14,6 +14,7 @@ import tomeko.hybedwars.config.*
 import tomeko.hybedwars.location.*
 import tomeko.hybedwars.resources.*
 import tomeko.hybedwars.restylers.*
+import tomeko.hybedwars.session.SessionTrackerHUD
 import tomeko.hybedwars.teammates.*
 import tomeko.hybedwars.utils.*
 
@@ -62,6 +63,7 @@ class HyBedWars
         //? if !forge {
         BedwarsResourceDisplay.register()
         UpgradesHUD.register()
+        SessionTrackerHUD.register()
         HeightLimitHud.register()
         MapNameHud.register()
         GameModeHud.register()
