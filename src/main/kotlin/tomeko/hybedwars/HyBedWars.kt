@@ -37,14 +37,10 @@ class HyBedWars
         HeightLimitData.register()
         HeightLimitRenderer.register()
 
-        //? if !forge {
         BedwarsResourceDisplay.register()
         UpgradesHUD.register()
         SessionTrackerHUD.register()
         HeightLimitHud.register()
-        MapNameHud.register()
-        GameModeHud.register()
-        //?}
 
         HypixelPackets.register()
 
