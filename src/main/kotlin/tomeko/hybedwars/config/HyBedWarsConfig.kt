@@ -21,24 +21,19 @@ object HyBedWarsConfig : Config(
 
     fun register() {
         preload()
-        for ((condition, dependencies) in DEPENDENCIES) {
+        for ([condition, dependencies] in DEPENDENCIES) {
             for (dependency in dependencies) {
                 addDependency(dependency, condition)
             }
         }
 
-        //~ if forge addCallback -> addListener {
         //? if 1.8.9
         addCallback("coloredBeds") { ColoredBeds.reloadRenderers() }
         addCallback("blockNotifySound") { NotifySounds.play(blockNotifySound, survivalOnly = false) }
-        addCallback("teammateDeathSoundType") { NotifySounds.play(teammateDeathSoundType, survivalOnly = false) }
-        //~}
     }
 
-    //? if !forge {
     @MasterToggle
     var enabled: Boolean = true
-    //?}
 
     private const val CATEGORY_RESOURCES = "Resources"
 
@@ -52,50 +47,6 @@ object HyBedWarsConfig : Config(
         subcategory = SUBCATEGORY_SHOP
     )
     var middleClickInBedwarsShop = true
-
-
-    private const val SUBCATEGORY_BEDWARS_RESOURCE_DISPLAY = "Resource Display"
-
-    @Info(
-        title = "Resource Display can be edited by clicking Edit HUD in the top left corner",
-        category = CATEGORY_RESOURCES,
-        subcategory = SUBCATEGORY_BEDWARS_RESOURCE_DISPLAY
-    )
-    var bedwarsResourceDisplayInfo: Nothing? = null
-
-
-    private const val SUBCATEGORY_UPGRADES_HUD = "Upgrades HUD"
-
-    @Info(
-        title = "Upgrades HUD can be edited by clicking Edit HUD in the top left corner",
-        category = CATEGORY_RESOURCES,
-        subcategory = SUBCATEGORY_UPGRADES_HUD
-    )
-    var upgradesHUDInfo: Nothing? = null
-
-
-    private const val CATEGORY_TEAMMATES = "Teammates"
-
-    private const val SUBCATEGORY_DEATH_SOUND = "Death Sound"
-
-    @Switch(
-        title =
-            "Teammate Death Sound",
-        description = "Plays a sound when a teammate dies in Hypixel BedWars.",
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_DEATH_SOUND
-    )
-    var teammateDeathSound = false
-
-    @Dropdown(
-        title =
-            "Teammate Death Sound Type",
-        description = "Choose what sound to play when a teammate dies.",
-        options = ["Hypixel Ding", "Golem Hit", "Blaze Hit", "Anvil Land", "Horse Death", "Ghast Scream", "Guardian Floop", "Cat Meow", "Dog Bark"],
-        category = CATEGORY_TEAMMATES,
-        subcategory = SUBCATEGORY_DEATH_SOUND
-    )
-    var teammateDeathSoundType = 1
 
 
     private const val CATEGORY_LOCATION = "Location"
@@ -131,16 +82,6 @@ object HyBedWarsConfig : Config(
         subcategory = SUBCATEGORY_BLOCK_NOTIFIER
     )
     var blockNotifySound = 0
-
-
-    private const val SUBCATEGORY_LOCATION_HUDS = "Location HUDs"
-
-    @Info(
-        title = "Height Limit, Map Name and Game Mode HUDs can be added by clicking Edit HUD in the top left corner",
-        category = CATEGORY_LOCATION,
-        subcategory = SUBCATEGORY_LOCATION_HUDS
-    )
-    var infoHudsInfo: Nothing? = null
 
 
     private const val CATEGORY_POTION_EFFECTS = "Potion Effects"
@@ -244,7 +185,6 @@ object HyBedWarsConfig : Config(
         category = CATEGORY_DEBUG,
     )
     var debugModeEnabled = false
-        //? if !forge
         get() = enabled && field
 
     @Slider(
