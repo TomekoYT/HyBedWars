@@ -44,9 +44,7 @@ abstract class MiddleClickGUIItemsMixin {
                             "Lnet/minecraft/client/gui/inventory/GuiContainer;handleMouseClick(Lnet/minecraft/inventory/Slot;III)V"
                             //?} elif >= 26.3 {
                             /*"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;ILnet/minecraft/client/input/MouseButtonEvent;Lnet/minecraft/world/inventory/ContainerInput;)V"
-                            *///?} else {
-                            /*"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V"
-                    *///?}
+                            *///?}
             )
     )
     private void hybedwars$useMiddleClick(
@@ -102,8 +100,6 @@ abstract class MiddleClickGUIItemsMixin {
                 3
                 //?} elif >= 26.1 {
                 /*ContainerInput.CLONE
-                *///?} else {
-                /*ClickType.CLONE
                 *///?}
         );
     }

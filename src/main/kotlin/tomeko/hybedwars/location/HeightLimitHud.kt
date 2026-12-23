@@ -1,12 +1,8 @@
 package tomeko.hybedwars.location
 
-//? if forge {
-/*import cc.polyfrost.oneconfig.config.annotations.Switch
-*///?} else {
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
 import tomeko.hybedwars.utils.Constants
-//?}
 
 /** Shows how many blocks are left until the map's build height limit. */
 class HeightLimitHud : BedwarsTextHud(
@@ -24,11 +20,7 @@ class HeightLimitHud : BedwarsTextHud(
     //?}
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-        //?}
         "Show Limit Y",
         //? if !forge {
         category = CATEGORY_GENERAL,
@@ -38,11 +30,7 @@ class HeightLimitHud : BedwarsTextHud(
     var showLimitY = false
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-        //?}
         "Color By Distance",
         //? if !forge {
         category = CATEGORY_GENERAL,

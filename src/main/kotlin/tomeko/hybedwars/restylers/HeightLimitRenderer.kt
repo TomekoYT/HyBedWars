@@ -621,8 +621,6 @@ object HeightLimitRenderer {
         val partialTicks = event.partialTicks
         //?} elif >= 26.2 {
         /*val camera = mc.gameRenderer.mainCamera()
-        *///?} else {
-        /*val camera = mc.gameRenderer.mainCamera
         *///?}
 
         val viewerX =

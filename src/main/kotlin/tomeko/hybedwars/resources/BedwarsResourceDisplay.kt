@@ -1,18 +1,5 @@
 package tomeko.hybedwars.resources
 
-//? if forge {
-/*import cc.polyfrost.oneconfig.config.annotations.*
-import cc.polyfrost.oneconfig.config.core.OneColor
-import cc.polyfrost.oneconfig.hud.BasicHud
-import cc.polyfrost.oneconfig.libs.universal.UGraphics
-import cc.polyfrost.oneconfig.libs.universal.UMatrixStack
-import cc.polyfrost.oneconfig.renderer.TextRenderer
-import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.RenderHelper
-import net.minecraft.init.Items
-import net.minecraft.item.Item
-import net.minecraft.item.ItemStack
-*///?} else {
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
@@ -38,20 +25,13 @@ import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
-//?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.HypixelPackets
 import tomeko.hybedwars.utils.Constants
 
 class BedwarsResourceDisplay
-//? if forge {
-/*: BasicHud(false)
-*///?} else {
-    : Hud("${Constants.MOD_ID}_bedwars_resource_display.json", "BedWars Resource Display", Category.COMBAT)
-//?}
+: Hud("${Constants.MOD_ID}_bedwars_resource_display.json", "BedWars Resource Display", Category.COMBAT)
 {
-    //? if forge
-    //@Exclude
     companion object {
         //? if !forge {
         fun register() {
@@ -99,11 +79,7 @@ class BedwarsResourceDisplay
     }
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show Iron",
         description = "Show iron counter",
         //? if !forge {
@@ -113,11 +89,7 @@ class BedwarsResourceDisplay
     var showIron = true
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show Gold",
         description = "Show gold counter",
         //? if !forge {
@@ -127,11 +99,7 @@ class BedwarsResourceDisplay
     var showGold = true
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show Diamond",
         description = "Show diamond counter",
         //? if !forge {
@@ -141,11 +109,7 @@ class BedwarsResourceDisplay
     var showDiamond = true
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show Emerald",
         description = "Show emerald counter",
         //? if !forge {
@@ -155,11 +119,7 @@ class BedwarsResourceDisplay
     var showEmerald = true
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show Inventory",
         description = "Show inventory counter",
         //? if !forge {
@@ -169,11 +129,7 @@ class BedwarsResourceDisplay
     var showInventory = true
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show Ender Chest",
         description = "Show ender chest counter",
         //? if !forge {
@@ -183,11 +139,7 @@ class BedwarsResourceDisplay
     var showEnderChest = true
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show Total",
         description = "Show (inventory + ender chest) counter",
         //? if !forge {
@@ -197,11 +149,7 @@ class BedwarsResourceDisplay
     var showTotal = true
 
     @Dropdown(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Mode",
         description = "Change display mode",
         options = ["Vertical", "Horizontal"],
@@ -212,11 +160,7 @@ class BedwarsResourceDisplay
     var mode = 0
 
     @Slider(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Counters Padding",
         description = "Change spacing between the counters",
         min = 0f,
@@ -229,11 +173,7 @@ class BedwarsResourceDisplay
     var countersPadding = 5f
 
     @Slider(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Icon Padding",
         description = "Change spacing between the icon and the text",
         min = 0f,
@@ -246,11 +186,7 @@ class BedwarsResourceDisplay
     var iconPadding = 5f
 
     @Dropdown(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Total Side",
         description = "Change side of the total counter display",
         options = ["Left", "Right"],
@@ -261,11 +197,7 @@ class BedwarsResourceDisplay
     var totalSide = 1
 
     @Dropdown(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Icon Side",
         description = "Change side of the icons",
         options = ["Left", "Right"],
@@ -276,11 +208,7 @@ class BedwarsResourceDisplay
     var iconSide = 0
 
     @Dropdown(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Padding Side",
         description = "Change padding side of the display in vertical mode",
         options = ["Left", "Middle", "Right"],
@@ -291,11 +219,7 @@ class BedwarsResourceDisplay
     var paddingSide = 0
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Compact Numbers",
         description = "Don't show unnecessary 0's when either inventory or ender chest counter equal to zero",
         //? if !forge {
@@ -305,11 +229,7 @@ class BedwarsResourceDisplay
     var compactNumbers = true
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Hide When Zero",
         description = "Hide items with both inventory and ender chest counters equal to zero",
         //? if !forge {
@@ -319,11 +239,7 @@ class BedwarsResourceDisplay
     var hideWhenZero = false
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show In Lobby",
         description = "Show in Hypixel BedWars lobby",
         //? if !forge {
@@ -332,20 +248,6 @@ class BedwarsResourceDisplay
     )
     var showInLobby = true
 
-    //? if forge {
-    /*@Dropdown(
-        name = "Text Shadow",
-        description = "Change text shadow",
-        options = ["No Shadow", "Shadow", "Full Shadow"]
-    )
-    var textType = 0
-
-    @Color(
-        name = "Text Color",
-        description = "Change text color"
-    )
-    var textColor: OneColor = OneColor(255, 255, 255)
-    *///?}
 
     private fun amounts(item: Item): Pair<Int, Int> =
         (ItemTracker.inventory[item] ?: 0) to (ItemTracker.enderChest[item] ?: 0)
@@ -407,135 +309,6 @@ class BedwarsResourceDisplay
         return text.toString()
     }
 
-    //? if forge {
-    /*@Exclude
-    private var actualWidth = 1f
-
-    @Exclude
-    private var actualHeight = 1f
-
-    private fun showItem(item: Item): Boolean {
-        val (inventoryAmount, enderChestAmount) = amounts(item)
-        return showItem(item, inventoryAmount, enderChestAmount)
-    }
-
-    private fun getText(item: Item): String {
-        val (inventoryAmount, enderChestAmount) = amounts(item)
-        return getText(item, inventoryAmount, enderChestAmount)
-    }
-
-    override fun draw(
-        matrices: UMatrixStack,
-        x: Float,
-        y: Float,
-        scale: Float,
-        example: Boolean
-    ) {
-        if (!HyBedWarsConfig.enabled) return
-        if (
-            !example
-            && !HyBedWarsConfig.debugModeEnabled
-            && (!HypixelPackets.inBedwars || (!showInLobby && HypixelPackets.inLobby))
-        ) return
-
-        val mc = Minecraft.getMinecraft()
-
-        val iconSize = 16f
-        val offset = iconSize + countersPadding
-
-        fun measure(text: String): Int =
-            mc.fontRendererObj.getStringWidth(text)
-
-        val visibleItems = items().filter { showItem(it) }
-        val texts = visibleItems.map { getText(it) }
-        val textWidths = texts.map { measure(it) }
-        val entryWidths = textWidths.map { it + iconPadding + iconSize }
-
-        val size = visibleItems.size
-        val horizontal = mode == 1
-
-        if (size == 0) {
-            actualWidth = 1f
-            actualHeight = 1f
-            return
-        }
-
-        val contentWidth: Float =
-            if (horizontal) entryWidths.sum() + (size - 1) * countersPadding
-            else entryWidths.maxOrNull() ?: 0f
-        val contentHeight: Float =
-            if (horizontal) iconSize
-            else size * offset - countersPadding
-
-        UGraphics.GL.pushMatrix()
-        UGraphics.GL.scale(scale, scale, 1f)
-        UGraphics.GL.translate(x / scale, y / scale, 0f)
-
-        var cursorX = 0f
-        for ((i, item) in visibleItems.withIndex()) {
-            val stack = ItemStack(item)
-            val text = texts[i]
-            val textWidth = textWidths[i]
-            val entryWidth = entryWidths[i]
-
-            val entryX: Int
-            val itemY: Int
-            if (horizontal) {
-                entryX = cursorX.toInt()
-                itemY = 0
-                cursorX += entryWidth + countersPadding
-            } else {
-                entryX = when (paddingSide) {
-                    1 -> ((contentWidth - entryWidth) / 2f).toInt()
-                    2 -> (contentWidth - entryWidth).toInt()
-                    else -> 0
-                }
-                itemY = (i * offset).toInt()
-            }
-
-            val textX = entryX + if (iconSide == 1) 0 else (iconSize + iconPadding).toInt()
-            val iconX = entryX + if (iconSide == 1) (textWidth + iconPadding).toInt()
-            else 0
-
-            RenderHelper.enableGUIStandardItemLighting()
-            mc.renderItem.zLevel = 200f
-            mc.renderItem.renderItemAndEffectIntoGUI(stack, iconX, itemY)
-            mc.renderItem.renderItemOverlayIntoGUI(
-                mc.fontRendererObj,
-                stack,
-                0,
-                0,
-                ""
-            )
-            RenderHelper.disableStandardItemLighting()
-
-            RenderHelper.disableStandardItemLighting()
-
-            TextRenderer.drawScaledString(
-                text,
-                textX.toFloat(),
-                itemY + mc.fontRendererObj.FONT_HEIGHT / 2f,
-                textColor.rgb,
-                TextRenderer.TextType.toType(textType),
-                1f
-            )
-        }
-
-        UGraphics.GL.popMatrix()
-
-        actualWidth = contentWidth
-        actualHeight = contentHeight
-    }
-
-    override fun getWidth(scale: Float, example: Boolean): Float =
-        actualWidth * scale
-
-    override fun getHeight(scale: Float, example: Boolean): Float =
-        actualHeight * scale
-
-    override fun shouldShow(): Boolean =
-        super.shouldShow() && (HyBedWarsConfig.debugModeEnabled || (HypixelPackets.inBedwars && (showInLobby || !HypixelPackets.inLobby)))
-    *///?} else {
     private class Entry(val item: Item, val text: String)
 
     private var entriesState: MutableState<List<Entry>> = mutableStateOf(emptyList())
@@ -657,5 +430,4 @@ class BedwarsResourceDisplay
     override fun clone(): Hud = (super.clone() as BedwarsResourceDisplay).also {
         it.entriesState = mutableStateOf(entriesState.value)
     }
-    //?}
 }

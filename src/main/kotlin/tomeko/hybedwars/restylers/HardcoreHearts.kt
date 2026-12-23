@@ -1,10 +1,6 @@
 package tomeko.hybedwars.restylers
 
-//? if forge {
-/*import net.minecraftforge.client.event.ClientChatReceivedEvent
-import net.minecraftforge.common.MinecraftForge
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
-*///?} elif ornithe {
+//? if ornithe {
 import net.minecraft.util.IChatComponent as Component
 import tomeko.hybedwars.event.ClientReceiveMessageEvents
 //?} else {
@@ -23,11 +19,7 @@ object HardcoreHearts {
     private var gameServer: String? = null
 
     fun register() {
-        //? if forge {
-        /*MinecraftForge.EVENT_BUS.register(this)
-        *///?} else {
         ClientReceiveMessageEvents.GAME.register(::onChat)
-        //?}
     }
 
     fun shouldForce(): Boolean {
@@ -46,29 +38,16 @@ object HardcoreHearts {
         }
     }
 
-    //? if forge {
-    /*@SubscribeEvent
-    *///?}
     fun onChat(
-        //? if forge {
-        /*event: ClientChatReceivedEvent
-        *///?} else {
         component: Component,
         fromActionBar: Boolean
-        //?}
     ) {
-        //? if forge {
-        /*if (event.type.toInt() == 2 || event.message == null) return
-        *///?} else {
         if (fromActionBar) return
-        //?}
 
         if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.hardcoreHearts || !HypixelPackets.onHypixel || !HypixelPackets.inBedwars || !HypixelPackets.inGame)) return
 
         val message =
-            //? if forge {
-            /*event.message.unformattedText.removeFormatting()
-            *///? elif ornithe {
+//? if ornithe {
             component.unformattedText.removeFormatting()
             //?} else {
             /*component.string.removeFormatting()

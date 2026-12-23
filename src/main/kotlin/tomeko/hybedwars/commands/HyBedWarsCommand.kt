@@ -1,10 +1,5 @@
 package tomeko.hybedwars.commands
 
-//? if forge {
-/*import cc.polyfrost.oneconfig.utils.commands.CommandManager
-import cc.polyfrost.oneconfig.utils.commands.annotations.Command
-import cc.polyfrost.oneconfig.utils.commands.annotations.Main
-*///?} else {
 //? if fabric {
 /*import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
@@ -18,22 +13,15 @@ import org.polyfrost.oneconfig.utils.v1.dsl.openUI
 //? if ornithe {
 import org.polyfrost.oneconfig.internal.legacy.command.ClientCommandRegistrationCallback
 //?}
-//?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.utils.Constants
 
-//? if forge {
-/*@Command(value = Constants.MOD_ID)
-*///?}
 object HyBedWarsCommand {
     //? if !forge {
     private var shouldOpenConfig: Boolean = false
     //?}
 
     fun register() {
-        //? if forge {
-        /*CommandManager.INSTANCE.registerCommand(this)
-        *///?} else {
         ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->
             dispatcher.register(
                 literal(Constants.MOD_ID)
@@ -55,13 +43,6 @@ object HyBedWarsCommand {
 
             shouldOpenConfig = false
         }
-        //?}
     }
 
-    //? if forge {
-    /*@Main
-    fun handle() {
-        HyBedWarsConfig.openGui()
-    }
-    *///?}
 }

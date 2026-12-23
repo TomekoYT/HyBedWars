@@ -11,12 +11,7 @@ import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
 import net.minecraft.util.IChatComponent as Component
 import net.minecraft.util.MovingObjectPosition
-//? if forge {
-/*import net.minecraftforge.client.event.ClientChatReceivedEvent
-import net.minecraftforge.common.MinecraftForge
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
-import net.minecraftforge.fml.common.gameevent.TickEvent
-*///?} elif ornithe {
+//? if ornithe {
 import net.ornithemc.osl.lifecycle.api.client.MinecraftClientEvents
 //?}
 //?} else {
@@ -57,9 +52,6 @@ object ItemTracker {
     )
 
     fun register() {
-        //? if forge {
-        /*MinecraftForge.EVENT_BUS.register(this)
-        *///?} else {
         //? if ornithe {
         MinecraftClientEvents.TICK_END.register {
             //?} else {
@@ -72,16 +64,9 @@ object ItemTracker {
         }
 
         ClientReceiveMessageEvents.GAME.register(::scanMessage)
-        //?}
     }
 
-    //? if forge {
-    /*@SubscribeEvent
-    *///?}
     fun scanInventory(
-        //? if forge {
-        /*event: TickEvent.ClientTickEvent
-        *///?}
     ) {
         val mc =
             //? if 1.8.9 {
@@ -91,9 +76,6 @@ object ItemTracker {
         *///?}
 
         //? if 1.8.9 {
-        //? if forge {
-        /*if (event.phase != TickEvent.Phase.END) return
-        *///?}
         if (mc.thePlayer == null || mc.thePlayer.inventory == null) return
         //?} else {
         /*if (mc.player == null) return
@@ -169,13 +151,7 @@ object ItemTracker {
         inventory = newInventory
     }
 
-    //? if forge {
-    /*@SubscribeEvent
-    *///?}
     fun scanEnderChest(
-        //? if forge {
-        /*event: TickEvent.ClientTickEvent
-        *///?}
     ) {
         val mc =
             //? if 1.8.9 {
@@ -189,14 +165,9 @@ object ItemTracker {
             mc.currentScreen
         //?} else if >= 26.2 {
         /*mc.gui.screen()
-        *///?} else {
-        /*mc.screen
         *///?}
 
         //? if 1.8.9 {
-        //? if forge {
-        /*if (event.phase != TickEvent.Phase.END) return
-        *///?}
         if (screen !is GuiChest || mc.thePlayer.openContainer !is ContainerChest) return
         //?} else {
         /*if (screen !is ContainerScreen) return
@@ -293,27 +264,14 @@ object ItemTracker {
         enderChest = newEnderChest
     }
 
-    //? if forge {
-    /*@SubscribeEvent
-    *///?}
     fun scanMessage(
-        //? if forge {
-        /*event: ClientChatReceivedEvent
-        *///?} else {
         component: Component,
         fromActionBar: Boolean
-        //?}
     ) {
-        //? if forge {
-        /*if (event.type.toInt() == 2 || event.message == null) return
-        *///?} else {
         if (fromActionBar) return
-        //?}
 
         val message =
-            //? if forge {
-            /*event.message.unformattedText.removeFormatting()
-            *///? elif ornithe {
+//? if ornithe {
             component.unformattedText.removeFormatting()
                 //?} else {
                 /*component.string.removeFormatting()
@@ -343,17 +301,8 @@ object ItemTracker {
         ] = amount
     }
 
-    //? if forge {
-    /*@SubscribeEvent
-    *///?}
     fun stopTracking(
-        //? if forge {
-        /*event: TickEvent.ClientTickEvent
-        *///?}
     ) {
-        //? if forge {
-        /*if (event.phase != TickEvent.Phase.END) return
-        *///?}
 
         if (HypixelPackets.inBedwars && lastServerName != HypixelPackets.currentServerName) {
             resetTracker()
@@ -408,17 +357,8 @@ object ItemTracker {
         }
     }
 
-    //? if forge {
-    /*@SubscribeEvent
-    *///?}
     fun trackBlock(
-        //? if forge {
-        /*event: TickEvent.ClientTickEvent
-        *///?}
     ) {
-        //? if forge {
-        /*if (event.phase != TickEvent.Phase.END) return
-        *///?}
 
         val mc =
             //? if 1.8.9 {

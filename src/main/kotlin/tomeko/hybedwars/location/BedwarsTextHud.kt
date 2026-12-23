@@ -1,9 +1,5 @@
 package tomeko.hybedwars.location
 
-//? if forge {
-/*import cc.polyfrost.oneconfig.config.annotations.Exclude
-import cc.polyfrost.oneconfig.hud.SingleTextHud
-*///?} else {
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
@@ -20,7 +16,6 @@ import org.polyfrost.oneconfig.api.hud.v1.Font
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
 import org.polyfrost.oneconfig.api.hud.v1.TextHud
-//?}
 import tomeko.hybedwars.utils.Constants
 
 /**
@@ -35,15 +30,8 @@ abstract class BedwarsTextHud(
     defaultLabel: String,
     hudDescription: String
 )
-//? if forge {
-/*: SingleTextHud(defaultLabel, false)
-*///?} else {
-    : TextHud("${Constants.MOD_ID}_$id.json", hudTitle, Category.INFO, "$defaultLabel: ")
-//?}
+: TextHud("${Constants.MOD_ID}_$id.json", hudTitle, Category.INFO, "$defaultLabel: ")
 {
-    //? if forge {
-    /*@Exclude
-    *///?}
     companion object {
         //? if !forge {
         const val CATEGORY_GENERAL = "General"
@@ -51,14 +39,8 @@ abstract class BedwarsTextHud(
         //?}
 
         // Same colors as Minecraft's §a, §e and §c
-        //? if forge
-        //@Exclude
         const val COLOR_GOOD = 0xFF55FF55.toInt()
-        //? if forge
-        //@Exclude
         const val COLOR_WARN = 0xFFFFFF55.toInt()
-        //? if forge
-        //@Exclude
         const val COLOR_BAD = 0xFFFF5555.toInt()
 
         private fun colorCode(color: Int?): String = when (color) {
@@ -78,15 +60,6 @@ abstract class BedwarsTextHud(
     /** ARGB color for the value, or null to use the normal text color. */
     protected open fun valueColor(example: Boolean): Int? = null
 
-    //? if forge {
-    /*override fun getText(example: Boolean): String {
-        val text = value(example) ?: return ""
-        return colorCode(valueColor(example)) + text
-    }
-
-    override fun shouldShow(): Boolean =
-        super.shouldShow() && BedwarsInfo.active && value(false) != null
-    *///?} else {
     // False hides the whole HUD, background included
     private var visibleState: MutableState<Boolean> = mutableStateOf(true)
 
@@ -183,5 +156,4 @@ abstract class BedwarsTextHud(
         it.visibleState = mutableStateOf(visibleState.value)
         it.coloredState = mutableStateOf(coloredState.value)
     }
-    //?}
 }

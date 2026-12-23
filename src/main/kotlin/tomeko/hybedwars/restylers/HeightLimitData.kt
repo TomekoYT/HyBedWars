@@ -38,9 +38,6 @@ object HeightLimitData {
 
                 val body = connection.inputStream.bufferedReader().use { it.readText() }
                 val root =
-                    //? if forge
-                    //JsonParser().parse(body)
-                    //? else
                     JsonParser.parseString(body)
 
                 if (!root.isJsonArray) {

@@ -1,9 +1,5 @@
 package tomeko.hybedwars.resources
 
-//? if forge {
-/*import cc.polyfrost.oneconfig.config.annotations.*
-import cc.polyfrost.oneconfig.hud.TextHud
-*///?} else {
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
@@ -20,13 +16,7 @@ import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
-//?}
-//? if forge {
-/*import net.minecraftforge.client.event.ClientChatReceivedEvent
-import net.minecraftforge.common.MinecraftForge
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
-import net.minecraftforge.fml.common.gameevent.TickEvent
-*///?} elif ornithe {
+//? if ornithe {
 import net.minecraft.util.IChatComponent as Component
 import tomeko.hybedwars.event.ClientReceiveMessageEvents
 import tomeko.hybedwars.event.ClientTickEvents
@@ -345,31 +335,13 @@ object BedwarsUpgradesTracker {
         if (registered) return
         registered = true
 
-        //? if forge {
-        /*MinecraftForge.EVENT_BUS.register(this)
-        *///?} else {
         ClientReceiveMessageEvents.GAME.register(::onGameMessage)
         ClientTickEvents.START_CLIENT_TICK.register { tick() }
-        //?}
     }
 
     val inSession: Boolean
         get() = HyBedWarsConfig.debugModeEnabled || (HypixelPackets.inBedwars && HypixelPackets.inGame)
 
-    //? if forge {
-    /*@SubscribeEvent
-    fun onChat(event: ClientChatReceivedEvent) {
-        // 2 is the action bar
-        if (event.type.toInt() == 2 || event.message == null) return
-        handleMessage(event.message.unformattedText)
-    }
-
-    @SubscribeEvent
-    fun onClientTick(event: TickEvent.ClientTickEvent) {
-        if (event.phase != TickEvent.Phase.END) return
-        tick()
-    }
-    *///?} else {
     private fun onGameMessage(component: Component, fromActionBar: Boolean) {
         if (fromActionBar) return
 
@@ -381,7 +353,6 @@ object BedwarsUpgradesTracker {
             *///?}
         )
     }
-    //?}
 
     private fun handleMessage(raw: String) {
         val message = raw.removeFormatting().trim()
@@ -416,14 +387,8 @@ object BedwarsUpgradesTracker {
 }
 
 class UpgradesHUD
-//? if forge {
-/*: TextHud(false)
-*///?} else {
-    : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedWars Upgrades & Traps", Category.COMBAT)
-//?}
+: Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedWars Upgrades & Traps", Category.COMBAT)
 {
-    //? if forge
-    //@Exclude
     companion object {
         //? if !forge {
         fun register() {
@@ -437,11 +402,7 @@ class UpgradesHUD
     }
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Short Names",
         description = "Use short names (Sharp, Prot, FF, Haste, etc.)",
         //? if !forge {
@@ -451,11 +412,7 @@ class UpgradesHUD
     var shortNames = false
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Roman Numerals",
         description = "Use Roman numerals (I, II, III, IV) instead of numbers",
         //? if !forge {
@@ -465,11 +422,7 @@ class UpgradesHUD
     var romanNumerals = true
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Show Counts",
         description = "Show how many upgrades and traps you have next to each heading",
         //? if !forge {
@@ -488,11 +441,7 @@ class UpgradesHUD
     //?}
 
     @Switch(
-        //? if forge {
-        /*name =
-        *///?} else {
         title =
-            //?}
             "Hide When None",
         description = "Hide the Upgrades or Traps section when it's empty instead of showing \"None\"",
         //? if !forge {
@@ -501,37 +450,6 @@ class UpgradesHUD
     )
     var hideWhenNone = false
 
-    //? if forge {
-    /*@Dropdown(
-        name = "Heading Color",
-        description = "Color for section headings (Upgrades/Traps)",
-        options = [
-            "Black", "Dark Blue", "Dark Green", "Dark Aqua",
-            "Dark Red", "Dark Purple", "Gold", "Gray",
-            "Dark Gray", "Blue", "Green", "Aqua",
-            "Red", "Light Purple", "Yellow", "White"
-        ]
-    )
-    var headingColorIndex = 11
-
-    @Dropdown(
-        name = "Text Color",
-        description = "Color for upgrade and trap names",
-        options = [
-            "Black", "Dark Blue", "Dark Green", "Dark Aqua",
-            "Dark Red", "Dark Purple", "Gold", "Gray",
-            "Dark Gray", "Blue", "Green", "Aqua",
-            "Red", "Light Purple", "Yellow", "White"
-        ]
-    )
-    var textColorIndex = 15
-
-    private val headingIndex: Int
-        get() = headingColorIndex.coerceIn(0, COLOR_CODES.length - 1)
-
-    private val bodyIndex: Int
-        get() = textColorIndex.coerceIn(0, COLOR_CODES.length - 1)
-    *///?} else {
     @Color(
         title = "Heading Color",
         description = "Color for section headings (Upgrades/Traps)",
@@ -545,7 +463,6 @@ class UpgradesHUD
         subcategory = SUBCATEGORY_FORMATTING
     )
     var entryColor: PolyColor = PolyColor(0xFFFFFFFF.toInt())
-    //?}
 
     init {
         BedwarsUpgradesTracker.register()
@@ -558,38 +475,9 @@ class UpgradesHUD
         if (!example && !active) return emptyList()
 
         val service = if (example) BedwarsUpgradesService.example() else BedwarsUpgradesTracker.service
-        //? if forge {
-        /*return service.getDisplayLines(shortNames, romanNumerals, showCounts = showCounts, hideWhenNone = hideWhenNone)
-        *///?} else {
         return service.getDisplayLines(shortNames, romanNumerals, upgradeOrder.asList(), showCounts, hideWhenNone)
-        //?}
     }
 
-    //? if forge {
-    /*init {
-        // Text shadow
-        textType = 1
-    }
-
-    override fun getLines(lines: MutableList<String>, example: Boolean) {
-        val heading = "§" + COLOR_CODES[headingIndex]
-        val body = "§" + COLOR_CODES[bodyIndex]
-
-        for (line in buildLines(example)) {
-            lines.add(
-                when (line.kind) {
-                    UpgradesLine.Kind.HEADING ->
-                        if (line.level != null) "${heading}§l${line.text} §7${line.level}" else "${heading}§l${line.text}"
-                    UpgradesLine.Kind.ENTRY ->
-                        if (line.level != null) "${body}${line.text} §7${line.level}" else "${body}${line.text}"
-                    UpgradesLine.Kind.BLANK -> ""
-                }
-            )
-        }
-    }
-
-    override fun shouldShow(): Boolean = super.shouldShow() && active
-    *///?} else {
     private var linesState: MutableState<List<UpgradesLine>> = mutableStateOf(buildLines(true))
 
     init {
@@ -667,5 +555,4 @@ class UpgradesHUD
         it.linesState = mutableStateOf(linesState.value)
         it.upgradeOrder = upgradeOrder.copyOf()
     }
-    //?}
 }
