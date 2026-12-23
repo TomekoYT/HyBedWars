@@ -175,15 +175,6 @@ object HyBedWarsConfig : Config(
     )
     var notifyMiningFatigue = true
 
-    @Checkbox(
-        title =
-            "No Mining Fatigue Notification in SkyBlock",
-        description = "Don't send the mining fatigue notification while in SkyBlock.",
-        category = CATEGORY_POTION_EFFECTS,
-        subcategory = SUBCATEGORY_MINING_FATIGUE
-    )
-    var disableNotifyMiningFatigueSkyblock = true
-
 
     private const val CATEGORY_RESTYLERS = "Restylers"
 

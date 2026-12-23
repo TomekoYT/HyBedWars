@@ -13,9 +13,7 @@ import tomeko.hybedwars.utils.Constants
 
 object MiningFatigueNotifier {
     fun onEffectAdded(entity: Any, miningFatigue: Boolean) {
-        if (HyBedWarsConfig.notifyMiningFatigue && miningFatigue && HypixelPackets.currentServerType != null && entity is LocalPlayer &&
-            (!HyBedWarsConfig.disableNotifyMiningFatigueSkyblock || HypixelPackets.currentServerType != GameType.SKYBLOCK)
-        ) {
+        if (HyBedWarsConfig.notifyMiningFatigue && miningFatigue && HypixelPackets.inBedwars && entity is LocalPlayer) {
             Notifications.send(Constants.MOD_NAME, "You have mining fatigue!")
         }
     }
