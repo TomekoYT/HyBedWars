@@ -1,5 +1,6 @@
 package tomeko.hybedwars.config
 
+import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 //? if 1.8.9
@@ -16,6 +17,8 @@ object HyBedWarsConfig : Config(
     val DEPENDENCIES: List<Pair<String, List<String>>> = listOf(
         "notifyMiningFatigue" to listOf("disableNotifyMiningFatigueSkyblock"),
         "blockNotify" to listOf("blockNumber", "blockNotifySound"),
+        "teammateArrows" to listOf("teammateArrowsThroughWalls", "teammateArrowSize", "teammateArrowCustomColor"),
+        "teammateArrowCustomColor" to listOf("teammateArrowColor"),
         "teammateDeathSound" to listOf("teammateDeathSoundType"),
     )
 
@@ -30,10 +33,85 @@ object HyBedWarsConfig : Config(
         //? if 1.8.9
         addCallback("coloredBeds") { ColoredBeds.reloadRenderers() }
         addCallback("blockNotifySound") { NotifySounds.play(blockNotifySound, survivalOnly = false) }
+        addCallback("teammateDeathSoundType") { NotifySounds.play(teammateDeathSoundType, survivalOnly = false) }
     }
 
     @MasterToggle
     var enabled: Boolean = true
+
+
+    private const val CATEGORY_TEAMMATES = "Teammates"
+
+    private const val SUBCATEGORY_TEAMMATE_ARROWS = "Teammate Arrows"
+
+    @Switch(
+        title =
+            "Teammate Arrows",
+        description = "Show an arrow in your team's color above your teammates' heads.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrows = true
+
+    @Checkbox(
+        title =
+            "Show Through Walls",
+        description = "Keep the arrows visible when your teammates are behind blocks.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrowsThroughWalls = true
+
+    @Slider(
+        title =
+            "Arrow Size (%)",
+        description = "How big the arrows above your teammates are.",
+        min = 50f, max = 200f,
+        step = 1f,
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrowSize = 100
+
+    @Checkbox(
+        title =
+            "Custom Arrow Color",
+        description = "Use your own color for the arrows instead of your team's color.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrowCustomColor = false
+
+    @Color(
+        title = "Arrow Color",
+        description = "The color of the arrows when Custom Arrow Color is enabled.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_TEAMMATE_ARROWS
+    )
+    var teammateArrowColor = PolyColor(0xFF55FF55.toInt(), false, 0f)
+
+
+    private const val SUBCATEGORY_DEATH_SOUND = "Death Sound"
+
+    @Switch(
+        title =
+            "Teammate Death Sound",
+        description = "Plays a sound when a teammate dies in Hypixel BedWars.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_DEATH_SOUND
+    )
+    var teammateDeathSound = false
+
+    @Dropdown(
+        title =
+            "Teammate Death Sound Type",
+        description = "Choose what sound to play when a teammate dies.",
+        options = ["Hypixel Ding", "Golem Hit", "Blaze Hit", "Anvil Land", "Horse Death", "Ghast Scream", "Guardian Floop", "Cat Meow", "Dog Bark"],
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_DEATH_SOUND
+    )
+    var teammateDeathSoundType = 1
+
 
     private const val CATEGORY_RESOURCES = "Resources"
 

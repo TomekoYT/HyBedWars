@@ -59,6 +59,9 @@ class HyBedWars
 
         HardcoreHearts.register()
 
+        TeammateHud.register()
+        TeammateArrows.register()
+
         Debug.forceLog("Initialized!")
     }
 }
