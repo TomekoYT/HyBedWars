@@ -141,9 +141,9 @@ object Teammates {
             val displayName = "§$myColor$name"
 
             //? if 1.8.9 {
-            val player: PlayerEntity? = world.getPlayerEntityByName(name)
+            val player: PlayerEntity? = if (alive) world.getPlayerEntityByName(name) else null
             //?} else {
-            /*val player: PlayerEntity? = world.players().firstOrNull { it.gameProfile.name() == name }
+            /*val player: PlayerEntity? = if (alive) world.players().firstOrNull { it.gameProfile.name() == name } else null
             *///?}
 
             if (nearbyOnly) {
