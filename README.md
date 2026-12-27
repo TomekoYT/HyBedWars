@@ -16,6 +16,27 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 
 ## Features
 
+### Teammates
+
+#### Teammate Arrows
+
+- Show an arrow in your team's color above your teammates' heads
+- Show arrows through walls
+- Customize arrow size
+- Use a custom arrow color
+
+#### Death Sound
+
+- Play a sound when a teammate dies
+- Choose the sound (Hypixel Ding, Golem Hit, Blaze Hit, Anvil Land, Horse Death, Ghast Scream, Guardian Floop, Cat Meow,
+  Dog Bark)
+
+#### Teammates HUD
+
+- List your teammates with their health (also from the tab list when they are out of render distance)
+- Keep showing teammates while they respawn or after a final kill
+- In Castle, show only nearby teammates within a set range
+
 ### Resources
 
 #### Shop
@@ -26,60 +47,44 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 
 - Show Iron, Gold, Diamond, Emerald
 - Show Inventory, Ender Chest, Total
-- Works with Hypixel Ender Chest punching feature
+- Work with Hypixel Ender Chest punching feature
 
 #### Upgrades HUD
 
 - Show current diamond upgrades on screen
 - Show current bought traps on screen
-- Custom upgrade order
-- Keeps upgrades when rejoining the same game
-- Works with Lucky Blocks unlocks
-
-### Teammates
-
-#### Death Sound
-
-- Teammate Death Sound
-- Teammate Death Sound Type (Hypixel Ding, Golem Hit, Blaze Hit, Anvil Land, Horse Death, Ghast Scream, Guardian Floop, Cat Meow, Dog Bark)
+- Customize upgrade order
+- Keep upgrades when rejoining the same game
+- Work with Lucky Blocks unlocks
 
 ### Location
 
 #### Block Notifier
 
-- Notify When Blocks Run Out
-- Block Number
-- Block Notify Sound
+- Notify when blocks run out
+- Customize the block threshold (4–20 blocks)
+- Choose the notification sound (Hypixel Ding, Golem Hit, Blaze Hit, Anvil Land, Horse Death, Ghast Scream, Guardian
+  Floop, Cat Meow, Dog Bark)
 
 #### Info HUDs
 
-- Height Limit: blocks left until the map's build height limit (optional limit Y and color by distance)
-- Map Name
-- Game Mode (Solo, Doubles, 3v3v3v3, 4v4v4v4, 4v4, Dreams modes and more)
-
-### Session
-
-#### Session Tracker HUD
-
-- Track your current game stats
-- Track your overall session stats
-- Show winstreak and win ratio
-- Show total games played in session
-- Show game time, session time and average time
+- Show blocks left until the map's build height limit (optional limit Y and color by distance)
+- Show map name
+- Show game mode (Solo, Doubles, 3v3v3v3, 4v4v4v4, 4v4, Dreams modes and more)
 
 ### Potion Effects
 
 #### Mining Fatigue
 
-- Notify Mining Fatigue
-- Disable Mining Fatigue Notification in SkyBlock
+- Notify when you get mining fatigue
+- Disable mining fatigue notifications in SkyBlock
 
 ### Restylers
 
 #### Height Overlay
 
-- Darken blocks on height limit
-- Set opacity of height overlay blocks darkening
+- Darken blocks at the height limit
+- Customize height overlay opacity
 
 #### Colored Beds
 
@@ -91,12 +96,34 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 
 #### Hide Armor
 
-- Hide Leather Armor
+- Hide leather armor in Hypixel BedWars
+
+### Debug
+
+- Debug Mode (probably should stay disabled)
+- Customize Debug Mode Height
+
+### Timers
+
+#### Session Tracker HUD
+
+- Track your current game stats
+- Track your overall session stats
+- Show winstreak and win ratio
+- Show total games played in session
+- Show game time, session time and average time
+
+#### Timers HUD
+
+- Show time until the next Diamond spawn
+- Show time until the next Emerald spawn
+- Show upcoming game events: Diamond II, Emerald II, Diamond III, Emerald III, Bed Gone, Sudden Death, Game End
 
 ## Special Thanks
 
-- [Wyvest](https://github.com/Wyvest) - Block Notifier, Colored Beds, Mining Fatigue Notifier, Config descriptions improvements
-- [ooTruffle](https://github.com/ooTruffle) - Height Limit, Map Name, Game Mode and Upgrades HUDs
+- [Wyvest](https://github.com/Wyvest) - Block Notifier, Colored Beds, Mining Fatigue Notifier, Config descriptions
+  improvements
+- [ooTruffle](https://github.com/ooTruffle) - Height Limit HUD, Upgrades HUD, Teammates HUD, Teammate Arrows
 - [ArtixBTW](https://github.com/ArtixBTW) - HUD improvements, Config improvements, Hide Armor
 - [raconmeow](https://github.com/raconmeow) - Middle Click in Shop improvements
 - [Sammi Deftu](https://github.com/Deftu) - OneConfig 1.9.0 migration
