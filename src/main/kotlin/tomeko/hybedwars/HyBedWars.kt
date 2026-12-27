@@ -10,7 +10,7 @@ import tomeko.hybedwars.config.*
 import tomeko.hybedwars.location.*
 import tomeko.hybedwars.resources.*
 import tomeko.hybedwars.restylers.*
-import tomeko.hybedwars.session.SessionTrackerHUD
+import tomeko.hybedwars.timers.*
 import tomeko.hybedwars.teammates.*
 import tomeko.hybedwars.utils.*
 
@@ -40,7 +40,7 @@ class HyBedWars
         BedwarsResourceDisplay.register()
         UpgradesHUD.register()
         SessionTrackerHUD.register()
-        HeightLimitHud.register()
+        HeightLimitHUD.register()
 
         HypixelPackets.register()
 

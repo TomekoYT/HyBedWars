@@ -13,7 +13,6 @@ import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
 import org.polyfrost.compose.layout.PolyInsets
 import org.polyfrost.compose.render.PolyColor
-import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 import org.polyfrost.oneconfig.api.config.v1.annotations.Text
 import org.polyfrost.oneconfig.api.hud.v1.Font
@@ -31,7 +30,7 @@ private const val COLOR_WARN = 0xFFFFFF55.toInt()
 private const val COLOR_BAD = 0xFFFF5555.toInt()
 
 /** Shows how many blocks are left until the map's build height limit. */
-class HeightLimitHud : TextHud(
+class HeightLimitHUD : TextHud(
     "${Constants.MOD_ID}_height_limit.json",
     "BedWars Height Limit",
     Category.INFO,
@@ -42,7 +41,7 @@ class HeightLimitHud : TextHud(
         private const val SUBCATEGORY_OPTIONS = "Options"
 
         fun register() {
-            HudManager.register(HeightLimitHud(), Constants.MOD_ID, Constants.MOD_ICON)
+            HudManager.register(HeightLimitHUD(), Constants.MOD_ID, Constants.MOD_ICON)
         }
     }
 
@@ -226,7 +225,7 @@ class HeightLimitHud : TextHud(
     override fun multipleInstancesAllowed(): Boolean = true
     override fun deletable(): Boolean = true
 
-    override fun clone(): Hud = (super.clone() as HeightLimitHud).also {
+    override fun clone(): Hud = (super.clone() as HeightLimitHUD).also {
         it.visibleState = mutableStateOf(visibleState.value)
         it.coloredState = mutableStateOf(coloredState.value)
     }
