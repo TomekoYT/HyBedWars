@@ -12,9 +12,12 @@ import net.ornithemc.osl.networking.api.client.ClientConnectionEvents
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.utils.Debug
 
-object HypixelPackets {
+object LocationPackets {
     var onHypixel = false
-        //? if !forge
+        get() = HyBedWarsConfig.enabled && field
+        private set
+
+    var onCompMC = false
         get() = HyBedWarsConfig.enabled && field
         private set
 
@@ -31,7 +34,6 @@ object HypixelPackets {
         private set
 
     var inBedwars = false
-        //? if !forge
         get() = HyBedWarsConfig.enabled && field
         private set
 
@@ -42,19 +44,20 @@ object HypixelPackets {
         private set
 
     fun register() {
-        HypixelModAPI.getInstance().createHandler(ClientboundHelloPacket::class.java, { onHypixel = true })
+        HypixelModAPI.getInstance().createHandler(ClientboundHelloPacket::class.java) { onHypixel = true }
 //? if ornithe {
-        ClientConnectionEvents.DISCONNECT.register { disableHypixel() }
+        ClientConnectionEvents.DISCONNECT.register { disableServers() }
         //?} else {
-        /*ClientPlayConnectionEvents.DISCONNECT.register { _, _ -> disableHypixel() }
+        /*ClientPlayConnectionEvents.DISCONNECT.register { _, _ -> disableServers() }
         *///?}
         HypixelModAPI.getInstance().createHandler(ClientboundLocationPacket::class.java, ::onLocationPacket)
         HypixelModAPI.getInstance().subscribeToEventPacket(ClientboundLocationPacket::class.java)
     }
 
-    fun disableHypixel(
+    fun disableServers(
     ) {
         onHypixel = false
+        onCompMC = false
         disableAll()
     }
 

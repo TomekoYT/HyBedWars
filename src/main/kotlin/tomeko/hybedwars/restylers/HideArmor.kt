@@ -1,12 +1,11 @@
 package tomeko.hybedwars.restylers
 
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 
 //? if 1.8.9 {
 import net.minecraft.item.ItemArmor
 import net.minecraft.item.ItemStack
-import java.util.Locale
 //?} else {
 /*import net.minecraft.world.item.equipment.Equippable
 import kotlin.jvm.optionals.getOrNull
@@ -34,12 +33,12 @@ object HideArmor {
         *///?}
 
         if (!HyBedWarsConfig.debugModeEnabled) {
-            val mode = HypixelPackets.currentMode ?: return false
+            val mode = LocationPackets.currentMode ?: return false
 
             // Don't hide armor if we're in a lobby,
             // I think Leather Armor can show up in it sometimes?
-            return HypixelPackets.inGame
-                    && HypixelPackets.inBedwars
+            return LocationPackets.inGame
+                    && LocationPackets.inBedwars
                     && !mode.contains("LUCKY")
                     && isLeather
         } else {

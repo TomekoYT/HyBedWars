@@ -21,7 +21,7 @@ import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.teammates.Teammates.Teammate
 import tomeko.hybedwars.utils.Constants
 import tomeko.hybedwars.utils.removeFormatting
@@ -174,7 +174,7 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
         if (example) return EXAMPLE
         if (!active) return emptyList()
 
-        val castle = HypixelPackets.currentMode?.uppercase(Locale.ROOT)?.contains("CASTLE") == true
+        val castle = LocationPackets.currentMode?.uppercase(Locale.ROOT)?.contains("CASTLE") == true
         val range = if (castleNearby && castle) castleRange else 0f
         return Teammates.collect(showSelf, showDead, range, maxPlayers.toInt())
     }

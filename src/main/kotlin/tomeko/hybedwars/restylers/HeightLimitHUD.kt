@@ -20,7 +20,7 @@ import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
 import org.polyfrost.oneconfig.api.hud.v1.TextHud
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 import kotlin.math.floor
 
@@ -104,7 +104,7 @@ class HeightLimitHUD : TextHud(
     private fun maxBuildY(): Int? {
         if (HyBedWarsConfig.debugModeEnabled) return HyBedWarsConfig.debugModeHeight + 1
 
-        val map = HypixelPackets.currentMapName ?: return null
+        val map = LocationPackets.currentMapName ?: return null
         return HeightLimitData.getBedwarsLimits(map)?.maxBuild
     }
 
@@ -147,14 +147,14 @@ class HeightLimitHUD : TextHud(
 
     override fun getText(): String? {
         val example = example
-        if (!example && !HyBedWarsConfig.debugModeEnabled && !HypixelPackets.inBedwars && !showOutsideBedWarsGame) return null
+        if (!example && !HyBedWarsConfig.debugModeEnabled && !LocationPackets.inBedwars && !showOutsideBedWarsGame) return null
         return value(example)
     }
 
     override fun update(): Boolean {
         val example = example
         val value =
-            if (example || HyBedWarsConfig.debugModeEnabled || HypixelPackets.inBedwars || showOutsideBedWarsGame) value(
+            if (example || HyBedWarsConfig.debugModeEnabled || LocationPackets.inBedwars || showOutsideBedWarsGame) value(
                 example
             ) else null
         visibleState.value = value != null

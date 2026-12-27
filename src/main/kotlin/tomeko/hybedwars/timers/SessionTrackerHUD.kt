@@ -27,7 +27,7 @@ import net.minecraft.network.chat.Component
 *///?}
 import net.minecraft.client.Minecraft
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 import tomeko.hybedwars.utils.removeFormatting
 import java.math.BigDecimal
@@ -89,10 +89,10 @@ class SessionTrackerHUD
         private var lastTickNanos = System.nanoTime()
 
         private val inGameSession: Boolean
-            get() = HypixelPackets.inBedwars && HypixelPackets.inGame
+            get() = LocationPackets.inBedwars && LocationPackets.inGame
 
         private val playing: Boolean
-            get() = participating && inGameSession && HypixelPackets.currentServerName == gameServer
+            get() = participating && inGameSession && LocationPackets.currentServerName == gameServer
 
         private fun ensureRegistered() {
             if (registered) return
@@ -138,7 +138,7 @@ class SessionTrackerHUD
             val delta = ((now - lastTickNanos) / 1_000_000L).coerceIn(0L, 1000L)
             lastTickNanos = now
 
-            if (!HypixelPackets.inBedwars) return
+            if (!LocationPackets.inBedwars) return
 
             if (playing) {
                 live.sessionMs += delta
@@ -171,11 +171,11 @@ class SessionTrackerHUD
             live.gameBeds = 0
             live.gameMs = 0L
             participating = true
-            gameServer = HypixelPackets.currentServerName
+            gameServer = LocationPackets.currentServerName
         }
 
         private fun startIfMissed() {
-            if (!participating && gameServer != HypixelPackets.currentServerName) startGame()
+            if (!participating && gameServer != LocationPackets.currentServerName) startGame()
         }
 
         private fun isStartMessage(message: String): Boolean =
@@ -368,7 +368,7 @@ class SessionTrackerHUD
     var separatorColor: PolyColor = PolyColor(0xFFAAAAAA.toInt())
 
     private val visible: Boolean
-        get() = HyBedWarsConfig.debugModeEnabled || (HypixelPackets.inBedwars && (HypixelPackets.inGame || showInLobby))
+        get() = HyBedWarsConfig.debugModeEnabled || (LocationPackets.inBedwars && (LocationPackets.inGame || showInLobby))
 
     private fun buildLines(example: Boolean): List<List<Pair<Seg, String>>> {
         if (!example && !visible) return emptyList()

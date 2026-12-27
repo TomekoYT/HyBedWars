@@ -6,7 +6,7 @@ import tomeko.hybedwars.event.ClientTickEvents
 /*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 *///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.NotifySounds
 import tomeko.hybedwars.utils.removeFormatting
 
@@ -22,7 +22,7 @@ object TeammateDeathNotifier {
     }
 
     private fun onTick() {
-        if (!HyBedWarsConfig.teammateDeathSound || !HypixelPackets.onHypixel || !HypixelPackets.inBedwars || !HypixelPackets.inGame) {
+        if (!HyBedWarsConfig.teammateDeathSound || !LocationPackets.onHypixel || !LocationPackets.inBedwars || !LocationPackets.inGame) {
             seenAlive.clear()
             return
         }
@@ -30,7 +30,7 @@ object TeammateDeathNotifier {
         ticks = (ticks + 1) % CHECK_INTERVAL_TICKS
         if (ticks != 0) return
 
-        val currentServer = HypixelPackets.currentServerName
+        val currentServer = LocationPackets.currentServerName
         if (currentServer != server) {
             server = currentServer
             seenAlive.clear()

@@ -25,7 +25,7 @@ import com.google.gson.JsonParser
 import net.hypixel.modapi.HypixelModAPI
 import net.hypixel.modapi.packet.impl.clientbound.event.ClientboundLocationPacket
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Debug
 import java.net.URI
 import kotlin.math.PI
@@ -95,7 +95,7 @@ object ColoredBeds {
     @JvmStatic
     fun getBedLocations(): IntArray? {
         val locations = locations
-        if (locations == null || HypixelPackets.currentServerType == null || !HypixelPackets.inGame || !HypixelPackets.inBedwars || HypixelPackets.currentMode == "BEDWARS_PRACTICE") {
+        if (locations == null || LocationPackets.currentServerType == null || !LocationPackets.inGame || !LocationPackets.inBedwars || LocationPackets.currentMode == "BEDWARS_PRACTICE") {
             bedLocations = null
             return null
         }
@@ -111,8 +111,8 @@ object ColoredBeds {
             defaultBedLocations = COLORS_REVERSE.keys.toIntArray()
         }
         bedLocations?.let { return it }
-        val mapName = HypixelPackets.currentMapName
-        val mode = HypixelPackets.currentMode
+        val mapName = LocationPackets.currentMapName
+        val mode = LocationPackets.currentMode
         for (override in locations.getAsJsonArray("overrides")) {
             val overrideObject = override.asJsonObject
             if (overrideObject.has("maps") && mapName != null) {
@@ -134,11 +134,11 @@ object ColoredBeds {
     }
 
     private fun onLocation() {
-        val serverId = HypixelPackets.currentServerName
+        val serverId = LocationPackets.currentServerName
         if (lastServer == serverId) return
         lastServer = serverId
 
-        if ((!HypixelPackets.inGame || !HypixelPackets.inBedwars)) return
+        if ((!LocationPackets.inGame || !LocationPackets.inBedwars)) return
 
         bedLocations = null
         if (getBedLocations() != null) reloadRenderers()

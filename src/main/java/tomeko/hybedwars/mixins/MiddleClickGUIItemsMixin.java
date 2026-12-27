@@ -29,7 +29,7 @@ import net.minecraft.world.item.TooltipFlag;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import tomeko.hybedwars.config.HyBedWarsConfig;
-import tomeko.hybedwars.location.HypixelPackets;
+import tomeko.hybedwars.location.LocationPackets;
 
 import java.util.List;
 
@@ -176,7 +176,7 @@ abstract class MiddleClickGUIItemsMixin {
                          //?} else {
                         /*|| !(instance.getMenu() instanceof ChestMenu)
                         *///?}
-                        || !HypixelPackets.INSTANCE.getOnHypixel()
+                        || !LocationPackets.INSTANCE.getOnHypixel()
                         || slot == null
             //? if 1.8.9 {
                         || !slot.getHasStack()
@@ -216,7 +216,7 @@ abstract class MiddleClickGUIItemsMixin {
         *///?}
 
         return !HyBedWarsConfig.INSTANCE.getMiddleClickInBedwarsShop()
-                || !HypixelPackets.INSTANCE.getInBedwars()
+                || !LocationPackets.INSTANCE.getInBedwars()
                 || (!containerTitle.equals("Quick Buy")
                 && !containerTitle.equals("Blocks")
                 && !containerTitle.equals("Melee")

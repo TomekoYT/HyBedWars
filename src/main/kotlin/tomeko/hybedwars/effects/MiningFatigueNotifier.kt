@@ -6,14 +6,13 @@ import net.minecraft.client.entity.EntityPlayerSP as LocalPlayer
 //?} else {
 /*import net.minecraft.client.player.LocalPlayer
 *///?}
-import net.hypixel.data.type.GameType
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 
 object MiningFatigueNotifier {
     fun onEffectAdded(entity: Any, miningFatigue: Boolean) {
-        if (HyBedWarsConfig.notifyMiningFatigue && miningFatigue && HypixelPackets.inBedwars && entity is LocalPlayer) {
+        if (HyBedWarsConfig.notifyMiningFatigue && miningFatigue && LocationPackets.inBedwars && entity is LocalPlayer) {
             Notifications.send(Constants.MOD_NAME, "You have mining fatigue!")
         }
     }

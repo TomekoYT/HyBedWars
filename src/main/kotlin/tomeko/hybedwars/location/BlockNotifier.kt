@@ -37,9 +37,9 @@ object BlockNotifier {
         val count = stack.count
         *///?}
 
-        if (!HypixelPackets.onHypixel || !HyBedWarsConfig.blockNotify || HypixelPackets.currentServerType == null || !HypixelPackets.inGame) return
+        if (!LocationPackets.onHypixel || !HyBedWarsConfig.blockNotify || LocationPackets.currentServerType == null || !LocationPackets.inGame) return
 
-        when (HypixelPackets.currentServerType) {
+        when (LocationPackets.currentServerType) {
             GameType.BUILD_BATTLE, GameType.HOUSING, GameType.SKYBLOCK -> return
             else -> {}
         }

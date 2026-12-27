@@ -31,7 +31,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 *///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 import tomeko.hybedwars.utils.removeFormatting
 import java.util.Locale
@@ -373,7 +373,7 @@ object BedwarsUpgradesTracker {
     }
 
     val inSession: Boolean
-        get() = HyBedWarsConfig.debugModeEnabled || (HypixelPackets.inBedwars && HypixelPackets.inGame)
+        get() = HyBedWarsConfig.debugModeEnabled || (LocationPackets.inBedwars && LocationPackets.inGame)
 
     private fun onGameMessage(component: Component, fromActionBar: Boolean) {
         if (fromActionBar) return
@@ -411,7 +411,7 @@ object BedwarsUpgradesTracker {
         if (!inSession) return
 
         // A new game is a new server
-        val server = HypixelPackets.currentServerName
+        val server = LocationPackets.currentServerName
         if (server != lastServerName) {
             lastServerName = server
             service.reset()
@@ -544,7 +544,7 @@ class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedW
         get() = BedwarsUpgradesTracker.inSession
 
     private val isSoloOrDoubles: Boolean
-        get() = HypixelPackets.currentMode?.startsWith("BEDWARS_EIGHT") == true
+        get() = LocationPackets.currentMode?.startsWith("BEDWARS_EIGHT") == true
 
     private fun buildLines(editing: Boolean): List<UpgradesLine> {
         if (active) {

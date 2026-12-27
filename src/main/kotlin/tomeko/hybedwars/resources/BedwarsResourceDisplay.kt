@@ -26,7 +26,7 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 
 class BedwarsResourceDisplay
@@ -316,7 +316,7 @@ class BedwarsResourceDisplay
     private fun entries(editing: Boolean): List<Entry> {
         if (!editing
             && !HyBedWarsConfig.debugModeEnabled
-            && (!HypixelPackets.inBedwars || (!showInLobby && HypixelPackets.inLobby))
+            && (!LocationPackets.inBedwars || (!showInLobby && LocationPackets.inLobby))
         ) return emptyList()
 
         return items().mapNotNull { item ->

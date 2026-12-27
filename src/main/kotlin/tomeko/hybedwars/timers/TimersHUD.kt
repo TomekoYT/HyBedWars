@@ -32,7 +32,7 @@ import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 import tomeko.hybedwars.utils.removeFormatting
 import java.util.Locale
@@ -108,7 +108,7 @@ class TimersHUD : Hud("${Constants.MOD_ID}_timers.json", "BedWars Timers", Categ
         }
 
         private fun onGameMessage(component: Component, fromActionBar: Boolean) {
-            if (fromActionBar || !HypixelPackets.inBedwars || !HypixelPackets.inGame) return
+            if (fromActionBar || !LocationPackets.inBedwars || !LocationPackets.inGame) return
 
             val message =
                 //? if 1.8.9 {
@@ -122,7 +122,7 @@ class TimersHUD : Hud("${Constants.MOD_ID}_timers.json", "BedWars Timers", Categ
 
             if (isStartMessage(message)) {
                 startNanos = System.nanoTime()
-                gameServer = HypixelPackets.currentServerName
+                gameServer = LocationPackets.currentServerName
             } else if (GAME_END.findAll(message).any { it.groups["team"]?.value in TEAM_COLOURS }) {
                 startNanos = null
             }
@@ -136,8 +136,8 @@ class TimersHUD : Hud("${Constants.MOD_ID}_timers.json", "BedWars Timers", Categ
 
         private fun elapsed(): Long? {
             val start = startNanos ?: return null
-            if (!HypixelPackets.inBedwars || !HypixelPackets.inGame) return null
-            if (HypixelPackets.currentServerName != gameServer) return null
+            if (!LocationPackets.inBedwars || !LocationPackets.inGame) return null
+            if (LocationPackets.currentServerName != gameServer) return null
             return (System.nanoTime() - start) / 1_000_000_000L
         }
 

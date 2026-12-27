@@ -22,7 +22,7 @@ import net.minecraft.world.scores.ScoreHolder
 import java.util.Optional
 *///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.removeFormatting
 import java.util.UUID
 
@@ -111,7 +111,7 @@ object Teammates {
 
     /** Whether teammates should be looked for right now (the HUD and arrows only show then). */
     fun activeHere(): Boolean =
-        HyBedWarsConfig.debugModeEnabled || (HypixelPackets.inGame && HypixelPackets.inBedwars)
+        HyBedWarsConfig.debugModeEnabled || (LocationPackets.inGame && LocationPackets.inBedwars)
 
     private fun minecraft(): Minecraft =
         //? if 1.8.9 {
@@ -159,7 +159,7 @@ object Teammates {
         *///?}
 
         // Forget the old team when we move to another server (a new game)
-        val server = HypixelPackets.currentServerName
+        val server = LocationPackets.currentServerName
         if (server != knownServer) {
             knownServer = server
             knownTeammates.clear()
@@ -168,7 +168,7 @@ object Teammates {
         }
 
         // BedWars keeps its strict team letter rule, other games use the color of names
-        val generic = !HypixelPackets.inBedwars && HyBedWarsConfig.enabled
+        val generic = !LocationPackets.inBedwars && HyBedWarsConfig.enabled
         val colors = HashMap<TabEntry, Char?>()
         for (info in entries) {
             val color = teamColor(info, generic)

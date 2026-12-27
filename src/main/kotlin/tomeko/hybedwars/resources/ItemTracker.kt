@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.BlockHitResult
 *///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.removeFormatting
 //? if ornithe {
 import tomeko.hybedwars.event.ClientReceiveMessageEvents
@@ -304,13 +304,13 @@ object ItemTracker {
     fun stopTracking(
     ) {
 
-        if (HypixelPackets.inBedwars && lastServerName != HypixelPackets.currentServerName) {
+        if (LocationPackets.inBedwars && lastServerName != LocationPackets.currentServerName) {
             resetTracker()
         }
 
-        lastServerName = HypixelPackets.currentServerName
+        lastServerName = LocationPackets.currentServerName
 
-        if (HyBedWarsConfig.debugModeEnabled || HypixelPackets.inBedwars) return
+        if (HyBedWarsConfig.debugModeEnabled || LocationPackets.inBedwars) return
 
         resetTracker()
     }

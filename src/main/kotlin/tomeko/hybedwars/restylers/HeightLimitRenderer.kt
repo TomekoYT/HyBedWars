@@ -31,7 +31,7 @@ import tomeko.hybedwars.event.ClientTickEvents
 import tomeko.hybedwars.event.LevelRenderEvents
 import tomeko.hybedwars.event.RenderWorldLastEvent
 //?}
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import kotlin.math.floor
 
 object HeightLimitRenderer {
@@ -136,7 +136,7 @@ object HeightLimitRenderer {
     }
 
     private fun onClientTick() {
-        if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.heightOverlay || !HypixelPackets.inBedwars)) {
+        if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.heightOverlay || !LocationPackets.inBedwars)) {
             if (wasActive) {
                 clearCache()
             }
@@ -588,7 +588,7 @@ object HeightLimitRenderer {
         /*context: LevelSubmitContext
         *///?}
     ) {
-        if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.heightOverlay || !HypixelPackets.inBedwars)) {
+        if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.heightOverlay || !LocationPackets.inBedwars)) {
             return
         }
 
@@ -615,7 +615,7 @@ object HeightLimitRenderer {
             *///?}
                 ?: return
 
-        val map = HypixelPackets.currentMapName ?: return
+        val map = LocationPackets.currentMapName ?: return
         val limits = HeightLimitData.getBedwarsLimits(map)
         if (!HyBedWarsConfig.debugModeEnabled && limits == null) return
         val targetY = if (HyBedWarsConfig.debugModeEnabled) HyBedWarsConfig.debugModeHeight else limits!!.maxBuild - 1

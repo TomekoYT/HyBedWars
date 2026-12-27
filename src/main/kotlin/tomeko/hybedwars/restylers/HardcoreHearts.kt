@@ -8,7 +8,7 @@ import tomeko.hybedwars.event.ClientReceiveMessageEvents
 import net.minecraft.network.chat.Component
 *///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
-import tomeko.hybedwars.location.HypixelPackets
+import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.removeFormatting
 
 object HardcoreHearts {
@@ -31,8 +31,8 @@ object HardcoreHearts {
     private fun sync() {
         if (!bedDestroyed) return
 
-        val server = HypixelPackets.currentServerName
-        if (!HyBedWarsConfig.debugModeEnabled && (!HypixelPackets.onHypixel || !HypixelPackets.inBedwars || !HypixelPackets.inGame || server != gameServer)) {
+        val server = LocationPackets.currentServerName
+        if (!HyBedWarsConfig.debugModeEnabled && (!LocationPackets.onHypixel || !LocationPackets.inBedwars || !LocationPackets.inGame || server != gameServer)) {
             bedDestroyed = false
             gameServer = null
         }
@@ -44,7 +44,7 @@ object HardcoreHearts {
     ) {
         if (fromActionBar) return
 
-        if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.hardcoreHearts || !HypixelPackets.onHypixel || !HypixelPackets.inBedwars || !HypixelPackets.inGame)) return
+        if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.hardcoreHearts || !LocationPackets.onHypixel || !LocationPackets.inBedwars || !LocationPackets.inGame)) return
 
         val message =
 //? if ornithe {
@@ -55,7 +55,7 @@ object HardcoreHearts {
 
         if (BED_DESTROYED.containsMatchIn(message)) {
             bedDestroyed = true
-            gameServer = HypixelPackets.currentServerName
+            gameServer = LocationPackets.currentServerName
         }
     }
 }

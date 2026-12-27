@@ -41,7 +41,7 @@ class HyBedWars
         UpgradesHUD.register()
         HeightLimitHUD.register()
 
-        HypixelPackets.register()
+        LocationPackets.register()
 
         //? if 1.8.9
         ColoredBeds.register()
