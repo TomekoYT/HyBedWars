@@ -32,6 +32,7 @@ import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
+import tomeko.hybedwars.compmc.GeneratorSchedule
 import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 import tomeko.hybedwars.utils.removeFormatting
@@ -135,6 +136,11 @@ class TimersHUD : Hud("${Constants.MOD_ID}_timers.json", "BedWars Timers", Categ
                     && !message.contains("SHOUT")
 
         private fun elapsed(): Long? {
+            if (LocationPackets.onCompMC) {
+                val data = LocationPackets.compMCData ?: return null
+                return if (data.gens == "none") null else LocationPackets.compMCClock.toLong()
+            }
+
             val start = startNanos ?: return null
             if (!LocationPackets.inBedwars || !LocationPackets.inGame) return null
             if (LocationPackets.currentServerName != gameServer) return null
@@ -235,13 +241,24 @@ class TimersHUD : Hud("${Constants.MOD_ID}_timers.json", "BedWars Timers", Categ
 
     private var entriesState: MutableState<List<Entry>> = mutableStateOf(emptyList())
 
+    private fun untilCompMCSpawn(gen: GeneratorSchedule.Gen, elapsed: Long): Long {
+        val data = LocationPackets.compMCData
+        return GeneratorSchedule.of(gen, data?.gens == "solo", data?.endgame == true)
+            .secondsUntilDrop(elapsed.toInt()).toLong()
+    }
+
     private fun timers(elapsed: Long): List<Timer> = buildList {
-        if (showDiamond) add(Timer(DIAMOND, "Diamond", untilSpawn(DIAMOND_TIERS, elapsed)))
+        val compMC = LocationPackets.onCompMC
+        if (showDiamond) {
+            val left = if (compMC) untilCompMCSpawn(GeneratorSchedule.Gen.DIAMOND, elapsed) else untilSpawn(DIAMOND_TIERS, elapsed)
+            add(Timer(DIAMOND, "Diamond", left))
+        }
         if (showEmerald) {
             val tiers = if (teamMode == 0) EMERALD_TIERS_SMALL else EMERALD_TIERS_BIG
-            add(Timer(EMERALD, "Emerald", untilSpawn(tiers, elapsed)))
+            val left = if (compMC) untilCompMCSpawn(GeneratorSchedule.Gen.EMERALD, elapsed) else untilSpawn(tiers, elapsed)
+            add(Timer(EMERALD, "Emerald", left))
         }
-        EVENTS.filter { it.at > elapsed }
+        EVENTS.filter { it.at > elapsed && (!compMC || it.at <= GeneratorSchedule.BED_GONE) }
             .take(eventCount.roundToInt())
             .forEach { add(Timer(it.item, it.name, it.at - elapsed)) }
     }

@@ -21,6 +21,7 @@ import net.minecraft.world.scores.PlayerTeam
 import net.minecraft.world.scores.ScoreHolder
 import java.util.Optional
 *///?}
+import tomeko.hybedwars.compmc.CompMCNames
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.removeFormatting
@@ -111,14 +112,14 @@ object Teammates {
 
     /** Whether teammates should be looked for right now (the HUD and arrows only show then). */
     fun activeHere(): Boolean =
-        HyBedWarsConfig.debugModeEnabled || (LocationPackets.inGame && LocationPackets.inBedwars)
+        HyBedWarsConfig.debugModeEnabled || (LocationPackets.inGame && LocationPackets.inBedwars && LocationPackets.showTeamModules)
 
     private fun minecraft(): Minecraft =
         //? if 1.8.9 {
         Minecraft.getMinecraft()
-        //?} else {
-        /*Minecraft.getInstance()
-        *///?}
+    //?} else {
+    /*Minecraft.getInstance()
+    *///?}
 
     /** Sorts teammates (by distance when [nearbyOnly], else by name) and returns at most [max]. */
     private fun finish(result: MutableList<Teammate>, distances: Map<Teammate, Double>, nearbyOnly: Boolean, max: Int): List<Teammate> {
@@ -178,7 +179,8 @@ object Teammates {
         // A single color means this isn't a team game (or teams aren't shown yet), so nobody is a teammate
         if (generic && seenTeamColors.size < 2) return emptyList()
 
-        var myColor = myInfo?.let { colors[it] ?: teamColor(it, generic) }
+        var myColor = if (LocationPackets.onCompMC) LocationPackets.compMCMatch.team()?.let { CompMCNames.colorCode(it) }
+        else myInfo?.let { colors[it] ?: teamColor(it, generic) }
         // Gray is used for spectators and players without a team, so it never counts as a team.
         if (myColor == null || myColor == '7') {
             // We may have died ourselves (or dropped out of the tab list), keep showing the team we were on.
@@ -251,51 +253,51 @@ object Teammates {
     private fun playerByName(world: LevelType, name: String): PlayerEntity? =
         //? if 1.8.9 {
         world.getPlayerEntityByName(name)
-        //?} else {
-        /*world.players().firstOrNull { it.gameProfile.name() == name }
-        *///?}
+    //?} else {
+    /*world.players().firstOrNull { it.gameProfile.name() == name }
+    *///?}
 
     private fun playerByUuid(world: LevelType, uuid: UUID): PlayerEntity? =
         //? if 1.8.9 {
         world.getPlayerEntityByUUID(uuid)
-        //?} else {
-        /*world.getPlayerByUUID(uuid)
-        *///?}
+    //?} else {
+    /*world.getPlayerByUUID(uuid)
+    *///?}
 
     private fun distanceSq(player: PlayerEntity, me: PlayerEntity): Double =
         //? if 1.8.9 {
         player.getDistanceSqToEntity(me)
-        //?} else {
-        /*player.distanceToSqr(me)
-        *///?}
+    //?} else {
+    /*player.distanceToSqr(me)
+    *///?}
 
     private fun nameOf(info: TabEntry): String =
         //? if 1.8.9 {
         info.gameProfile.name
-        //?} else {
-        /*info.profile.name()
-        *///?}
+    //?} else {
+    /*info.profile.name()
+    *///?}
 
     private fun skinOf(info: TabEntry): SkinId =
         //? if 1.8.9 {
         info.locationSkin
-        //?} else {
-        /*info.skin.body().texturePath()
-        *///?}
+    //?} else {
+    /*info.skin.body().texturePath()
+    *///?}
 
     private fun isSpectator(info: TabEntry): Boolean =
         //? if 1.8.9 {
         info.gameType == WorldSettings.GameType.SPECTATOR
-        //?} else {
-        /*info.gameMode == GameType.SPECTATOR
-        *///?}
+    //?} else {
+    /*info.gameMode == GameType.SPECTATOR
+    *///?}
 
     private fun isDead(player: PlayerEntity): Boolean =
         //? if 1.8.9 {
         player.isDead || player.health <= 0
-        //?} else {
-        /*player.isDeadOrDying
-        *///?}
+    //?} else {
+    /*player.isDeadOrDying
+    *///?}
 
     private fun tabListHealth(name: String): Float? {
         //? if 1.8.9 {
@@ -351,6 +353,7 @@ object Teammates {
         val nameIndex = formatted.indexOf(nameOf(info))
         val prefix = if (nameIndex >= 0) formatted.substring(0, nameIndex) else formatted
         val color = lastColor(prefix)
+        if (LocationPackets.onCompMC) return color
 
         val plainPrefix = prefix.removeFormatting().trim()
         val tag = plainPrefix.substringAfterLast(' ')

@@ -16,18 +16,18 @@ import tomeko.hybedwars.utils.*
 
 class HyBedWars
 //? if ornithe {
-: ModInitializer
+    : ModInitializer
 //?} elif fabric {
-    /*: ClientModInitializer
+/*: ClientModInitializer
 *///?}
 {
     override
     fun
     //? if ornithe {
-    init(
-    //?} else {
-            /*onInitializeClient(
-        *///?}
+            init(
+        //?} else {
+        /*onInitializeClient(
+    *///?}
     ) {
         Debug.forceLog("Initializing...")
         HyBedWarsCommand.register()
@@ -37,8 +37,10 @@ class HyBedWars
         HeightLimitData.register()
         HeightLimitRenderer.register()
 
-        BedwarsResourceDisplay.register()
+        ResourcesHUD.register()
         UpgradesHUD.register()
+        //? if 1.8.9
+        DiamondDisplayHUD.register()
         HeightLimitHUD.register()
 
         LocationPackets.register()

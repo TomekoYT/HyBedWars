@@ -97,12 +97,16 @@ class HeightLimitHUD : TextHud(
 
         return heightLimitText
             .replace("{y}", feetY().toString())
-            .replace("{maxY}", limitY.toString())
+            .replace("{maxY}", (if (LocationPackets.onCompMC) limitY - 1 else limitY).toString())
             .replace("{left}", blocks.toString())
     }
 
     private fun maxBuildY(): Int? {
         if (HyBedWarsConfig.debugModeEnabled) return HyBedWarsConfig.debugModeHeight + 1
+
+        if (LocationPackets.onCompMC) {
+            return if (LocationPackets.inGame) HeightLimitData.COMPMC_LIMITS.maxBuild else null
+        }
 
         val map = LocationPackets.currentMapName ?: return null
         return HeightLimitData.getBedwarsLimits(map)?.maxBuild

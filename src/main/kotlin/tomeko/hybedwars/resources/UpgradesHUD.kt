@@ -30,6 +30,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 *///?}
+import tomeko.hybedwars.compmc.CompMCNames
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
@@ -64,6 +65,8 @@ class BedwarsUpgradesService {
     private var healPool = false
     private var deadShot = 0
     private val activeTraps = ArrayList<String>()
+    private var otherUpgrades = emptyList<String>()
+    private var trapsBought = 0
 
     companion object {
         private val FORGE_LEVELS = arrayOf("", "Iron Forge", "Golden Forge", "Emerald Forge", "Molten Forge")
@@ -152,6 +155,21 @@ class BedwarsUpgradesService {
         healPool = false
         deadShot = 0
         activeTraps.clear()
+        otherUpgrades = emptyList()
+        trapsBought = 0
+    }
+
+    @Synchronized
+    fun applyChannel(names: List<String>, traps: Int) {
+        val owned = CompMCNames.upgrades(names)
+        sharpSwords = owned.sharpness
+        reinforcedArmor = owned.protection
+        maniacMiner = owned.maniacMiner
+        cushionedBoots = owned.cushionedBoots
+        forgeLevel = owned.forge
+        healPool = owned.healPool
+        otherUpgrades = owned.other.toList()
+        trapsBought = traps
     }
 
     @Synchronized
@@ -265,16 +283,16 @@ class BedwarsUpgradesService {
 
         add("Deadshot", "Deadshot", deadShot, if (deadShot > 0) level(deadShot) else null)
 
-        // Slots missing from the user's order (e.g. added in a later version) keep their default order at the end.
         fun orderOf(slot: String): Int {
             val index = upgradeOrder.indexOf(slot)
             val default = UPGRADES.indexOf(slot)
             return if (index >= 0) index else upgradeOrder.size + if (default >= 0) default else UPGRADES.size
         }
         upgrades.sortBy { orderOf(it.first) }
+        for (name in otherUpgrades) upgrades.add(name to UpgradesLine(UpgradesLine.Kind.ENTRY, name))
 
         val showUpgrades = upgrades.isNotEmpty() || !hideWhenNone
-        val showTraps = activeTraps.isNotEmpty() || !hideWhenNone
+        val showTraps = activeTraps.isNotEmpty() || trapsBought > 0 || !hideWhenNone
 
         if (showUpgrades) {
             lines.add(heading("Upgrades:", upgrades.count { it.second.owned }, showCounts))
@@ -293,7 +311,7 @@ class BedwarsUpgradesService {
             lines.add(heading("Traps:", activeTraps.size, showCounts))
 
             if (activeTraps.isEmpty()) {
-                lines.add(UpgradesLine(UpgradesLine.Kind.ENTRY, "None"))
+                lines.add(UpgradesLine(UpgradesLine.Kind.ENTRY, if (trapsBought > 0) "Bought: $trapsBought" else "None"))
             } else {
                 for (trap in activeTraps) {
                     lines.add(UpgradesLine(UpgradesLine.Kind.ENTRY, if (shortNames) shortTrapName(trap) else trap))
@@ -373,7 +391,7 @@ object BedwarsUpgradesTracker {
     }
 
     val inSession: Boolean
-        get() = HyBedWarsConfig.debugModeEnabled || (LocationPackets.inBedwars && LocationPackets.inGame)
+        get() = HyBedWarsConfig.debugModeEnabled || (LocationPackets.inBedwars && LocationPackets.inGame && LocationPackets.showTeamModules)
 
     private fun onGameMessage(component: Component, fromActionBar: Boolean) {
         if (fromActionBar) return
@@ -406,16 +424,15 @@ object BedwarsUpgradesTracker {
     }
 
     private fun tick() {
-        // Outside a game the HUD is just hidden, so rejoining the same game (same server) restores it.
-        // A new game on a reused server is still cleared by its start message.
         if (!inSession) return
 
-        // A new game is a new server
         val server = LocationPackets.currentServerName
         if (server != lastServerName) {
             lastServerName = server
             service.reset()
         }
+
+        LocationPackets.compMCData?.let { service.applyChannel(it.upgrades, it.trapsBought) }
     }
 }
 

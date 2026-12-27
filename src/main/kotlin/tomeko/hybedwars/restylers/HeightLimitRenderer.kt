@@ -71,10 +71,10 @@ object HeightLimitRenderer {
 
     private var cachedLevel:
     //? if 1.8.9 {
-    WorldClient? = null
+            WorldClient? = null
     //?} else {
-            /*ClientLevel? = null
-    *///?}
+    /*ClientLevel? = null
+*///?}
 
     private var lastPlayerChunkX = Int.MIN_VALUE
     private var lastPlayerChunkZ = Int.MIN_VALUE
@@ -593,30 +593,31 @@ object HeightLimitRenderer {
         }
 
         val mc =
-        //? if 1.8.9 {
-        Minecraft.getMinecraft()
-            //?} else {
-            /*Minecraft.getInstance()
-        *///?}
+            //? if 1.8.9 {
+            Minecraft.getMinecraft()
+        //?} else {
+        /*Minecraft.getInstance()
+    *///?}
 
         val player =
-        //? if 1.8.9 {
-        mc.thePlayer
+            //? if 1.8.9 {
+            mc.thePlayer
             //?} else {
             /*mc.player
             *///?}
                 ?: return
 
         val level =
-        //? if 1.8.9 {
-        mc.theWorld
+            //? if 1.8.9 {
+            mc.theWorld
             //?} else {
             /*mc.level
             *///?}
                 ?: return
 
-        val map = LocationPackets.currentMapName ?: return
-        val limits = HeightLimitData.getBedwarsLimits(map)
+        val compMC = LocationPackets.onCompMC && LocationPackets.inGame
+        val map = if (compMC) "CompMC" else LocationPackets.currentMapName ?: return
+        val limits = if (compMC) HeightLimitData.COMPMC_LIMITS else HeightLimitData.getBedwarsLimits(map)
         if (!HyBedWarsConfig.debugModeEnabled && limits == null) return
         val targetY = if (HyBedWarsConfig.debugModeEnabled) HyBedWarsConfig.debugModeHeight else limits!!.maxBuild - 1
 
@@ -627,42 +628,42 @@ object HeightLimitRenderer {
         *///?}
 
         val viewerX =
-        //? if 1.8.9 {
-                player.lastTickPosX +
+            //? if 1.8.9 {
+            player.lastTickPosX +
                     (player.posX - player.lastTickPosX) * partialTicks
-                    //?} else {
-            /*camera.position().x
-        *///?}
+        //?} else {
+        /*camera.position().x
+    *///?}
 
         val viewerY =
-        //? if 1.8.9 {
-                player.lastTickPosY +
+            //? if 1.8.9 {
+            player.lastTickPosY +
                     (player.posY - player.lastTickPosY) * partialTicks
-                    //?} else {
-            /*camera.position().y
-        *///?}
+        //?} else {
+        /*camera.position().y
+    *///?}
 
         val viewerZ =
-        //? if 1.8.9 {
-                player.lastTickPosZ +
+            //? if 1.8.9 {
+            player.lastTickPosZ +
                     (player.posZ - player.lastTickPosZ) * partialTicks
-                    //?} else {
-            /*camera.position().z
-        *///?}
+        //?} else {
+        /*camera.position().z
+    *///?}
 
         val playerX =
-        //? if 1.8.9 {
-        floor(player.posX).toInt()
-            //?} else {
-            /*floor(player.x).toInt()
-        *///?}
+            //? if 1.8.9 {
+            floor(player.posX).toInt()
+        //?} else {
+        /*floor(player.x).toInt()
+    *///?}
 
         val playerZ =
-        //? if 1.8.9 {
-        floor(player.posZ).toInt()
-            //?} else {
-            /*floor(player.z).toInt()
-        *///?}
+            //? if 1.8.9 {
+            floor(player.posZ).toInt()
+        //?} else {
+        /*floor(player.z).toInt()
+    *///?}
 
         syncCacheRegion(
             map,

@@ -17,6 +17,8 @@ object HeightLimitData {
         val maxBuild: Int
     )
 
+    val COMPMC_LIMITS = Limits(minBuild = 0, maxBuild = 100)
+
     private fun normalize(name: String): String {
         return name.trim().lowercase(Locale.ROOT).replace(" ", "_")
     }

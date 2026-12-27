@@ -29,6 +29,13 @@ object HyBedWarsConfig : Config(
             }
         }
 
+        //? if 1.8.9 {
+        addDependency("spawnCounterMode", "spawnCounter")
+        for (slider in listOf("teammateHotbarsX", "teammateHotbarsY", "teammateHotbarsSize")) {
+            addDependency(slider, "teammateHotbars")
+        }
+        //?}
+
         //? if 1.8.9
         addCallback("coloredBeds") { ColoredBeds.reloadRenderers() }
         addCallback("blockNotifySound") { NotifySounds.play(blockNotifySound, survivalOnly = false) }
@@ -112,6 +119,43 @@ object HyBedWarsConfig : Config(
     var teammateDeathSoundType = 1
 
 
+    //? if 1.8.9 {
+    private const val SUBCATEGORY_HOTBARS = "Teammate Hotbars (CompMC only)"
+
+    @Switch(
+        title = "Teammate Hotbars",
+        description = "Show your teammates' hotbars.",
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_HOTBARS
+    )
+    var teammateHotbars = true
+
+    @Slider(
+        title = "Horizontal Position (%)",
+        min = 0f, max = 100f, step = 1f,
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_HOTBARS
+    )
+    var teammateHotbarsX = 0
+
+    @Slider(
+        title = "Vertical Position (%)",
+        min = 0f, max = 100f, step = 1f,
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_HOTBARS
+    )
+    var teammateHotbarsY = 60
+
+    @Slider(
+        title = "Size (%)",
+        min = 50f, max = 150f, step = 1f,
+        category = CATEGORY_TEAMMATES,
+        subcategory = SUBCATEGORY_HOTBARS
+    )
+    var teammateHotbarsSize = 75
+    //?}
+
+
     private const val CATEGORY_RESOURCES = "Resources"
 
     private const val SUBCATEGORY_SHOP = "Shop"
@@ -124,6 +168,28 @@ object HyBedWarsConfig : Config(
         subcategory = SUBCATEGORY_SHOP
     )
     var middleClickInBedwarsShop = true
+
+
+    //? if 1.8.9 {
+    private const val SUBCATEGORY_COUNTER = "Spawn Counter (CompMC only)"
+
+    @Switch(
+        title = "Scoreboard Diamond & Emerald Counter",
+        description = "Add a line under the scoreboard with how many diamonds and emeralds have spawned.",
+        category = CATEGORY_RESOURCES,
+        subcategory = SUBCATEGORY_COUNTER
+    )
+    var spawnCounter = true
+
+    @Dropdown(
+        title = "Counted",
+        description = "All generators: what really dropped on the whole map. Per generator: what one has dropped if never full.",
+        options = ["All Generators", "Per Generator"],
+        category = CATEGORY_RESOURCES,
+        subcategory = SUBCATEGORY_COUNTER
+    )
+    var spawnCounterMode = 0
+    //?}
 
 
     private const val CATEGORY_LOCATION = "Location"
@@ -203,7 +269,7 @@ object HyBedWarsConfig : Config(
     //? if 1.8.9
     private const val SUBCATEGORY_COLORED_BEDS = "Colored Beds"
 
-//? if ornithe {
+    //? if ornithe {
     @Switch(
         title = "Colored Beds",
         description = "Make beds a different color depending on the team they are on.",

@@ -22,7 +22,7 @@ object TeammateDeathNotifier {
     }
 
     private fun onTick() {
-        if (!HyBedWarsConfig.teammateDeathSound || !LocationPackets.onHypixel || !LocationPackets.inBedwars || !LocationPackets.inGame) {
+        if (!HyBedWarsConfig.teammateDeathSound || (!LocationPackets.onHypixel && !LocationPackets.onCompMC) || !LocationPackets.showTeamModules || !LocationPackets.inBedwars || !LocationPackets.inGame) {
             seenAlive.clear()
             return
         }

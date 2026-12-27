@@ -29,13 +29,11 @@ import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 
-class BedwarsResourceDisplay
-: Hud("${Constants.MOD_ID}_bedwars_resource_display.json", "BedWars Resource Display", Category.COMBAT)
-{
+class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Category.COMBAT) {
     companion object {
         //? if !forge {
         fun register() {
-            HudManager.register(BedwarsResourceDisplay(), Constants.MOD_ID, Constants.MOD_ICON)
+            HudManager.register(ResourcesHUD(), Constants.MOD_ID, Constants.MOD_ICON)
         }
         //?}
 
@@ -320,7 +318,7 @@ class BedwarsResourceDisplay
         ) return emptyList()
 
         return items().mapNotNull { item ->
-            val (inventoryAmount, enderChestAmount) = amounts(item)
+            val [inventoryAmount, enderChestAmount] = amounts(item)
 
             if (!showItem(item, inventoryAmount, enderChestAmount)) null
             else Entry(item, getText(item, inventoryAmount, enderChestAmount).trimEnd())
@@ -371,7 +369,7 @@ class BedwarsResourceDisplay
                 val maxWidth = widths.maxOrNull() ?: 0f
 
                 NodeColumn(gap = gap) {
-                    for ((i, entry) in entries.withIndex()) {
+                    for ([i, entry] in entries.withIndex()) {
                         val offsetX = when (paddingSide) {
                             1 -> (maxWidth - widths[i]) / 2f
                             2 -> maxWidth - widths[i]
@@ -427,7 +425,7 @@ class BedwarsResourceDisplay
     override fun multipleInstancesAllowed(): Boolean = true
     override fun deletable(): Boolean = true
 
-    override fun clone(): Hud = (super.clone() as BedwarsResourceDisplay).also {
+    override fun clone(): Hud = (super.clone() as ResourcesHUD).also {
         it.entriesState = mutableStateOf(entriesState.value)
     }
 }

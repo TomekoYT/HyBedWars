@@ -9,6 +9,9 @@ import net.ornithemc.osl.networking.api.client.ClientConnectionEvents
 //?} else {
 /*import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 *///?}
+import tomeko.hybedwars.compmc.CompMCNames
+import tomeko.hybedwars.compmc.MatchState
+import tomeko.hybedwars.compmc.TeamMessage
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.utils.Debug
 
@@ -43,6 +46,45 @@ object LocationPackets {
     var currentMapName: String? = null
         private set
 
+    val compMCMatch = MatchState()
+
+    private var compMCJoins = 0
+
+    val compMCData: TeamMessage?
+        get() = if (onCompMC) compMCMatch.data(now()) else null
+
+    val compMCClock: Int
+        get() = compMCMatch.clockAt(now())
+
+    val showTeamModules: Boolean
+        get() = !onCompMC || compMCData != null
+
+    private fun now(): Long = System.nanoTime() / 1_000_000L
+
+    fun onJoinGame(address: String?) {
+        onCompMC = CompMCNames.isCompMC(address)
+        compMCJoins++
+        compMCMatch.leftWorld()
+        updateCompMC()
+    }
+
+    fun onTeamMessage(message: TeamMessage) {
+        compMCMatch.accept(message, now())
+        updateCompMC()
+    }
+
+    private fun updateCompMC() {
+        if (!onCompMC) return
+
+        val inMatch = compMCMatch.isInMatch
+        inBedwars = true
+        inGame = inMatch
+        inLobby = !inMatch
+        currentServerName = if (inMatch) "compmc-match-${compMCMatch.matchId()}" else "compmc-lobby-$compMCJoins"
+        val solo = compMCData?.gens == "solo"
+        currentMode = if (!inMatch) null else if (solo) "BEDWARS_EIGHT_ONE" else "BEDWARS_FOUR_FOUR"
+    }
+
     fun register() {
         HypixelModAPI.getInstance().createHandler(ClientboundHelloPacket::class.java) { onHypixel = true }
 //? if ornithe {
@@ -58,6 +100,7 @@ object LocationPackets {
     ) {
         onHypixel = false
         onCompMC = false
+        compMCMatch.leftWorld()
         disableAll()
     }
 

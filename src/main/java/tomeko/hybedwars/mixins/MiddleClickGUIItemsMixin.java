@@ -35,9 +35,9 @@ import java.util.List;
 
 //? if 1.8.9 {
 @Mixin(GuiContainer.class)
- //?} else {
+        //?} else {
 /*@Mixin(AbstractContainerScreen.class)
-*///?}
+ *///?}
 abstract class MiddleClickGUIItemsMixin {
     @WrapOperation(
             method = "mouseClicked",
@@ -46,11 +46,11 @@ abstract class MiddleClickGUIItemsMixin {
                     target =
                             //? if 1.8.9 {
                             "Lnet/minecraft/client/gui/inventory/GuiContainer;handleMouseClick(Lnet/minecraft/inventory/Slot;III)V"
-                             //?} elif >= 26.4 {
-                            /*"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;tryPickUpItem(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IIZZ)V"
-                             *///?} elif >= 26.3 {
-                            /*"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;ILnet/minecraft/client/input/MouseButtonEvent;Lnet/minecraft/world/inventory/ContainerInput;)V"
-                    *///?}
+                    //?} elif >= 26.4 {
+                    /*"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;tryPickUpItem(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IIZZ)V"
+                     *///?} elif >= 26.3 {
+                    /*"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;ILnet/minecraft/client/input/MouseButtonEvent;Lnet/minecraft/world/inventory/ContainerInput;)V"
+            *///?}
             )
     )
     private void hybedwars$useMiddleClick(
@@ -103,9 +103,9 @@ abstract class MiddleClickGUIItemsMixin {
                     slotId,
                     //? if >= 26.3 {
                     /*event,
-                    *///?} else {
+                     *///?} else {
                     clickedButton,
-                     //?}
+                    //?}
                     clickType
             );
             return;
@@ -117,14 +117,14 @@ abstract class MiddleClickGUIItemsMixin {
                 slotId,
                 //? if >= 26.3 {
                 /*new MouseButtonEvent(event.x(), event.y(), new MouseButtonInfo(2, event.modifiers())),
-                *///?} else {
+                 *///?} else {
                 2,
-                 //?}
+                //?}
                 //? if 1.8.9 {
                 3
-                 //?} elif >= 26.1 {
+                //?} elif >= 26.1 {
                 /*ContainerInput.CLONE
-                *///?}
+                 *///?}
         );
         //?}
     }
@@ -141,16 +141,16 @@ abstract class MiddleClickGUIItemsMixin {
             *///?} else {
             //? if 1.8.9 {
             GuiContainer instance,
-             //?} else {
+            //?} else {
             /*AbstractContainerScreen instance,
-            *///?}
+             *///?}
             Slot slot,
             int clickedButton,
             //? if 1.8.9 {
             int clickType
-             //?} else {
+            //?} else {
             /*ContainerInput clickType
-            *///?}
+             *///?}
             //?}
     ) {
         //? if >= 26.4 {
@@ -168,52 +168,52 @@ abstract class MiddleClickGUIItemsMixin {
                 clickedButton != 0
                         //? if 1.8.9 {
                         || clickType != 0
-                         //?} else {
+                        //?} else {
                         /*|| clickType != ContainerInput.PICKUP
-                        *///?}
+                         *///?}
                         //? if 1.8.9 {
                         || !(instance instanceof GuiChest)
-                         //?} else {
+                        //?} else {
                         /*|| !(instance.getMenu() instanceof ChestMenu)
-                        *///?}
+                         *///?}
                         || !LocationPackets.INSTANCE.getOnHypixel()
                         || slot == null
-            //? if 1.8.9 {
+                        //? if 1.8.9 {
                         || !slot.getHasStack()
                         || !(instance.inventorySlots instanceof ContainerChest)
-                        //?}
+            //?}
         ) return true;
         //?}
 
         //? if 1.8.9 {
         List<String> tooltip = slot.getStack().getTooltip(Minecraft.getMinecraft().thePlayer, Minecraft.getMinecraft().gameSettings.advancedItemTooltips);
-         //?} elif >= 26.4 {
+        //?} elif >= 26.4 {
         /*List<Component> tooltip = slotWidget.slot().getItem().getTooltipLines(Item.TooltipContext.EMPTY, Minecraft.getInstance().player, TooltipFlag.NORMAL);
          *///?} else {
         /*List<Component> tooltip = slot.getItem().getTooltipLines(Item.TooltipContext.EMPTY, Minecraft.getInstance().player, TooltipFlag.NORMAL);
-        *///?}
+         *///?}
         for (
             //? if 1.8.9 {
-            String line
-             //?} else {
-                /*Component line
-            *///?}
+                String line
+            //?} else {
+            /*Component line
+             *///?}
                 : tooltip
         ) {
             if (hybedwars$moreThanOneButton(
                     line
-                            //? if fabric {
-                            /*.getString()
-                    *///?}
+                    //? if fabric {
+                    /*.getString()
+                     *///?}
             )) return true;
         }
 
         String containerTitle =
                 //? if 1.8.9 {
                 ((ContainerChest) instance.inventorySlots).getLowerChestInventory().getDisplayName().getUnformattedText();
-                 //?} else {
-                /*instance.getTitle().getString();
-        *///?}
+        //?} else {
+        /*instance.getTitle().getString();
+         *///?}
 
         return !HyBedWarsConfig.INSTANCE.getMiddleClickInBedwarsShop()
                 || !LocationPackets.INSTANCE.getInBedwars()

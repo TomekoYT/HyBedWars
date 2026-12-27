@@ -7,6 +7,7 @@ import tomeko.hybedwars.event.ClientReceiveMessageEvents
 /*import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.network.chat.Component
 *///?}
+import tomeko.hybedwars.compmc.GeneratorSchedule
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.removeFormatting
@@ -25,14 +26,14 @@ object HardcoreHearts {
     fun shouldForce(): Boolean {
         if (!HyBedWarsConfig.hardcoreHearts) return false
         sync()
-        return bedDestroyed
+        return bedDestroyed || (LocationPackets.onCompMC && LocationPackets.inGame && LocationPackets.compMCClock >= GeneratorSchedule.BED_GONE)
     }
 
     private fun sync() {
         if (!bedDestroyed) return
 
         val server = LocationPackets.currentServerName
-        if (!HyBedWarsConfig.debugModeEnabled && (!LocationPackets.onHypixel || !LocationPackets.inBedwars || !LocationPackets.inGame || server != gameServer)) {
+        if (!HyBedWarsConfig.debugModeEnabled && ((!LocationPackets.onHypixel && !LocationPackets.onCompMC) || !LocationPackets.inBedwars || !LocationPackets.inGame || server != gameServer)) {
             bedDestroyed = false
             gameServer = null
         }
@@ -44,14 +45,14 @@ object HardcoreHearts {
     ) {
         if (fromActionBar) return
 
-        if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.hardcoreHearts || !LocationPackets.onHypixel || !LocationPackets.inBedwars || !LocationPackets.inGame)) return
+        if (!HyBedWarsConfig.debugModeEnabled && (!HyBedWarsConfig.hardcoreHearts || (!LocationPackets.onHypixel && !LocationPackets.onCompMC) || !LocationPackets.inBedwars || !LocationPackets.inGame)) return
 
         val message =
 //? if ornithe {
             component.unformattedText.removeFormatting()
-            //?} else {
-            /*component.string.removeFormatting()
-            *///?}
+        //?} else {
+        /*component.string.removeFormatting()
+        *///?}
 
         if (BED_DESTROYED.containsMatchIn(message)) {
             bedDestroyed = true

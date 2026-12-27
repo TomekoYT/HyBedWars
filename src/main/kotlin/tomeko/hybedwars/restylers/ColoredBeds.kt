@@ -95,7 +95,7 @@ object ColoredBeds {
     @JvmStatic
     fun getBedLocations(): IntArray? {
         val locations = locations
-        if (locations == null || LocationPackets.currentServerType == null || !LocationPackets.inGame || !LocationPackets.inBedwars || LocationPackets.currentMode == "BEDWARS_PRACTICE") {
+        if (locations == null || LocationPackets.currentServerType == null || !LocationPackets.inGame || !LocationPackets.onHypixel || !LocationPackets.inBedwars || LocationPackets.currentMode == "BEDWARS_PRACTICE") {
             bedLocations = null
             return null
         }

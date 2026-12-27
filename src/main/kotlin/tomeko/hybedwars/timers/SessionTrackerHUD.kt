@@ -36,7 +36,7 @@ import java.util.Locale
 import kotlin.text.get
 
 class SessionTrackerHUD
-    : Hud("${Constants.MOD_ID}_bedwars_session.json", "BedWars Session Tracker", Category.INFO)
+    : Hud("${Constants.MOD_ID}_session.json", "BedWars Session Tracker", Category.INFO)
 {
     private enum class Seg { HEADING, LABEL, VALUE, SEPARATOR }
 
@@ -116,8 +116,8 @@ class SessionTrackerHUD
 
         private fun ownName(): String? {
             val mc =
-            //? if 1.8.9 {
-            Minecraft.getMinecraft()
+                //? if 1.8.9 {
+                Minecraft.getMinecraft()
             //?} else {
             /*Minecraft.getInstance()
             *///?}
@@ -139,6 +139,8 @@ class SessionTrackerHUD
             lastTickNanos = now
 
             if (!LocationPackets.inBedwars) return
+
+            if (LocationPackets.onCompMC && LocationPackets.inGame && gameServer != LocationPackets.currentServerName) startGame()
 
             if (playing) {
                 live.sessionMs += delta

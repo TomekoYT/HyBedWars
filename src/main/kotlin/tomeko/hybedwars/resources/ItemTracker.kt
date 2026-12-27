@@ -46,7 +46,9 @@ object ItemTracker {
 
     private val trackedItemNames = mutableListOf(
         "Iron Ingot",
+        "Iron",
         "Gold Ingot",
+        "Gold",
         "Diamond",
         "Emerald"
     )
@@ -59,6 +61,8 @@ object ItemTracker {
             *///?}
             scanInventory()
             scanEnderChest()
+            //? if 1.8.9
+            syncCompMCEnderDiamonds()
             stopTracking()
             trackBlock()
         }
@@ -71,9 +75,9 @@ object ItemTracker {
         val mc =
             //? if 1.8.9 {
             Minecraft.getMinecraft()
-            //?} else {
-            /*Minecraft.getInstance()
-        *///?}
+        //?} else {
+        /*Minecraft.getInstance()
+    *///?}
 
         //? if 1.8.9 {
         if (mc.thePlayer == null || mc.thePlayer.inventory == null) return
@@ -163,7 +167,7 @@ object ItemTracker {
         val screen =
             //? if 1.8.9 {
             mc.currentScreen
-        //?} else if >= 26.2 {
+        //?} elif >= 26.2 {
         /*mc.gui.screen()
         *///?}
 
@@ -264,6 +268,14 @@ object ItemTracker {
         enderChest = newEnderChest
     }
 
+    //? if 1.8.9 {
+    private fun syncCompMCEnderDiamonds() {
+        val data = LocationPackets.compMCData ?: return
+        val name = Minecraft.getMinecraft().thePlayer?.name ?: return
+        enderChest[Items.diamond] = data.enderChests.firstOrNull { it.name.equals(name, ignoreCase = true) }?.count ?: 0
+    }
+    //?}
+
     fun scanMessage(
         component: Component,
         fromActionBar: Boolean
@@ -271,22 +283,24 @@ object ItemTracker {
         if (fromActionBar) return
 
         val message =
-//? if ornithe {
+            //? if ornithe {
             component.unformattedText.removeFormatting()
-                //?} else {
-                /*component.string.removeFormatting()
-                *///?}
+        //?} else {
+        /*component.string.removeFormatting()
+        *///?}
 
-        val pattern =
-            Pattern.compile("^Deposited x\\d+ (.+) into Ender Chest! \\((\\d+) Total\\)$")
+        val pattern = Pattern.compile("^Deposited x?\\d+ (.+) into Ender Chest[!.] \\((\\d+) Total\\)$")
         val matcher = pattern.matcher(message)
 
         if (!matcher.matches()) return
 
-        val name = matcher.group(1)
+        var name = matcher.group(1)
         val amount = matcher.group(2).toInt()
 
         if (!trackedItemNames.contains(name)) return
+
+        if (name == "Iron") name = "Iron Ingot"
+        else if (name == "Gold") name = "Gold Ingot"
 
         val id = name.lowercase().replace(" ", "_")
 
