@@ -38,7 +38,7 @@ import tomeko.hybedwars.utils.removeFormatting
 import java.util.Locale
 import kotlin.math.roundToInt
 
-class TimersHUD : Hud("${Constants.MOD_ID}_timers.json", "Timers", Category.INFO) {
+class TimersHUD : Hud("${Constants.MOD_ID}_timers.json", "BedWars Timers", Category.INFO) {
     private data class Entry(val item: Item, val text: String)
 
     private class Timer(val item: Item, val name: String, val seconds: Long)

@@ -32,7 +32,7 @@ import kotlin.math.ceil
  * Lists your teammates and their health.
  * On Fabric and Ornithe this is a Compose HUD, so the HUD editor shows a live preview card for it.
  */
-class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "Teammates", Category.COMBAT) {
+class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammates", Category.COMBAT) {
     companion object {
         //? if !forge {
         fun register() {
