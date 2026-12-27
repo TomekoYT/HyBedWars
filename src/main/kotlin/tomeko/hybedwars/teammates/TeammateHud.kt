@@ -3,12 +3,12 @@ package tomeko.hybedwars.teammates
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import org.polyfrost.compose.composables.PolyBox
-import org.polyfrost.compose.composables.PolyCanvas
-import org.polyfrost.compose.composables.PolyColumn
-import org.polyfrost.compose.composables.PolyMcText
+import org.polyfrost.compose.composables.NodeBox
+import org.polyfrost.compose.composables.NodeCanvas
+import org.polyfrost.compose.composables.NodeColumn
+import org.polyfrost.compose.composables.NodeMcText
 import org.polyfrost.compose.composables.PolyModifier
-import org.polyfrost.compose.composables.PolyRow
+import org.polyfrost.compose.composables.NodeRow
 import org.polyfrost.compose.composables.align
 import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
@@ -280,7 +280,7 @@ class TeammateHud
         fun renderName(row: Row) {
             val nameColor = row.nameColor?.let(::PolyColor) ?: color
             if (row.alive)
-                PolyMcText(row.name, color = nameColor, shadow = shadow, scale = scale)
+                NodeMcText(row.name, color = nameColor, shadow = shadow, scale = scale)
             else
                 StruckText(row.name, nameColor, shadow, scale)
         }
@@ -292,29 +292,29 @@ class TeammateHud
         @Composable
         fun renderHealthText(row: Row) {
             val healthColor = row.healthColor?.let(::PolyColor) ?: color
-            PolyMcText(row.health, color = healthColor, shadow = shadow, scale = scale)
+            NodeMcText(row.health, color = healthColor, shadow = shadow, scale = scale)
         }
 
         // One column each for heads, names, hearts and health so every row lines up
         if (vertical) {
-            PolyBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
-                PolyRow(gap = COLUMN_GAP * scale) {
+            NodeBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
+                NodeRow(gap = COLUMN_GAP * scale) {
                     if (showHead) {
-                        PolyColumn(gap = ROW_GAP * scale) {
+                        NodeColumn(gap = ROW_GAP * scale) {
                             for (row in rows) renderHead(row)
                         }
                     }
-                    PolyColumn(gap = ROW_GAP * scale) {
+                    NodeColumn(gap = ROW_GAP * scale) {
                         for (row in rows) {
                             renderName(row)
                         }
                     }
                     if (showHeart) {
-                        PolyColumn(gap = ROW_GAP * scale) {
+                        NodeColumn(gap = ROW_GAP * scale) {
                             for (row in rows) renderHeart(row)
                         }
                     }
-                    PolyColumn(gap = ROW_GAP * scale) {
+                    NodeColumn(gap = ROW_GAP * scale) {
                         for (row in rows) {
                             renderHealthText(row)
                         }
@@ -322,19 +322,19 @@ class TeammateHud
                 }
             }
         } else {
-            PolyBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
+            NodeBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
                 // this gap is separating entire players,
                 // the larger gap makes it easier to quickly parse
-                PolyRow(gap = 2 * COLUMN_GAP * scale) {
+                NodeRow(gap = 2 * COLUMN_GAP * scale) {
                     for (row in rows) {
-                        PolyColumn(gap = ROW_GAP * scale) {
-                            PolyRow(gap = COLUMN_GAP * scale, modifier = PolyModifier.align(PolyAlign.Center)) {
+                        NodeColumn(gap = ROW_GAP * scale) {
+                            NodeRow(gap = COLUMN_GAP * scale, modifier = PolyModifier.align(PolyAlign.Center)) {
                                 if (showHead) {
                                     renderHead(row)
                                 }
                                 renderName(row)
                             }
-                            PolyRow(gap = COLUMN_GAP * scale, modifier = PolyModifier.align(PolyAlign.Center)) {
+                            NodeRow(gap = COLUMN_GAP * scale, modifier = PolyModifier.align(PolyAlign.Center)) {
                                 if (showHeart) {
                                     renderHeart(row)
                                 }
@@ -353,7 +353,7 @@ class TeammateHud
         val width = McFontQueue.measureTextWidth(text, scale)
         val height = McFontQueue.measureTextHeight(scale)
 
-        PolyCanvas(modifier = PolyModifier.size(width, height)) { x, y, _, _ ->
+        NodeCanvas(modifier = PolyModifier.size(width, height)) { x, y, _, _ ->
             val argb = color.argb
             mcText(text, x, y, argb, shadow, scale)
 
@@ -372,15 +372,15 @@ class TeammateHud
     private fun Head(face: PolyBitmap?, alive: Boolean, scale: Float) {
         // As tall as a line of text so the head column lines up with the names
         val size = HEAD_SIZE * scale
-        PolyCanvas(modifier = PolyModifier.size(size, McFontQueue.measureTextHeight(scale))) { x, y, _, _ ->
-            if (face == null) return@PolyCanvas
+        NodeCanvas(modifier = PolyModifier.size(size, McFontQueue.measureTextHeight(scale))) { x, y, _, _ ->
+            if (face == null) return@NodeCanvas
             image(face, x, y, size, size, 0f, 0f, 1f, 1f, if (alive) PolyColor.WHITE else DEAD_HEAD, FilterQuality.None)
         }
     }
 
     @Composable
     private fun Heart(full: Boolean, size: Float) {
-        PolyCanvas(modifier = PolyModifier.size(size, size)) { x, y, w, h ->
+        NodeCanvas(modifier = PolyModifier.size(size, size)) { x, y, w, h ->
             HeartTextures.draw(this, x, y, w, h, full)
         }
     }

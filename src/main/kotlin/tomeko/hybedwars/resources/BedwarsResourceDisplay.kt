@@ -10,11 +10,11 @@ import net.minecraft.item.Item
 /*import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 *///?}
-import org.polyfrost.compose.composables.PolyBox
-import org.polyfrost.compose.composables.PolyColumn
-import org.polyfrost.compose.composables.PolyMcText
+import org.polyfrost.compose.composables.NodeBox
+import org.polyfrost.compose.composables.NodeColumn
+import org.polyfrost.compose.composables.NodeMcText
 import org.polyfrost.compose.composables.PolyModifier
-import org.polyfrost.compose.composables.PolyRow
+import org.polyfrost.compose.composables.NodeRow
 import org.polyfrost.compose.composables.absoluteAt
 import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
@@ -361,24 +361,24 @@ class BedwarsResourceDisplay
         val shadow = showShadow
         val gap = countersPadding * scale
 
-        PolyBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
+        NodeBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
             if (mode == 1) {
-                PolyRow(gap = gap) {
+                NodeRow(gap = gap) {
                     for (entry in entries) ResourceEntry(entry, color, shadow, scale)
                 }
             } else {
                 val widths = entries.map { entryWidth(it, scale) }
                 val maxWidth = widths.maxOrNull() ?: 0f
 
-                PolyColumn(gap = gap) {
+                NodeColumn(gap = gap) {
                     for ((i, entry) in entries.withIndex()) {
                         val offsetX = when (paddingSide) {
                             1 -> (maxWidth - widths[i]) / 2f
                             2 -> maxWidth - widths[i]
                             else -> 0f
                         }
-                        PolyBox(modifier = PolyModifier.size(maxWidth, ICON_SIZE * scale)) {
-                            PolyBox(modifier = PolyModifier.absoluteAt(offsetX, 0f)) {
+                        NodeBox(modifier = PolyModifier.size(maxWidth, ICON_SIZE * scale)) {
+                            NodeBox(modifier = PolyModifier.absoluteAt(offsetX, 0f)) {
                                 ResourceEntry(entry, color, shadow, scale)
                             }
                         }
@@ -393,7 +393,7 @@ class BedwarsResourceDisplay
 
     @Composable
     private fun ResourceEntry(entry: Entry, color: PolyColor, shadow: Boolean, scale: Float) {
-        PolyRow(gap = iconPadding * scale) {
+        NodeRow(gap = iconPadding * scale) {
             if (iconSide == 1) {
                 ResourceText(entry.text, color, shadow, scale)
                 NodeMcItemIcon(entry.item, ICON_SIZE * scale)
@@ -409,8 +409,8 @@ class BedwarsResourceDisplay
         val width = McFontQueue.measureTextWidth(text, scale)
         val height = McFontQueue.measureTextHeight(scale)
 
-        PolyBox(modifier = PolyModifier.size(width, ICON_SIZE * scale)) {
-            PolyMcText(
+        NodeBox(modifier = PolyModifier.size(width, ICON_SIZE * scale)) {
+            NodeMcText(
                 text,
                 color = color,
                 shadow = shadow,

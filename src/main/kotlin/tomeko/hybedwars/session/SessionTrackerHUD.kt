@@ -3,11 +3,11 @@ package tomeko.hybedwars.session
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import org.polyfrost.compose.composables.PolyBox
-import org.polyfrost.compose.composables.PolyColumn
-import org.polyfrost.compose.composables.PolyMcText
+import org.polyfrost.compose.composables.NodeBox
+import org.polyfrost.compose.composables.NodeColumn
+import org.polyfrost.compose.composables.NodeMcText
 import org.polyfrost.compose.composables.PolyModifier
-import org.polyfrost.compose.composables.PolyRow
+import org.polyfrost.compose.composables.NodeRow
 import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
 import org.polyfrost.compose.layout.PolyInsets
@@ -472,21 +472,21 @@ class SessionTrackerHUD
         val lineHeight = McFontQueue.measureTextHeight(scale)
         val spaceWidth = McFontQueue.measureTextWidth(" ", scale)
 
-        PolyBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
-            PolyColumn(gap = 0f) {
+        NodeBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
+            NodeColumn(gap = 0f) {
                 for (line in lines) {
                     if (line.isEmpty()) {
-                        PolyBox(modifier = PolyModifier.size(1f, lineHeight)) {}
+                        NodeBox(modifier = PolyModifier.size(1f, lineHeight)) {}
                         continue
                     }
 
-                    PolyRow(gap = spaceWidth) {
+                    NodeRow(gap = spaceWidth) {
                         for ((seg, text) in line) {
                             when (seg) {
-                                Seg.HEADING -> PolyMcText("§l$text", color = headingColor, shadow = shadow, scale = scale)
-                                Seg.LABEL -> PolyMcText(text, color = labelColor, shadow = shadow, scale = scale)
-                                Seg.VALUE -> PolyMcText(text, color = valueColor, shadow = shadow, scale = scale)
-                                Seg.SEPARATOR -> PolyMcText(text, color = separatorColor, shadow = shadow, scale = scale)
+                                Seg.HEADING -> NodeMcText("§l$text", color = headingColor, shadow = shadow, scale = scale)
+                                Seg.LABEL -> NodeMcText(text, color = labelColor, shadow = shadow, scale = scale)
+                                Seg.VALUE -> NodeMcText(text, color = valueColor, shadow = shadow, scale = scale)
+                                Seg.SEPARATOR -> NodeMcText(text, color = separatorColor, shadow = shadow, scale = scale)
                             }
                         }
                     }

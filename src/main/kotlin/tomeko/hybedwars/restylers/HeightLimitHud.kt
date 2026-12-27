@@ -4,10 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import net.minecraft.client.Minecraft
-import org.polyfrost.compose.composables.PolyBox
-import org.polyfrost.compose.composables.PolyMcText
+import org.polyfrost.compose.composables.NodeBox
+import org.polyfrost.compose.composables.NodeMcText
 import org.polyfrost.compose.composables.PolyModifier
-import org.polyfrost.compose.composables.PolyRow
+import org.polyfrost.compose.composables.NodeRow
 import org.polyfrost.compose.composables.align
 import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
@@ -179,8 +179,8 @@ class HeightLimitHud : TextHud(
         val baseColor = PolyColor(textColor, textChroma, textChromaSpeed)
         val valueColor = PolyColor(line.valueColor)
 
-        PolyBox(modifier = boxModifier) {
-            PolyRow(modifier = if (isStatic) PolyModifier.align(alignment) else PolyModifier) {
+        NodeBox(modifier = boxModifier) {
+            NodeRow(modifier = if (isStatic) PolyModifier.align(alignment) else PolyModifier) {
                 if (line.before.isNotEmpty()) LinePiece(line.before, baseColor)
                 LinePiece(line.value, valueColor)
                 if (line.after.isNotEmpty()) LinePiece(line.after, baseColor)
@@ -201,7 +201,7 @@ class HeightLimitHud : TextHud(
             if (textUnderline) append("§n")
             append(cased)
         }
-        PolyMcText(text = formatted, color = color, shadow = showShadow, scale = textScale)
+        NodeMcText(text = formatted, color = color, shadow = showShadow, scale = textScale)
     }
 
     override fun multipleInstancesAllowed(): Boolean = true

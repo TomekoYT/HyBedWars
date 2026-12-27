@@ -3,11 +3,11 @@ package tomeko.hybedwars.resources
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import org.polyfrost.compose.composables.PolyBox
-import org.polyfrost.compose.composables.PolyColumn
-import org.polyfrost.compose.composables.PolyMcText
+import org.polyfrost.compose.composables.NodeBox
+import org.polyfrost.compose.composables.NodeColumn
+import org.polyfrost.compose.composables.NodeMcText
 import org.polyfrost.compose.composables.PolyModifier
-import org.polyfrost.compose.composables.PolyRow
+import org.polyfrost.compose.composables.NodeRow
 import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
 import org.polyfrost.compose.layout.PolyInsets
@@ -516,28 +516,28 @@ class UpgradesHUD
         val lineHeight = McFontQueue.measureTextHeight(scale)
         val spaceWidth = McFontQueue.measureTextWidth(" ", scale)
 
-        PolyBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
-            PolyColumn(gap = 0f) {
+        NodeBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
+            NodeColumn(gap = 0f) {
                 for (line in lines) {
                     when (line.kind) {
                         UpgradesLine.Kind.HEADING ->
-                            PolyRow(gap = spaceWidth) {
-                                PolyMcText("§l" + line.text, color = headingColor, shadow = shadow, scale = scale)
+                            NodeRow(gap = spaceWidth) {
+                                NodeMcText("§l" + line.text, color = headingColor, shadow = shadow, scale = scale)
                                 if (line.level != null) {
-                                    PolyMcText(line.level, color = levelColor, shadow = shadow, scale = scale)
+                                    NodeMcText(line.level, color = levelColor, shadow = shadow, scale = scale)
                                 }
                             }
 
                         UpgradesLine.Kind.ENTRY ->
-                            PolyRow(gap = spaceWidth) {
-                                PolyMcText(line.text, color = bodyColor, shadow = shadow, scale = scale)
+                            NodeRow(gap = spaceWidth) {
+                                NodeMcText(line.text, color = bodyColor, shadow = shadow, scale = scale)
                                 if (line.level != null) {
-                                    PolyMcText(line.level, color = levelColor, shadow = shadow, scale = scale)
+                                    NodeMcText(line.level, color = levelColor, shadow = shadow, scale = scale)
                                 }
                             }
 
                         UpgradesLine.Kind.BLANK ->
-                            PolyBox(modifier = PolyModifier.size(1f, lineHeight)) {}
+                            NodeBox(modifier = PolyModifier.size(1f, lineHeight)) {}
                     }
                 }
             }
