@@ -1,7 +1,7 @@
 package tomeko.hybedwars.utils
 
 import net.minecraft.client.Minecraft
-//? if !1.8.9 {
+//? if fabric {
 /*import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.animal.feline.CatSoundVariants
 import net.minecraft.world.entity.animal.wolf.WolfSoundVariants
@@ -37,8 +37,14 @@ object NotifySounds {
             4 -> SoundEvents.HORSE_DEATH
             5 -> SoundEvents.GHAST_SCREAM
             6 -> SoundEvents.GUARDIAN_HURT_LAND
+            // 26.4 made the variant sounds Optional
+            //? if >= 26.4 {
+            /*7 -> SoundEvents.CAT_SOUNDS[CatSoundVariants.SoundSet.CLASSIC]?.adultSounds?.ambientSound?.orElse(null)?.value()
+            8 -> SoundEvents.WOLF_SOUNDS[WolfSoundVariants.SoundSet.CLASSIC]?.adultSounds?.ambientSound?.orElse(null)?.value()
+            *///?} else {
             7 -> SoundEvents.CAT_SOUNDS[CatSoundVariants.SoundSet.CLASSIC]?.adultSounds?.ambientSound?.value()
             8 -> SoundEvents.WOLF_SOUNDS[WolfSoundVariants.SoundSet.CLASSIC]?.adultSounds?.ambientSound?.value()
+            //?}
             else -> null
         } ?: return
         mc.player?.playSound(sound, 1f, 1f)

@@ -1,6 +1,5 @@
 package tomeko.hybedwars.teammates
 
-//? if !forge {
 import net.minecraft.client.Minecraft
 //? if ornithe {
 import net.minecraft.client.resources.DefaultPlayerSkin
@@ -10,10 +9,17 @@ import org.lwjgl.opengl.GL13
 import tomeko.hybedwars.event.ClientTickEvents
 //?} else {
 /*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
-import net.minecraft.client.renderer.texture.DynamicTexture
 import net.minecraft.client.resources.DefaultPlayerSkin
+//? if >= 26.4 {
+/*import net.minecraft.client.renderer.texture.TextureResources
+import java.nio.file.Files
+import java.nio.file.Path
+*///?} else {
+import net.minecraft.client.renderer.texture.DynamicTexture
+//?}
 *///?}
 import org.polyfrost.compose.render.PolyBitmap
+import tomeko.hybedwars.utils.Constants
 import tomeko.hybedwars.utils.Debug
 
 /**
@@ -32,6 +38,10 @@ object PlayerFaces {
     private val pending = LinkedHashMap<String, SkinId>()
     private val failedAt = HashMap<String, Int>()
     private var ticks = 0
+
+    //? if >= 26.4 {
+    /*private val dumps = HashMap<String, Path>()
+    *///?}
 
     fun register() {
         ClientTickEvents.END_CLIENT_TICK.register { readPending() }
@@ -56,7 +66,7 @@ object PlayerFaces {
         if (faces.size > MAX_CACHED) faces.clear()
 
         val batch = pending.entries.take(MAX_READS_PER_TICK)
-        for ((key, id) in batch) {
+        for ([key, id] in batch) {
             pending.remove(key)
             val face = try {
                 readFace(id)
@@ -76,16 +86,15 @@ object PlayerFaces {
     }
 
     private fun defaultSkin(): SkinId =
-        //? if ornithe {
-        DefaultPlayerSkin.getDefaultSkinLegacy()
-        //?} else {
+    //? if ornithe {
+            DefaultPlayerSkin.getDefaultSkinLegacy()
+            //?} else {
         /*DefaultPlayerSkin.getDefaultTexture()
-        *///?}
+    *///?}
 
     /** Reads the face and hat layer of a skin texture into an 8x8 bitmap. */
     private fun readFace(id: SkinId): PolyBitmap? {
-        val skin = readSkin(id) ?: return null
-        val (width, pixelAt) = skin
+        (val width = first, val pixelAt = second) = readSkin(id) ?: return null
         if (width < 64) return null
 
         val step = width / 64
@@ -103,11 +112,11 @@ object PlayerFaces {
     /** Skin width and a way to read ARGB pixels from it, or null if it isn't readable yet. */
     private fun readSkin(id: SkinId): Pair<Int, (Int, Int) -> Int>? {
         val mc =
-            //? if ornithe {
-            Minecraft.getMinecraft()
-            //?} else {
+        //? if ornithe {
+                Minecraft.getMinecraft()
+                //?} else {
             /*Minecraft.getInstance()
-            *///?}
+        *///?}
 
         //? if ornithe {
         // 1.8.9 doesn't keep skin pixels around, so read them back from the uploaded texture
@@ -141,13 +150,42 @@ object PlayerFaces {
             GL11.glBindTexture(GL11.GL_TEXTURE_2D, previousTexture)
             GL13.glActiveTexture(previousUnit)
         }
-        //?} else {
+        //?} elif >= 26.4 {
+        /*// Default skins are plain resources
+        val resource = mc.resourceManager.getResource(id).orElse(null)
+        if (resource != null) return decode(resource.open().use { it.readBytes() })
+
+        // Downloaded skins only live on the GPU now, so have the game dump the texture to a PNG
+        val key = id.toString()
+        val folder = dumps[key] ?: run {
+            val texture = mc.textureManager.getTexture(id) as? TextureResources ?: return null
+            val created = Files.createTempDirectory("${Constants.MOD_ID}-skin")
+            texture.dumpContents(id, created)
+            dumps[key] = created
+            created
+        }
+
+        // The dump is written a little later, until then this gets retried
+        val png = Files.newDirectoryStream(folder, "*.png").use { it.firstOrNull() } ?: return null
+        val skin = decode(Files.readAllBytes(png)) ?: return null
+        Files.delete(png)
+        Files.delete(folder)
+        dumps.remove(key)
+        return skin
+        *///?} else {
         /*// Downloaded skins keep their pixels in memory
         val pixels = (mc.textureManager.getTexture(id) as? DynamicTexture)?.pixels
         if (pixels != null) return pixels.width to { x, y -> pixels.getPixel(x, y) }
 
         // Default skins are plain resources
         val bytes = mc.resourceManager.getResource(id).orElse(null)?.open()?.use { it.readBytes() } ?: return null
+        return decode(bytes)
+        *///?}
+    }
+
+    //? if !ornithe {
+    /*/** Same as [readSkin], but from PNG bytes. */
+    private fun decode(bytes: ByteArray): Pair<Int, (Int, Int) -> Int>? {
         val bitmap = PolyBitmap.decode(bytes) ?: return null
         val rgba = bitmap.pixels
         return bitmap.width to { x, y ->
@@ -158,8 +196,8 @@ object PlayerFaces {
             val a = rgba[i + 3].toInt() and 0xFF
             (a shl 24) or (r shl 16) or (g shl 8) or b
         }
-        *///?}
     }
+    *///?}
 
     /** [top] drawn over the opaque [bottom], both ARGB. */
     private fun over(top: Int, bottom: Int): Int {
@@ -177,7 +215,7 @@ object PlayerFaces {
 
     private fun toBitmap(argb: IntArray): PolyBitmap {
         val bytes = ByteArray(argb.size * 4)
-        for ((i, c) in argb.withIndex()) {
+        for ([i, c] in argb.withIndex()) {
             bytes[i * 4] = (c shr 16).toByte()
             bytes[i * 4 + 1] = (c shr 8).toByte()
             bytes[i * 4 + 2] = c.toByte()
@@ -186,4 +224,3 @@ object PlayerFaces {
         return PolyBitmap(FACE, FACE, bytes)
     }
 }
-//?}

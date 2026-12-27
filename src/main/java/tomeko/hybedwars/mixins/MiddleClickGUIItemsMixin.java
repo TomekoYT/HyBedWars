@@ -11,14 +11,18 @@ import net.minecraft.inventory.Slot;
 //?} else {
 /*import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+//? if >= 26.4 {
+/^import net.minecraft.client.gui.components.inventory.SlotWidget;
+ ^///?} else {
 //? if >= 26.3 {
 /^import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 ^///?}
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+//?}
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 *///?}
@@ -31,7 +35,7 @@ import java.util.List;
 
 //? if 1.8.9 {
 @Mixin(GuiContainer.class)
-//?} else {
+ //?} else {
 /*@Mixin(AbstractContainerScreen.class)
 *///?}
 abstract class MiddleClickGUIItemsMixin {
@@ -42,12 +46,23 @@ abstract class MiddleClickGUIItemsMixin {
                     target =
                             //? if 1.8.9 {
                             "Lnet/minecraft/client/gui/inventory/GuiContainer;handleMouseClick(Lnet/minecraft/inventory/Slot;III)V"
-                            //?} elif >= 26.3 {
+                             //?} elif >= 26.4 {
+                            /*"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;tryPickUpItem(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IIZZ)V"
+                             *///?} elif >= 26.3 {
                             /*"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;ILnet/minecraft/client/input/MouseButtonEvent;Lnet/minecraft/world/inventory/ContainerInput;)V"
-                            *///?}
+                    *///?}
             )
     )
     private void hybedwars$useMiddleClick(
+            //? if >= 26.4 {
+            /*AbstractContainerScreen instance,
+            SlotWidget slotWidget,
+            int slotId,
+            int button,
+            boolean cloning,
+            boolean hasShiftDown,
+            Operation<Void> original
+            *///?} else {
             //? if 1.8.9
             GuiContainer instance,
             //? else
@@ -63,7 +78,16 @@ abstract class MiddleClickGUIItemsMixin {
             //? else
             //ContainerInput clickType,
             Operation<Void> original
+            //?}
     ) {
+        //? if >= 26.4 {
+        /*if (hybedwars$shouldCallOriginal(instance, slotWidget, slotId, button, cloning, hasShiftDown)) {
+            original.call(instance, slotWidget, slotId, button, cloning, hasShiftDown);
+            return;
+        }
+
+        original.call(instance, slotWidget, slotId, 2, true, false);
+        *///?} else {
         //? if >= 26.3 {
         /*int clickedButton = switch (event.button()) {
             case 1 -> 0;
@@ -81,7 +105,7 @@ abstract class MiddleClickGUIItemsMixin {
                     /*event,
                     *///?} else {
                     clickedButton,
-                    //?}
+                     //?}
                     clickType
             );
             return;
@@ -95,40 +119,61 @@ abstract class MiddleClickGUIItemsMixin {
                 /*new MouseButtonEvent(event.x(), event.y(), new MouseButtonInfo(2, event.modifiers())),
                 *///?} else {
                 2,
-                //?}
+                 //?}
                 //? if 1.8.9 {
                 3
-                //?} elif >= 26.1 {
+                 //?} elif >= 26.1 {
                 /*ContainerInput.CLONE
                 *///?}
         );
+        //?}
     }
 
 
     private static boolean hybedwars$shouldCallOriginal(
+            //? if >= 26.4 {
+            /*AbstractContainerScreen instance,
+            SlotWidget slotWidget,
+            int slotId,
+            int button,
+            boolean cloning,
+            boolean hasShiftDown
+            *///?} else {
             //? if 1.8.9 {
             GuiContainer instance,
-            //?} else {
+             //?} else {
             /*AbstractContainerScreen instance,
             *///?}
             Slot slot,
             int clickedButton,
             //? if 1.8.9 {
             int clickType
-            //?} else {
+             //?} else {
             /*ContainerInput clickType
             *///?}
+            //?}
     ) {
+        //? if >= 26.4 {
+        /*boolean isPickup = !cloning && slotId != -999 && !hasShiftDown;
+
+        if (
+                button != 0
+                        || !isPickup
+                        || !(instance.getMenu() instanceof ChestMenu)
+                        || !HypixelPackets.INSTANCE.getOnHypixel()
+                        || slotWidget == null
+        ) return true;
+        *///?} else {
         if (
                 clickedButton != 0
                         //? if 1.8.9 {
                         || clickType != 0
-                        //?} else {
+                         //?} else {
                         /*|| clickType != ContainerInput.PICKUP
                         *///?}
                         //? if 1.8.9 {
                         || !(instance instanceof GuiChest)
-                        //?} else {
+                         //?} else {
                         /*|| !(instance.getMenu() instanceof ChestMenu)
                         *///?}
                         || !HypixelPackets.INSTANCE.getOnHypixel()
@@ -138,16 +183,19 @@ abstract class MiddleClickGUIItemsMixin {
                         || !(instance.inventorySlots instanceof ContainerChest)
                         //?}
         ) return true;
+        //?}
 
         //? if 1.8.9 {
         List<String> tooltip = slot.getStack().getTooltip(Minecraft.getMinecraft().thePlayer, Minecraft.getMinecraft().gameSettings.advancedItemTooltips);
-        //?} else {
+         //?} elif >= 26.4 {
+        /*List<Component> tooltip = slotWidget.slot().getItem().getTooltipLines(Item.TooltipContext.EMPTY, Minecraft.getInstance().player, TooltipFlag.NORMAL);
+         *///?} else {
         /*List<Component> tooltip = slot.getItem().getTooltipLines(Item.TooltipContext.EMPTY, Minecraft.getInstance().player, TooltipFlag.NORMAL);
         *///?}
         for (
             //? if 1.8.9 {
             String line
-            //?} else {
+             //?} else {
                 /*Component line
             *///?}
                 : tooltip
@@ -163,7 +211,7 @@ abstract class MiddleClickGUIItemsMixin {
         String containerTitle =
                 //? if 1.8.9 {
                 ((ContainerChest) instance.inventorySlots).getLowerChestInventory().getDisplayName().getUnformattedText();
-                //?} else {
+                 //?} else {
                 /*instance.getTitle().getString();
         *///?}
 

@@ -319,6 +319,9 @@ object Teammates {
             ?: PlayerTeam.formatNameForTeam(info.team, Component.literal(nameOf(info)))
 
         val text = StringBuilder()
+        //? if >=26.4
+        //component.visitUnbounded({ style, part ->
+        //? else
         component.visit(FormattedText.StyledContentConsumer<Unit> { style, part ->
             LEGACY_COLORS[style.color?.value]?.let { text.append('§').append(it) }
             text.append(part)
