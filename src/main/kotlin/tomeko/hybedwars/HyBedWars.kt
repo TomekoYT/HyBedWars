@@ -39,7 +39,6 @@ class HyBedWars
 
         BedwarsResourceDisplay.register()
         UpgradesHUD.register()
-        SessionTrackerHUD.register()
         HeightLimitHUD.register()
 
         HypixelPackets.register()
@@ -57,6 +56,9 @@ class HyBedWars
 
         TeammateHud.register()
         TeammateArrows.register()
+
+        SessionTrackerHUD.register()
+        TimersHUD.register()
 
         Debug.forceLog("Initialized!")
     }

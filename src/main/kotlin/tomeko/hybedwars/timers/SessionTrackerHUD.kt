@@ -1,4 +1,4 @@
-package tomeko.hybedwars.session
+package tomeko.hybedwars.timers
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -33,6 +33,7 @@ import tomeko.hybedwars.utils.removeFormatting
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.Locale
+import kotlin.text.get
 
 class SessionTrackerHUD
     : Hud("${Constants.MOD_ID}_bedwars_session.json", "BedWars Session Tracker", Category.INFO)
