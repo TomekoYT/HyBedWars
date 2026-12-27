@@ -15,6 +15,7 @@ import org.polyfrost.compose.layout.PolyInsets
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
+import org.polyfrost.oneconfig.api.config.v1.annotations.Text
 import org.polyfrost.oneconfig.api.hud.v1.Font
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
@@ -45,18 +46,13 @@ class HeightLimitHud : TextHud(
         }
     }
 
-    @Dropdown(
-        title = "Format",
-        options = [
-            "y",
-            "y (maxY)",
-            "y / maxY",
-            "y/maxY"
-        ],
+    @Text(
+        title = "Text",
+        description = "Use {y} for y, {maxY} for height limit y value, {left} for blocks left to height limit",
         category = CATEGORY_GENERAL,
         subcategory = SUBCATEGORY_OPTIONS
     )
-    var format = 1
+    var heightLimitText = "{y}/{maxY} ({left})"
 
     @Switch(
         title =
@@ -67,6 +63,13 @@ class HeightLimitHud : TextHud(
         //?}
     )
     var colorByDistance = true
+
+    @Switch(
+        title = "Show Outside BedWars Game",
+        category = CATEGORY_GENERAL,
+        subcategory = SUBCATEGORY_OPTIONS
+    )
+    var showOutsideBedWarsGame = false
 
     override val description: String = "How many blocks you can still stack before the map's build limit."
 
@@ -87,15 +90,16 @@ class HeightLimitHud : TextHud(
         blocksUntilHeightLimit() ?: if (example) 12 else null
 
     private fun value(example: Boolean): String? {
-        val blocks = blocksLeft(example) ?: return null
+        val blocks = blocksLeft(example)
 
-        val limitY = maxBuildY() ?: (if (example) 89 else null) ?: return blocks.toString()
+        val limitY = maxBuildY() ?: (if (example) 89 else null)
 
-        if (format == 1) return "$blocks ($limitY)"
-        if (format == 2) return "$blocks / $limitY"
-        if (format == 3) return "$blocks/$limitY"
+        if (blocks == null || limitY == null) return feetY().toString()
 
-        return blocks.toString()
+        return heightLimitText
+            .replace("{y}", feetY().toString())
+            .replace("{maxY}", limitY.toString())
+            .replace("{left}", blocks.toString())
     }
 
     private fun maxBuildY(): Int? {
@@ -105,10 +109,7 @@ class HeightLimitHud : TextHud(
         return HeightLimitData.getBedwarsLimits(map)?.maxBuild
     }
 
-    /** How many more blocks the player can stack under themselves before hitting the limit. */
-    private fun blocksUntilHeightLimit(): Int? {
-        val maxBuild = maxBuildY() ?: return null
-
+    private fun feetY(): Int? {
         val mc =
             //? if 1.8.9 {
             Minecraft.getMinecraft()
@@ -123,6 +124,14 @@ class HeightLimitHud : TextHud(
         /*floor(mc.player?.y ?: return null).toInt()
         *///?}
 
+        return feetY
+    }
+
+    /** How many more blocks the player can stack under themselves before hitting the limit. */
+    private fun blocksUntilHeightLimit(): Int? {
+        val maxBuild = maxBuildY() ?: return null
+
+        val feetY = feetY() ?: return null
         return (maxBuild - feetY).coerceAtLeast(0)
     }
 
@@ -139,14 +148,16 @@ class HeightLimitHud : TextHud(
 
     override fun getText(): String? {
         val example = example
-        if (!example && !(HyBedWarsConfig.debugModeEnabled || HypixelPackets.inBedwars)) return null
+        if (!example && !HyBedWarsConfig.debugModeEnabled && !HypixelPackets.inBedwars && !showOutsideBedWarsGame) return null
         return value(example)
     }
 
     override fun update(): Boolean {
         val example = example
         val value =
-            if (example || (HyBedWarsConfig.debugModeEnabled || HypixelPackets.inBedwars)) value(example) else null
+            if (example || HyBedWarsConfig.debugModeEnabled || HypixelPackets.inBedwars || showOutsideBedWarsGame) value(
+                example
+            ) else null
         visibleState.value = value != null
 
         // OneConfig's text renderer ignores § color codes, so a colored value is drawn as its own piece
