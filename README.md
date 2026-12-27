@@ -12,7 +12,8 @@
 
 # HyBedWars
 
-Minecraft mod for Hypixel adding BedWars QoL features like resource display, height limit and more!
+Minecraft mod for Hypixel and CompMC Ranked BedWars adding features like resource display HUD, height limit overlay and
+more!
 
 ## Features
 
@@ -37,6 +38,10 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 - Keep showing teammates while they respawn or after a final kill
 - In Castle, show only nearby teammates within a set range
 
+#### Teammate Hotbars (CompMC only)
+
+- Show your teammates' hotbars
+
 ### Resources
 
 #### Shop
@@ -57,6 +62,14 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 - Keep upgrades when rejoining the same game
 - Work with Lucky Blocks unlocks
 
+#### Spawn Counter (CompMC only)
+
+- Scoreboard Diamond & Emerald Counter
+
+#### Diamond Display HUD (CompMC only)
+
+- Your team's diamonds: spent on upgrades, in chests and held.
+
 ### Location
 
 #### Block Notifier
@@ -65,12 +78,6 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 - Customize the block threshold (4–20 blocks)
 - Choose the notification sound (Hypixel Ding, Golem Hit, Blaze Hit, Anvil Land, Horse Death, Ghast Scream, Guardian
   Floop, Cat Meow, Dog Bark)
-
-#### Info HUDs
-
-- Show blocks left until the map's build height limit (optional limit Y and color by distance)
-- Show map name
-- Show game mode (Solo, Doubles, 3v3v3v3, 4v4v4v4, 4v4, Dreams modes and more)
 
 ### Potion Effects
 
@@ -86,6 +93,13 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 - Darken blocks at the height limit
 - Customize height overlay opacity
 
+#### Height Limit HUD
+
+- Show your current y value
+- Show height limit y value
+- Show blocks left until the map's build height limit
+- Optionally color by distance
+
 #### Colored Beds
 
 - Make beds a different color depending on the team they are on
@@ -97,11 +111,6 @@ Minecraft mod for Hypixel adding BedWars QoL features like resource display, hei
 #### Hide Armor
 
 - Hide leather armor in Hypixel BedWars
-
-### Debug
-
-- Debug Mode (probably should stay disabled)
-- Customize Debug Mode Height
 
 ### Timers
 
