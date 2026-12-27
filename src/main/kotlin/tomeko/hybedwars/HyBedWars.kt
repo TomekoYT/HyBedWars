@@ -54,7 +54,7 @@ class HyBedWars
 
         HardcoreHearts.register()
 
-        TeammateHud.register()
+        TeammatesHUD.register()
         TeammateArrows.register()
 
         SessionTrackerHUD.register()

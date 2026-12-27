@@ -32,13 +32,11 @@ import kotlin.math.ceil
  * Lists your teammates and their health.
  * On Fabric and Ornithe this is a Compose HUD, so the HUD editor shows a live preview card for it.
  */
-class TeammateHud
-: Hud("${Constants.MOD_ID}_teammates.json", "Teammates", Category.COMBAT)
-{
+class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "Teammates", Category.COMBAT) {
     companion object {
         //? if !forge {
         fun register() {
-            HudManager.register(TeammateHud(), Constants.MOD_ID, Constants.MOD_ICON)
+            HudManager.register(TeammatesHUD(), Constants.MOD_ID, Constants.MOD_ICON)
             PlayerFaces.register()
         }
 
@@ -392,7 +390,7 @@ class TeammateHud
     override fun multipleInstancesAllowed(): Boolean = true
     override fun deletable(): Boolean = true
 
-    override fun clone(): Hud = (super.clone() as TeammateHud).also {
+    override fun clone(): Hud = (super.clone() as TeammatesHUD).also {
         it.rowsState = mutableStateOf(rowsState.value)
     }
     //?} else {
