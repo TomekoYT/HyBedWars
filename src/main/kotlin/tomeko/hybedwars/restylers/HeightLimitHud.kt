@@ -13,6 +13,7 @@ import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
 import org.polyfrost.compose.layout.PolyInsets
 import org.polyfrost.compose.render.PolyColor
+import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 import org.polyfrost.oneconfig.api.hud.v1.Font
 import org.polyfrost.oneconfig.api.hud.v1.Hud
@@ -44,15 +45,18 @@ class HeightLimitHud : TextHud(
         }
     }
 
-    @Switch(
-        title =
-            "Show Limit Y",
-        //? if !forge {
+    @Dropdown(
+        title = "Format",
+        options = [
+            "y",
+            "y (maxY)",
+            "y / maxY",
+            "y/maxY"
+        ],
         category = CATEGORY_GENERAL,
         subcategory = SUBCATEGORY_OPTIONS
-        //?}
     )
-    var showLimitY = false
+    var format = 1
 
     @Switch(
         title =
@@ -85,10 +89,13 @@ class HeightLimitHud : TextHud(
     private fun value(example: Boolean): String? {
         val blocks = blocksLeft(example) ?: return null
 
-        if (!showLimitY) return blocks.toString()
+        val limitY = maxBuildY() ?: (if (example) 89 else null) ?: return blocks.toString()
 
-        val limitY = maxBuildY() ?: (if (example) 89 else null)
-        return if (limitY == null) blocks.toString() else "$blocks (Y $limitY)"
+        if (format == 1) return "$blocks ($limitY)"
+        if (format == 2) return "$blocks / $limitY"
+        if (format == 3) return "$blocks/$limitY"
+
+        return blocks.toString()
     }
 
     private fun maxBuildY(): Int? {
@@ -138,7 +145,8 @@ class HeightLimitHud : TextHud(
 
     override fun update(): Boolean {
         val example = example
-        val value = if (example || (HyBedWarsConfig.debugModeEnabled || HypixelPackets.inBedwars)) value(example) else null
+        val value =
+            if (example || (HyBedWarsConfig.debugModeEnabled || HypixelPackets.inBedwars)) value(example) else null
         visibleState.value = value != null
 
         // OneConfig's text renderer ignores § color codes, so a colored value is drawn as its own piece
