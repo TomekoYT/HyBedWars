@@ -160,7 +160,7 @@ abstract class MiddleClickGUIItemsMixin {
                 button != 0
                         || !isPickup
                         || !(instance.getMenu() instanceof ChestMenu)
-                        || !HypixelPackets.INSTANCE.getOnHypixel()
+                        || !LocationPackets.INSTANCE.getOnHypixel()
                         || slotWidget == null
         ) return true;
         *///?} else {
