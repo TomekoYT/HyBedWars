@@ -12,11 +12,14 @@ import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
 import org.polyfrost.compose.layout.PolyInsets
 import org.polyfrost.compose.mc.McFontQueue
+import org.polyfrost.compose.minecraft.mc.NodeMcItemIcon
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.hud.v1.Hud
 import org.polyfrost.oneconfig.api.hud.v1.HudManager
 //? if ornithe {
+import net.minecraft.init.Items
+import net.minecraft.item.Item
 import net.minecraft.util.IChatComponent as Component
 import tomeko.hybedwars.event.ClientReceiveMessageEvents
 import tomeko.hybedwars.event.ClientTickEvents
@@ -24,14 +27,14 @@ import tomeko.hybedwars.event.ClientTickEvents
 /*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.network.chat.Component
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.Items
 *///?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.HypixelPackets
 import tomeko.hybedwars.utils.Constants
 import tomeko.hybedwars.utils.removeFormatting
 import java.util.Locale
-
-private const val COLOR_CODES = "0123456789abcdef"
 
 private val COLOR_ARGB = intArrayOf(
     0xFF000000.toInt(), 0xFF0000AA.toInt(), 0xFF00AA00.toInt(), 0xFF00AAAA.toInt(),
@@ -42,7 +45,13 @@ private val COLOR_ARGB = intArrayOf(
 
 private val GRAY_ARGB = COLOR_ARGB[7]
 
-class UpgradesLine(val kind: Kind, val text: String = "", val level: String? = null) {
+class UpgradesLine(
+    val kind: Kind,
+    val text: String = "",
+    val level: String? = null,
+    val cost: Int? = null,
+    val owned: Boolean = true
+) {
     enum class Kind { HEADING, ENTRY, BLANK }
 }
 
@@ -58,6 +67,28 @@ class BedwarsUpgradesService {
 
     companion object {
         private val FORGE_LEVELS = arrayOf("", "Iron Forge", "Golden Forge", "Emerald Forge", "Molten Forge")
+
+        private val SOLO_DOUBLES_COSTS = mapOf(
+            "Sharpened Swords" to intArrayOf(4),
+            "Reinforced Armor" to intArrayOf(2, 4, 8, 16),
+            "Maniac Miner" to intArrayOf(2, 4),
+            "Cushioned Boots" to intArrayOf(1, 2),
+            "Forge" to intArrayOf(2, 4, 6, 8),
+            "Heal Pool" to intArrayOf(1),
+            "Deadshot" to intArrayOf(3, 5, 7, 10)
+        )
+
+        private val TEAM_COSTS = mapOf(
+            "Sharpened Swords" to intArrayOf(8),
+            "Reinforced Armor" to intArrayOf(5, 10, 20, 30),
+            "Maniac Miner" to intArrayOf(4, 6),
+            "Cushioned Boots" to intArrayOf(2, 4),
+            "Forge" to intArrayOf(4, 8, 12, 16),
+            "Heal Pool" to intArrayOf(3),
+            "Deadshot" to intArrayOf(3, 5, 7, 10)
+        )
+
+        private val TRAP_COSTS = intArrayOf(1, 2, 4)
 
         private val PLAYER_CHAT = Regex("^(?:\\[.*?\\]\\s*)*(\\w{3,16})(?::| ») .*$")
         private val TRAP_SET_OFF = Regex("^(.+?)\\s+Trap was set off!$", RegexOption.IGNORE_CASE)
@@ -196,46 +227,43 @@ class BedwarsUpgradesService {
         romanNumerals: Boolean,
         upgradeOrder: List<String> = UPGRADES,
         showCounts: Boolean = false,
-        hideWhenNone: Boolean = false
+        hideWhenNone: Boolean = false,
+        showCosts: Boolean = true,
+        showUnbought: Boolean = true,
+        teamPrices: Boolean = false
     ): List<UpgradesLine> {
         val lines = ArrayList<UpgradesLine>()
+        val costs = if (teamPrices) TEAM_COSTS else SOLO_DOUBLES_COSTS
 
         fun level(value: Int): String = if (romanNumerals) romanNumeral(value) else value.toString()
 
         val upgrades = ArrayList<Pair<String, UpgradesLine>>()
-        fun add(slot: String, text: String, level: String? = null) {
-            upgrades.add(slot to UpgradesLine(UpgradesLine.Kind.ENTRY, text, level))
+        fun add(slot: String, text: String, tier: Int, level: String? = null) {
+            if (tier == 0 && (!showUnbought || slot == "Deadshot")) return
+
+            val cost = if (showCosts) costs[slot]?.getOrNull(tier) else null
+            upgrades.add(slot to UpgradesLine(UpgradesLine.Kind.ENTRY, text, level, cost, tier > 0))
         }
 
-        if (sharpSwords >= 2) {
-            add("Sharpened Swords", shortName("Sharpened Swords", shortNames), level(sharpSwords))
-        } else if (sharpSwords == 1) {
-            add("Sharpened Swords", shortName("Sharpened Swords", shortNames))
-        }
+        add("Sharpened Swords", shortName("Sharpened Swords", shortNames), sharpSwords,
+            if (sharpSwords >= 2) level(sharpSwords) else null
+        )
+        add("Reinforced Armor", shortName("Reinforced Armor", shortNames), reinforcedArmor,
+            if (reinforcedArmor > 0) level(reinforcedArmor) else null
+        )
+        add("Maniac Miner", shortName("Maniac Miner", shortNames), maniacMiner,
+            if (maniacMiner > 0) level(maniacMiner) else null
+        )
+        add("Cushioned Boots", shortName("Cushioned Boots", shortNames), cushionedBoots,
+            if (cushionedBoots > 0) level(cushionedBoots) else null
+        )
 
-        if (reinforcedArmor > 0) {
-            add("Reinforced Armor", shortName("Reinforced Armor", shortNames), level(reinforcedArmor))
-        }
+        val forge = forgeLevel.coerceIn(0, FORGE_LEVELS.size - 1)
+        add("Forge", if (forge > 0) FORGE_LEVELS[forge] else "Forge", forge)
 
-        if (maniacMiner > 0) {
-            add("Maniac Miner", shortName("Maniac Miner", shortNames), level(maniacMiner))
-        }
+        add("Heal Pool", "Heal Pool", if (healPool) 1 else 0)
 
-        if (cushionedBoots > 0) {
-            add("Cushioned Boots", shortName("Cushioned Boots", shortNames), level(cushionedBoots))
-        }
-
-        if (forgeLevel > 0 && forgeLevel < FORGE_LEVELS.size) {
-            add("Forge", FORGE_LEVELS[forgeLevel])
-        }
-
-        if (healPool) {
-            add("Heal Pool", "Heal Pool")
-        }
-
-        if (deadShot > 0) {
-            add("Deadshot", "Deadshot", level(deadShot))
-        }
+        add("Deadshot", "Deadshot", deadShot, if (deadShot > 0) level(deadShot) else null)
 
         // Slots missing from the user's order (e.g. added in a later version) keep their default order at the end.
         fun orderOf(slot: String): Int {
@@ -249,7 +277,7 @@ class BedwarsUpgradesService {
         val showTraps = activeTraps.isNotEmpty() || !hideWhenNone
 
         if (showUpgrades) {
-            lines.add(heading("Upgrades:", upgrades.size, showCounts))
+            lines.add(heading("Upgrades:", upgrades.count { it.second.owned }, showCounts))
             upgrades.mapTo(lines) { it.second }
 
             if (upgrades.isEmpty()) {
@@ -270,6 +298,11 @@ class BedwarsUpgradesService {
                 for (trap in activeTraps) {
                     lines.add(UpgradesLine(UpgradesLine.Kind.ENTRY, if (shortNames) shortTrapName(trap) else trap))
                 }
+            }
+
+            val nextTrapCost = TRAP_COSTS.getOrNull(activeTraps.size)
+            if (showCosts && nextTrapCost != null) {
+                lines.add(UpgradesLine(UpgradesLine.Kind.ENTRY, "Next Trap", cost = nextTrapCost, owned = false))
             }
         }
 
@@ -386,9 +419,7 @@ object BedwarsUpgradesTracker {
     }
 }
 
-class UpgradesHUD
-: Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedWars Upgrades & Traps", Category.COMBAT)
-{
+class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedWars Upgrades & Traps", Category.COMBAT) {
     companion object {
         //? if !forge {
         fun register() {
@@ -399,6 +430,13 @@ class UpgradesHUD
         private const val SUBCATEGORY_GENERAL = "General"
         private const val SUBCATEGORY_FORMATTING = "Formatting"
         //?}
+
+        private fun diamond(): Item =
+            //? if 1.8.9 {
+            Items.diamond
+        //?} else {
+        /*Items.DIAMOND
+    *///?}
     }
 
     @Switch(
@@ -430,6 +468,26 @@ class UpgradesHUD
         //?}
     )
     var showCounts = false
+
+    @Switch(
+        title =
+            "Show Diamond Costs",
+        description = "Show the diamonds needed for the next tier of each upgrade and for the next trap",
+        //? if !forge {
+        subcategory = SUBCATEGORY_GENERAL
+        //?}
+    )
+    var showCosts = true
+
+    @Switch(
+        title =
+            "Show Unbought Upgrades",
+        description = "Also list the upgrades you haven't bought yet",
+        //? if !forge {
+        subcategory = SUBCATEGORY_GENERAL
+        //?}
+    )
+    var showUnbought = true
 
     //? if !forge {
     @DraggableList(
@@ -464,6 +522,20 @@ class UpgradesHUD
     )
     var entryColor: PolyColor = PolyColor(0xFFFFFFFF.toInt())
 
+    @Color(
+        title = "Unbought Color",
+        description = "Color for upgrades you haven't bought and the next trap line",
+        subcategory = SUBCATEGORY_FORMATTING
+    )
+    var unboughtColor: PolyColor = PolyColor(0xFFAAAAAA.toInt())
+
+    @Color(
+        title = "Cost Color",
+        description = "Color for diamond costs",
+        subcategory = SUBCATEGORY_FORMATTING
+    )
+    var costColor: PolyColor = PolyColor(0xFF55FFFF.toInt())
+
     init {
         BedwarsUpgradesTracker.register()
     }
@@ -471,12 +543,23 @@ class UpgradesHUD
     private val active: Boolean
         get() = BedwarsUpgradesTracker.inSession
 
-    private fun buildLines(example: Boolean): List<UpgradesLine> {
-        if (!example && !active) return emptyList()
+    private val isSoloOrDoubles: Boolean
+        get() = HypixelPackets.currentMode?.startsWith("BEDWARS_EIGHT") == true
 
-        val service = if (example) BedwarsUpgradesService.example() else BedwarsUpgradesTracker.service
-        return service.getDisplayLines(shortNames, romanNumerals, upgradeOrder.asList(), showCounts, hideWhenNone)
+    private fun buildLines(editing: Boolean): List<UpgradesLine> {
+        if (active) {
+            val lines = linesFor(BedwarsUpgradesTracker.service)
+            if (lines.isNotEmpty() || !editing) return lines
+        }
+
+        return if (editing) linesFor(BedwarsUpgradesService.example()) else emptyList()
     }
+
+    private fun linesFor(service: BedwarsUpgradesService): List<UpgradesLine> =
+        service.getDisplayLines(
+            shortNames, romanNumerals, upgradeOrder.asList(), showCounts, hideWhenNone,
+            showCosts, showUnbought, !isSoloOrDoubles
+        )
 
     private var linesState: MutableState<List<UpgradesLine>> = mutableStateOf(buildLines(true))
 
@@ -488,7 +571,7 @@ class UpgradesHUD
         staticWidth = false
     }
 
-    override val description: String = "The team upgrades and traps you bought in Hypixel BedWars."
+    override val description: String = "Your BedWars team upgrades and traps, and the diamonds needed for the next ones."
 
     override fun update(): Boolean {
         linesState.value = buildLines(!isReal || HudManager.isEditing)
@@ -530,9 +613,13 @@ class UpgradesHUD
 
                         UpgradesLine.Kind.ENTRY ->
                             NodeRow(gap = spaceWidth) {
-                                NodeMcText(line.text, color = bodyColor, shadow = shadow, scale = scale)
+                                val nameColor = if (line.owned) bodyColor else unboughtColor
+                                NodeMcText(line.text, color = nameColor, shadow = shadow, scale = scale)
                                 if (line.level != null) {
                                     NodeMcText(line.level, color = levelColor, shadow = shadow, scale = scale)
+                                }
+                                if (line.cost != null) {
+                                    DiamondCost(line.cost, shadow, scale, lineHeight)
                                 }
                             }
 
@@ -541,6 +628,14 @@ class UpgradesHUD
                     }
                 }
             }
+        }
+    }
+
+    @Composable
+    private fun DiamondCost(cost: Int, shadow: Boolean, scale: Float, iconSize: Float) {
+        NodeRow(gap = scale) {
+            NodeMcItemIcon(diamond(), iconSize)
+            NodeMcText(cost.toString(), color = costColor, shadow = shadow, scale = scale)
         }
     }
 
