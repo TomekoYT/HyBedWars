@@ -26,6 +26,11 @@ import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.network.chat.Component
 *///?}
 import net.minecraft.client.Minecraft
+import org.polyfrost.compose.composables.NodeSpacer
+import org.polyfrost.compose.composables.align
+import org.polyfrost.compose.composables.fillWidth
+import org.polyfrost.compose.composables.height
+import org.polyfrost.compose.layout.PolyAlign
 import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
@@ -35,9 +40,7 @@ import java.math.RoundingMode
 import java.util.Locale
 import kotlin.text.get
 
-class SessionTrackerHUD
-    : Hud("${Constants.MOD_ID}_session.json", "BedWars Session Tracker", Category.INFO)
-{
+class SessionTrackerHUD : Hud("${Constants.MOD_ID}_session.json", "BedWars Session Tracker", Category.INFO) {
     private enum class Seg { HEADING, LABEL, VALUE, SEPARATOR }
 
     private class Stats(
@@ -258,7 +261,13 @@ class SessionTrackerHUD
 
         private fun time(ms: Long): String {
             val total = (ms / 1000L).toInt()
-            return if (total >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", total / 3600, total % 3600 / 60, total % 60)
+            return if (total >= 3600) String.format(
+                Locale.ROOT,
+                "%d:%02d:%02d",
+                total / 3600,
+                total % 3600 / 60,
+                total % 60
+            )
             else String.format(Locale.ROOT, "%d:%02d", total / 60, total % 60)
         }
     }
@@ -269,7 +278,9 @@ class SessionTrackerHUD
         text = "Reset",
         subcategory = SUBCATEGORY_GENERAL
     )
-    fun resetButton() { resetSession() }
+    fun resetButton() {
+        resetSession()
+    }
 
     @Switch(
         title = "Show In BedWars Lobby",
@@ -277,6 +288,13 @@ class SessionTrackerHUD
         subcategory = SUBCATEGORY_GENERAL
     )
     var showInLobby = true
+
+    @Switch(
+        title = "Show Title",
+        description = "Show Session Tracker HUD title",
+        subcategory = SUBCATEGORY_GENERAL
+    )
+    var showTitle = true
 
     @DraggableList(
         title = "Line Order",
@@ -406,7 +424,10 @@ class SessionTrackerHUD
             "Session Games" to row("Session Games", s.wins + s.losses),
             "Session Time" to row("Session Time", time(s.sessionMs)),
             "Game Time" to row("Game Time", time(s.gameMs)),
-            "Avg Game Time" to row("AVG Game Time", time(if (s.finishedGames > 0) s.finishedMs / s.finishedGames else 0L))
+            "Avg Game Time" to row(
+                "AVG Game Time",
+                time(if (s.finishedGames > 0) s.finishedMs / s.finishedGames else 0L)
+            )
         )
 
         val hidden = buildSet {
@@ -444,6 +465,7 @@ class SessionTrackerHUD
     }
 
     private var linesState: MutableState<List<List<Pair<Seg, String>>>> = mutableStateOf(buildLines(true))
+    private var titleState: MutableState<Boolean> = mutableStateOf(showTitle)
 
     init {
         ensureRegistered()
@@ -458,25 +480,55 @@ class SessionTrackerHUD
 
     override fun update(): Boolean {
         linesState.value = buildLines(!isReal || (HudManager.isEditing && !visible))
+        titleState.value = showTitle
         return true
     }
 
     override fun updateFrequency(): Long = 200_000_000L
 
-    override fun hasBackground(): Boolean = linesState.value.isNotEmpty()
+    override fun hasBackground(): Boolean =
+        (visible || HudManager.isEditing || !isReal) && (linesState.value.isNotEmpty() || titleState.value)
 
     @Composable
     override fun Content() {
         val lines = linesState.value
-        if (lines.isEmpty()) return
+        val titleVisible = titleState.value
+
+        if (!visible && !HudManager.isEditing && isReal) return
+        if (lines.isEmpty() && !titleVisible) return
 
         val scale = textScale
         val shadow = showShadow
         val lineHeight = McFontQueue.measureTextHeight(scale)
         val spaceWidth = McFontQueue.measureTextWidth(" ", scale)
 
+        val contentWidth = lines
+            .filter { it.isNotEmpty() }
+            .maxOfOrNull { line ->
+                line.fold(0f) { width, [seg, text] ->
+                    val renderedText = if (seg == Seg.HEADING) "§l$text" else text
+                    width + McFontQueue.measureTextWidth(renderedText, scale)
+                } + spaceWidth * (line.size - 1)
+            } ?: 0f
+
+        val titleWidth = McFontQueue.measureTextWidth("§lBed", scale) + McFontQueue.measureTextWidth("§lWars", scale)
+        val titleSideSpace = ((contentWidth - titleWidth) / 2f).coerceAtLeast(0f)
+
         NodeBox(modifier = hudBackground().padding(PolyInsets(padLeft, padTop, padRight, padBottom))) {
             NodeColumn(gap = 0f) {
+                if (titleVisible) {
+                    NodeRow(gap = 0f) {
+                        NodeSpacer(width = titleSideSpace)
+
+                        NodeMcText("§lBed", color = PolyColor(0xFFFFFFFF.toInt()), shadow = shadow, scale = scale)
+                        NodeMcText("§lWars", color = PolyColor(0xFFFF5555.toInt()), shadow = shadow, scale = scale)
+
+                        NodeSpacer(width = titleSideSpace)
+                    }
+
+                    NodeBox(modifier = PolyModifier.size(1f, lineHeight)) {}
+                }
+
                 for (line in lines) {
                     if (line.isEmpty()) {
                         NodeBox(modifier = PolyModifier.size(1f, lineHeight)) {}
@@ -484,12 +536,23 @@ class SessionTrackerHUD
                     }
 
                     NodeRow(gap = spaceWidth) {
-                        for ((seg, text) in line) {
+                        for ([seg, text] in line) {
                             when (seg) {
-                                Seg.HEADING -> NodeMcText("§l$text", color = headingColor, shadow = shadow, scale = scale)
+                                Seg.HEADING -> NodeMcText(
+                                    "§l$text",
+                                    color = headingColor,
+                                    shadow = shadow,
+                                    scale = scale
+                                )
+
                                 Seg.LABEL -> NodeMcText(text, color = labelColor, shadow = shadow, scale = scale)
                                 Seg.VALUE -> NodeMcText(text, color = valueColor, shadow = shadow, scale = scale)
-                                Seg.SEPARATOR -> NodeMcText(text, color = separatorColor, shadow = shadow, scale = scale)
+                                Seg.SEPARATOR -> NodeMcText(
+                                    text,
+                                    color = separatorColor,
+                                    shadow = shadow,
+                                    scale = scale
+                                )
                             }
                         }
                     }
