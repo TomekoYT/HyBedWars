@@ -283,8 +283,7 @@ object HyBedWarsConfig : Config(
     private const val SUBCATEGORY_HEARTS = "Hardcore Hearts"
 
     @Switch(
-        title =
-            "Hardcore Hearts When Bed Is Broken",
+        title = "Hardcore Hearts When Bed Is Broken",
         description = "Show hardcore hearts after your bed is destroyed in Hypixel BedWars, as a reminder that you won't respawn.",
         category = CATEGORY_RESTYLERS,
         subcategory = SUBCATEGORY_HEARTS
@@ -292,38 +291,23 @@ object HyBedWarsConfig : Config(
     var hardcoreHearts = true
 
 
-    private const val SUBCATEGORY_HIDE_ARMOR = "Hide Armor"
-
-    @Switch(
-        title =
-            "Hide Armor",
-        description = "Hide leather armor in Hypixel BedWars games.",
-        category = CATEGORY_RESTYLERS,
-        subcategory = SUBCATEGORY_HIDE_ARMOR
-    )
-    var hideArmor = false
-
-
     private const val CATEGORY_DEBUG = "Debug"
 
     @Info(
-        title =
-            "Probably should stay disabled",
+        title = "Probably should stay disabled",
         category = CATEGORY_DEBUG,
     )
     var debugModeInfo: Nothing? = null
 
     @Switch(
-        title =
-            "Debug Mode",
+        title = "Debug Mode",
         category = CATEGORY_DEBUG,
     )
     var debugModeEnabled = false
         get() = enabled && field
 
     @Slider(
-        title =
-            "Debug Mode Height",
+        title = "Debug Mode Height",
         min = 0f, max = 100f,
         step = 1f,
         category = CATEGORY_DEBUG
