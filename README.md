@@ -48,7 +48,7 @@ more!
 
 - Use Middle Click in Shop
 
-#### Resource Display
+#### Resources HUD
 
 - Show Iron, Gold, Diamond, Emerald
 - Show Inventory, Ender Chest, Total
@@ -108,10 +108,6 @@ more!
 
 - Show hardcore hearts after your bed is destroyed, as a reminder that you won't respawn
 
-#### Hide Armor
-
-- Hide leather armor in Hypixel BedWars
-
 ### Timers
 
 #### Session Tracker HUD
@@ -133,7 +129,7 @@ more!
 - [Wyvest](https://github.com/Wyvest) - Block Notifier, Colored Beds, Mining Fatigue Notifier, Config descriptions
   improvements
 - [ooTruffle](https://github.com/ooTruffle) - Height Limit HUD, Upgrades HUD, Teammates HUD, Teammate Arrows
-- [ArtixBTW](https://github.com/ArtixBTW) - HUD improvements, Config improvements, Hide Armor
+- [ArtixBTW](https://github.com/ArtixBTW) - HUD improvements, Config improvements
 - [raconmeow](https://github.com/raconmeow) - Middle Click in Shop improvements
 - [Sammi Deftu](https://github.com/Deftu) - OneConfig 1.9.0 migration
 - [Luna](https://github.com/lunaynx) - OneConfig mod toggle support
