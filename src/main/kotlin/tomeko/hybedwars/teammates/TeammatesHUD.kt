@@ -34,7 +34,6 @@ import kotlin.math.ceil
  */
 class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammates", Category.COMBAT) {
     companion object {
-        //? if !forge {
         fun register() {
             HudManager.register(TeammatesHUD(), Constants.MOD_ID, Constants.MOD_ICON)
             PlayerFaces.register()
@@ -59,7 +58,6 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
         private val WHITE = LEGACY_RGB[15]
 
         private val DEAD_HEAD = PolyColor(0x80FFFFFF.toInt())
-        //?}
 
         private const val HEART_SIZE = 9
         private const val HEAD_SIZE = 8
@@ -77,18 +75,14 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
         title =
         "Show Player Head",
         description = "Show each teammate's skin face next to their name.",
-        //? if !forge {
         subcategory = SUBCATEGORY_PLAYERS
-        //?}
     )
     var showHead = true
 
     @Switch(
         title =
         "Show Heart Icon",
-        //? if !forge {
         subcategory = SUBCATEGORY_HEALTH
-        //?}
     )
     var showHeart = true
 
@@ -96,9 +90,7 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
         title =
         "Color Health",
         description = "Green when healthy, yellow when hurt, red when low.",
-        //? if !forge {
         subcategory = SUBCATEGORY_HEALTH
-        //?}
     )
     var colorHealth = true
 
@@ -106,9 +98,7 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
     @Switch(
         title =
         "Show Yourself",
-        //? if !forge {
         subcategory = SUBCATEGORY_PLAYERS
-        //?}
     )
     var showSelf = false
 
@@ -116,9 +106,7 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
         title =
         "Show Dead Teammates",
         description = "Keep listing teammates while they respawn or after they've been final killed.",
-        //? if !forge {
         subcategory = SUBCATEGORY_PLAYERS
-        //?}
     )
     var showDead = true
 
@@ -136,9 +124,7 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
         title =
         "Nearby Teammates in Castle",
         description = "In Castle (40v40), only list the closest teammates within range instead of the whole team.",
-        //? if !forge {
         subcategory = SUBCATEGORY_PLAYERS
-        //?}
     )
     var castleNearby = true
 
@@ -157,9 +143,7 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
             "Mode",
         description = "Change display mode",
         options = ["Vertical", "Horizontal"],
-        //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var layoutMode = 0
 
@@ -198,7 +182,6 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
         return color + ceil(t.health).toInt()
     }
 
-    //? if !forge {
     /**
      * OneConfig's Compose text renderer skips § color codes instead of applying them,
      * so every piece of text carries its color separately. Null means the HUD's own text color.
@@ -393,177 +376,4 @@ class TeammatesHUD : Hud("${Constants.MOD_ID}_teammates.json", "BedWars Teammate
     override fun clone(): Hud = (super.clone() as TeammatesHUD).also {
         it.rowsState = mutableStateOf(rowsState.value)
     }
-    //?} else {
-    /*@Exclude
-    private var actualWidth = 1f
-
-    @Exclude
-    private var actualHeight = 10f
-
-    override fun draw(matrices: UMatrixStack, x: Float, y: Float, scale: Float, example: Boolean) {
-        GlStateManager.pushMatrix()
-        GlStateManager.translate(x, y, 0f)
-        GlStateManager.scale(scale, scale, 1f)
-        drawRows(teammates(example))
-        GlStateManager.popMatrix()
-    }
-
-    override fun getWidth(scale: Float, example: Boolean): Float = actualWidth * scale
-    override fun getHeight(scale: Float, example: Boolean): Float = actualHeight * scale
-
-    override fun shouldShow(): Boolean = super.shouldShow() && active
-
-    private fun drawRows(rows: List<Teammate>) {
-        val mc = Minecraft.getMinecraft()
-        val font = mc.fontRendererObj
-        val rowHeight = 10
-        val gap = 4
-
-        if (vertical) {
-            // Health goes in its own column so every row lines up
-            var nameWidth = 0
-            var healthWidth = 0
-            for (t in rows) {
-                nameWidth = maxOf(nameWidth, font.getStringWidth(nameText(t)))
-                healthWidth = maxOf(healthWidth, font.getStringWidth(healthText(t)))
-            }
-
-            val nameX = if (showHead) HEAD_SIZE + 2 else 0
-            val heartX = nameX + nameWidth + gap
-            val healthX = if (showHeart) heartX + HEART_SIZE + 1 else heartX
-
-            var y = 0
-            for (t in rows) {
-                if (showHead) {
-                    // Face then hat layer, the same way the tab list draws heads
-                    mc.textureManager.bindTexture(t.skin ?: DefaultPlayerSkin.getDefaultSkinLegacy())
-                    GlStateManager.enableBlend()
-                    GlStateManager.color(1f, 1f, 1f, if (t.dead) 0.5f else 1f)
-                    Gui.drawScaledCustomSizeModalRect(0, y, 8f, 8f, 8, 8, HEAD_SIZE, HEAD_SIZE, 64f, 64f)
-                    Gui.drawScaledCustomSizeModalRect(0, y, 40f, 8f, 8, 8, HEAD_SIZE, HEAD_SIZE, 64f, 64f)
-                    GlStateManager.color(1f, 1f, 1f, 1f)
-                }
-                font.drawString(nameText(t), nameX.toFloat(), y.toFloat(), 0xFFFFFFFF.toInt(), textShadow)
-                if (showHeart) {
-                    mc.textureManager.bindTexture(Gui.icons)
-                    GlStateManager.color(1f, 1f, 1f, 1f)
-                    GlStateManager.enableBlend()
-                    // Outline, then the red fill on top
-                    Gui.drawModalRectWithCustomSizedTexture(heartX, y - 1, 16f, 0f, HEART_SIZE, HEART_SIZE, 256f, 256f)
-                    if (!t.dead) Gui.drawModalRectWithCustomSizedTexture(
-                        heartX,
-                        y - 1,
-                        52f,
-                        0f,
-                        HEART_SIZE,
-                        HEART_SIZE,
-                        256f,
-                        256f
-                    )
-                }
-                font.drawString(healthText(t), healthX.toFloat(), y.toFloat(), 0xFFFFFFFF.toInt(), textShadow)
-                y += rowHeight
-            }
-
-            actualWidth = (healthX + healthWidth).toFloat().coerceAtLeast(1f)
-            actualHeight = (rows.size * rowHeight - 1).toFloat().coerceAtLeast(rowHeight.toFloat())
-        } else {
-            var x = 0
-
-            val nameX = if (showHead) HEAD_SIZE + 2 else 0
-            val healthX = if (showHeart) HEART_SIZE + 1 else 0
-
-            for (t in rows) {
-                var columnWidth = 0
-
-                val nameWidth = font.getStringWidth(nameText(t))
-                val healthWidth = font.getStringWidth(healthText(t))
-
-                columnWidth += nameWidth + nameX
-
-                val centeredX = x + columnWidth / 2
-
-                val nameCenterOffset = (nameWidth + nameX) / 2
-                if (showHead) {
-                    // Face then hat layer, the same way the tab list draws heads
-                    mc.textureManager.bindTexture(t.skin ?: DefaultPlayerSkin.getDefaultSkinLegacy())
-                    GlStateManager.enableBlend()
-                    GlStateManager.color(1f, 1f, 1f, if (t.dead) 0.5f else 1f)
-                    Gui.drawScaledCustomSizeModalRect(
-                        centeredX - nameCenterOffset,
-                        0,
-                        8f,
-                        8f,
-                        8,
-                        8,
-                        HEAD_SIZE,
-                        HEAD_SIZE,
-                        64f,
-                        64f
-                    )
-                    Gui.drawScaledCustomSizeModalRect(
-                        centeredX - nameCenterOffset,
-                        0,
-                        40f,
-                        8f,
-                        8,
-                        8,
-                        HEAD_SIZE,
-                        HEAD_SIZE,
-                        64f,
-                        64f
-                    )
-                    GlStateManager.color(1f, 1f, 1f, 1f)
-                }
-                font.drawString(
-                    nameText(t),
-                    centeredX - nameCenterOffset + nameX.toFloat(),
-                    0f,
-                    0xFFFFFFFF.toInt(),
-                    textShadow
-                )
-
-                val healthCenterOffset = (healthWidth + healthX) / 2
-                if (showHeart) {
-                    mc.textureManager.bindTexture(Gui.icons)
-                    GlStateManager.color(1f, 1f, 1f, 1f)
-                    GlStateManager.enableBlend()
-                    // Outline, then the red fill on top
-                    Gui.drawModalRectWithCustomSizedTexture(
-                        centeredX - healthCenterOffset,
-                        rowHeight - 1,
-                        16f,
-                        0f,
-                        HEART_SIZE,
-                        HEART_SIZE,
-                        256f,
-                        256f
-                    )
-                    if (!t.dead) Gui.drawModalRectWithCustomSizedTexture(
-                        centeredX - healthCenterOffset,
-                        rowHeight - 1,
-                        52f,
-                        0f,
-                        HEART_SIZE,
-                        HEART_SIZE,
-                        256f,
-                        256f
-                    )
-                }
-                font.drawString(
-                    healthText(t),
-                    centeredX - healthCenterOffset + healthX.toFloat(),
-                    rowHeight.toFloat(),
-                    0xFFFFFFFF.toInt(),
-                    textShadow
-                )
-
-                x += 2 * gap + columnWidth
-            }
-
-            actualWidth = (x - 2 * gap).toFloat().coerceAtLeast(1f)
-            actualHeight = (2 * rowHeight - 1).toFloat()
-        }
-    }
-    *///?}
 }

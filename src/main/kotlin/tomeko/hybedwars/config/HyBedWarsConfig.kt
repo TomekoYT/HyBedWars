@@ -51,8 +51,7 @@ object HyBedWarsConfig : Config(
     private const val SUBCATEGORY_TEAMMATE_ARROWS = "Teammate Arrows"
 
     @Switch(
-        title =
-            "Teammate Arrows",
+        title = "Teammate Arrows",
         description = "Show an arrow in your team's color above your teammates' heads.",
         category = CATEGORY_TEAMMATES,
         subcategory = SUBCATEGORY_TEAMMATE_ARROWS
@@ -60,8 +59,7 @@ object HyBedWarsConfig : Config(
     var teammateArrows = true
 
     @Checkbox(
-        title =
-            "Show Through Walls",
+        title = "Show Through Walls",
         description = "Keep the arrows visible when your teammates are behind blocks.",
         category = CATEGORY_TEAMMATES,
         subcategory = SUBCATEGORY_TEAMMATE_ARROWS
@@ -69,8 +67,7 @@ object HyBedWarsConfig : Config(
     var teammateArrowsThroughWalls = true
 
     @Slider(
-        title =
-            "Arrow Size (%)",
+        title = "Arrow Size (%)",
         description = "How big the arrows above your teammates are.",
         min = 50f, max = 200f,
         step = 1f,
@@ -80,8 +77,7 @@ object HyBedWarsConfig : Config(
     var teammateArrowSize = 100
 
     @Checkbox(
-        title =
-            "Custom Arrow Color",
+        title = "Custom Arrow Color",
         description = "Use your own color for the arrows instead of your team's color.",
         category = CATEGORY_TEAMMATES,
         subcategory = SUBCATEGORY_TEAMMATE_ARROWS
@@ -100,8 +96,7 @@ object HyBedWarsConfig : Config(
     private const val SUBCATEGORY_DEATH_SOUND = "Death Sound"
 
     @Switch(
-        title =
-            "Teammate Death Sound",
+        title = "Teammate Death Sound",
         description = "Plays a sound when a teammate dies in Hypixel BedWars.",
         category = CATEGORY_TEAMMATES,
         subcategory = SUBCATEGORY_DEATH_SOUND
@@ -109,8 +104,7 @@ object HyBedWarsConfig : Config(
     var teammateDeathSound = false
 
     @Dropdown(
-        title =
-            "Teammate Death Sound Type",
+        title = "Teammate Death Sound Type",
         description = "Choose what sound to play when a teammate dies.",
         options = ["Hypixel Ding", "Golem Hit", "Blaze Hit", "Anvil Land", "Horse Death", "Ghast Scream", "Guardian Floop", "Cat Meow", "Dog Bark"],
         category = CATEGORY_TEAMMATES,
@@ -161,8 +155,7 @@ object HyBedWarsConfig : Config(
     private const val SUBCATEGORY_SHOP = "Shop"
 
     @Switch(
-        title =
-            "Use Middle Click in Shop",
+        title = "Use Middle Click in Shop",
         description = "Replace left click with middle click in the BedWars item shop",
         category = CATEGORY_RESOURCES,
         subcategory = SUBCATEGORY_SHOP
@@ -197,8 +190,7 @@ object HyBedWarsConfig : Config(
     private const val SUBCATEGORY_BLOCK_NOTIFIER = "Block Notifier"
 
     @Switch(
-        title =
-            "Notify When Blocks Run Out",
+        title = "Notify When Blocks Run Out",
         description = "Play a sound when your blocks are running out.",
         category = CATEGORY_LOCATION,
         subcategory = SUBCATEGORY_BLOCK_NOTIFIER
@@ -206,8 +198,7 @@ object HyBedWarsConfig : Config(
     var blockNotify = false
 
     @Slider(
-        title =
-            "Warn At (Blocks Left)",
+        title = "Warn At (Blocks Left)",
         description = "Play the sound when the blocks in your hand drop to this number or less.",
         min = 4f, max = 20f,
         step = 1f,
@@ -217,8 +208,7 @@ object HyBedWarsConfig : Config(
     var blockNumber = 10
 
     @Dropdown(
-        title =
-            "Block Notify Sound",
+        title = "Block Notify Sound",
         description = "Choose what sound to play.",
         options = ["Hypixel Ding", "Golem Hit", "Blaze Hit", "Anvil Land", "Horse Death", "Ghast Scream", "Guardian Floop", "Cat Meow", "Dog Bark"],
         category = CATEGORY_LOCATION,
@@ -232,8 +222,7 @@ object HyBedWarsConfig : Config(
     private const val SUBCATEGORY_MINING_FATIGUE = "Mining Fatigue"
 
     @Switch(
-        title =
-            "Notify Mining Fatigue",
+        title = "Notify Mining Fatigue",
         description = "Send a notification when you get mining fatigue.",
         category = CATEGORY_POTION_EFFECTS,
         subcategory = SUBCATEGORY_MINING_FATIGUE
@@ -246,8 +235,7 @@ object HyBedWarsConfig : Config(
     private const val SUBCATEGORY_HEIGHT_OVERLAY = "Height Overlay"
 
     @Switch(
-        title =
-            "Height Overlay",
+        title = "Height Overlay",
         description = "Darken blocks on height limit in Hypixel BedWars",
         category = CATEGORY_RESTYLERS,
         subcategory = SUBCATEGORY_HEIGHT_OVERLAY
@@ -255,8 +243,7 @@ object HyBedWarsConfig : Config(
     var heightOverlay = true
 
     @Slider(
-        title =
-            "Opacity (%)",
+        title = "Opacity (%)",
         description = "How dark the blocks at the height limit are in Hypixel BedWars",
         min = 0f, max = 100f,
         step = 1f,

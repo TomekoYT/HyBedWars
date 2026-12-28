@@ -40,7 +40,7 @@ import java.math.RoundingMode
 import java.util.Locale
 import kotlin.text.get
 
-class SessionTrackerHUD : Hud("${Constants.MOD_ID}_session.json", "BedWars Session Tracker", Category.INFO) {
+class SessionTrackerHUD : Hud("${Constants.MOD_ID}_session_tracker.json", "BedWars Session Tracker", Category.INFO) {
     private enum class Seg { HEADING, LABEL, VALUE, SEPARATOR }
 
     private class Stats(

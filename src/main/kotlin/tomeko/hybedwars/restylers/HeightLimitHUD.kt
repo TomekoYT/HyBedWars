@@ -56,10 +56,8 @@ class HeightLimitHUD : TextHud(
     @Switch(
         title =
             "Color By Distance",
-        //? if !forge {
         category = CATEGORY_GENERAL,
         subcategory = SUBCATEGORY_OPTIONS
-        //?}
     )
     var colorByDistance = true
 

@@ -19,7 +19,7 @@ import tomeko.hybedwars.compmc.TeamMessage
 import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 
-class DiamondDisplayHUD : Hud("${Constants.MOD_ID}_diamonds.json", "BedWars Diamond Display (CompMC only)", Category.COMBAT) {
+class DiamondDisplayHUD : Hud("${Constants.MOD_ID}_diamonds_display.json", "BedWars Diamond Display (CompMC only)", Category.COMBAT) {
     companion object {
         fun register() {
             HudManager.register(DiamondDisplayHUD(), Constants.MOD_ID, Constants.MOD_ICON)

@@ -17,9 +17,7 @@ import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.utils.Constants
 
 object HyBedWarsCommand {
-    //? if !forge {
     private var shouldOpenConfig: Boolean = false
-    //?}
 
     fun register() {
         ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->

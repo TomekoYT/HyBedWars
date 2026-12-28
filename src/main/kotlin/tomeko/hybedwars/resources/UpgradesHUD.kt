@@ -436,9 +436,8 @@ object BedwarsUpgradesTracker {
     }
 }
 
-class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedWars Upgrades & Traps", Category.COMBAT) {
+class UpgradesHUD : Hud("${Constants.MOD_ID}_upgrades.json", "BedWars Upgrades & Traps", Category.COMBAT) {
     companion object {
-        //? if !forge {
         fun register() {
             BedwarsUpgradesTracker.register()
             HudManager.register(UpgradesHUD(), Constants.MOD_ID, Constants.MOD_ICON)
@@ -446,7 +445,6 @@ class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedW
 
         private const val SUBCATEGORY_GENERAL = "General"
         private const val SUBCATEGORY_FORMATTING = "Formatting"
-        //?}
 
         private fun diamond(): Item =
             //? if 1.8.9 {
@@ -460,9 +458,7 @@ class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedW
         title =
             "Short Names",
         description = "Use short names (Sharp, Prot, FF, Haste, etc.)",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var shortNames = false
 
@@ -470,9 +466,7 @@ class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedW
         title =
             "Roman Numerals",
         description = "Use Roman numerals (I, II, III, IV) instead of numbers",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var romanNumerals = true
 
@@ -480,9 +474,7 @@ class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedW
         title =
             "Show Counts",
         description = "Show how many upgrades and traps you have next to each heading",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showCounts = false
 
@@ -490,9 +482,7 @@ class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedW
         title =
             "Show Diamond Costs",
         description = "Show the diamonds needed for the next tier of each upgrade and for the next trap",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showCosts = true
 
@@ -500,28 +490,22 @@ class UpgradesHUD : Hud("${Constants.MOD_ID}_bedwars_upgrades_traps.json", "BedW
         title =
             "Show Unbought Upgrades",
         description = "Also list the upgrades you haven't bought yet",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showUnbought = true
 
-    //? if !forge {
     @DraggableList(
         title = "Upgrade Order",
         description = "Drag upgrades into the order they're listed in. Traps are always listed in the order they'll go off.",
         subcategory = SUBCATEGORY_GENERAL
     )
     var upgradeOrder: Array<String> = BedwarsUpgradesService.UPGRADES.toTypedArray()
-    //?}
 
     @Switch(
         title =
             "Hide When None",
         description = "Hide the Upgrades or Traps section when it's empty instead of showing \"None\"",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var hideWhenNone = false
 

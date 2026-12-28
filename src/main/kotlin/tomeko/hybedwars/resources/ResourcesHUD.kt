@@ -29,13 +29,11 @@ import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.location.LocationPackets
 import tomeko.hybedwars.utils.Constants
 
-class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Category.COMBAT) {
+class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "BedWars Resources", Category.COMBAT) {
     companion object {
-        //? if !forge {
         fun register() {
             HudManager.register(ResourcesHUD(), Constants.MOD_ID, Constants.MOD_ICON)
         }
-        //?}
 
         private fun iron(): Item =
         //? if 1.8.9 {
@@ -67,22 +65,17 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
 
         private fun items(): List<Item> = listOf(iron(), gold(), diamond(), emerald())
 
-        //? if !forge {
         private const val SUBCATEGORY_GENERAL = "General"
         private const val SUBCATEGORY_FORMATTING = "Formatting"
 
         private const val ICON_SIZE = 16f
-
-        //?}
     }
 
     @Switch(
         title =
             "Show Iron",
         description = "Show iron counter",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showIron = true
 
@@ -90,9 +83,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Show Gold",
         description = "Show gold counter",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showGold = true
 
@@ -100,9 +91,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Show Diamond",
         description = "Show diamond counter",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showDiamond = true
 
@@ -110,9 +99,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Show Emerald",
         description = "Show emerald counter",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showEmerald = true
 
@@ -120,9 +107,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Show Inventory",
         description = "Show inventory counter",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showInventory = true
 
@@ -130,9 +115,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Show Ender Chest",
         description = "Show ender chest counter",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showEnderChest = true
 
@@ -140,9 +123,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Show Total",
         description = "Show (inventory + ender chest) counter",
-        //? if !forge {
         subcategory = SUBCATEGORY_GENERAL
-        //?}
     )
     var showTotal = true
 
@@ -151,9 +132,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
             "Mode",
         description = "Change display mode",
         options = ["Vertical", "Horizontal"],
-        //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var mode = 0
 
@@ -163,10 +142,8 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         description = "Change spacing between the counters",
         min = 0f,
         max = 10f,
-        //? if !forge {
         step = 0.1f,
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var countersPadding = 5f
 
@@ -176,10 +153,8 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         description = "Change spacing between the icon and the text",
         min = 0f,
         max = 10f,
-        //? if !forge {
         step = 0.1f,
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var iconPadding = 5f
 
@@ -188,9 +163,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
             "Total Side",
         description = "Change side of the total counter display",
         options = ["Left", "Right"],
-        //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var totalSide = 1
 
@@ -199,9 +172,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
             "Icon Side",
         description = "Change side of the icons",
         options = ["Left", "Right"],
-        //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var iconSide = 0
 
@@ -210,9 +181,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
             "Padding Side",
         description = "Change padding side of the display in vertical mode",
         options = ["Left", "Middle", "Right"],
-        //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var paddingSide = 0
 
@@ -220,9 +189,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Compact Numbers",
         description = "Don't show unnecessary 0's when either inventory or ender chest counter equal to zero",
-        //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var compactNumbers = true
 
@@ -230,9 +197,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Hide When Zero",
         description = "Hide items with both inventory and ender chest counters equal to zero",
-        //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var hideWhenZero = false
 
@@ -240,9 +205,7 @@ class ResourcesHUD : Hud("${Constants.MOD_ID}_resources.json", "Resources", Cate
         title =
             "Show In Lobby",
         description = "Show in Hypixel BedWars lobby",
-        //? if !forge {
         subcategory = SUBCATEGORY_FORMATTING
-        //?}
     )
     var showInLobby = true
 

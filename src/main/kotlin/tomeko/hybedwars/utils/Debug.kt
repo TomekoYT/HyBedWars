@@ -1,15 +1,11 @@
 package tomeko.hybedwars.utils
 
-//? if !forge {
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
-//?}
 import tomeko.hybedwars.config.HyBedWarsConfig
 
 object Debug {
-    //? if !forge {
     private val LOGGER: Logger = LoggerFactory.getLogger(Constants.MOD_ID)
-    //?}
 
     fun log(message: String) {
         if (!HyBedWarsConfig.debugModeEnabled) return
