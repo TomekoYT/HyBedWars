@@ -16,6 +16,8 @@ import tomeko.hybedwars.config.HyBedWarsConfig
 import tomeko.hybedwars.utils.Debug
 
 object LocationPackets {
+    var handlingRespawn = false
+
     var onHypixel = false
         get() = HyBedWarsConfig.enabled && field
         private set
